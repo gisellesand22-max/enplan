@@ -262,7 +262,7 @@ $$;
 -- ----------------------------------------------------------------------------
 -- Límite de promos activas por plan, aplicado EN LA BASE DE DATOS
 -- (la interfaz también lo muestra, pero esta es la barrera real):
---   basico → 1 · pro → 2 · premium → sin límite
+--   basico → 2 (1 cambio al mes) · pro → sin límite · premium → sin límite
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION enforce_plan_promo_limit()
 RETURNS trigger
@@ -283,9 +283,8 @@ BEGIN
   SELECT plan INTO v_plan FROM negocios WHERE id = NEW.negocio_id;
 
   v_limite := CASE v_plan
-    WHEN 'basico' THEN 1
-    WHEN 'pro' THEN 2
-    ELSE NULL  -- premium: sin límite
+    WHEN 'basico' THEN 2
+    ELSE NULL  -- pro y premium: sin límite
   END;
 
   IF v_limite IS NULL THEN

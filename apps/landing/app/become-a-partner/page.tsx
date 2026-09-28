@@ -61,49 +61,48 @@ const howItWorksSteps = [
 const plans = [
   {
     name: 'Básico',
-    originalPrice: '$499',
-    price: '$399',
+    originalPrice: '$149',
+    price: '$99',
     description: 'Para probar el concepto',
     features: [
-      { text: '1 promoción activa', included: true },
+      { text: '2 promociones activas (1 cambio al mes)', included: true },
       { text: 'Perfil en directorio', included: true },
       { text: 'Dashboard básico', included: true },
-      { text: 'Analítica avanzada', included: false },
+      { text: 'Estadísticas de tendencias y crecimiento', included: false },
       { text: 'Posición destacada', included: false },
-      { text: 'Push notifications', included: false },
-      { text: 'Account manager', included: false },
+      { text: 'Pauta de Meta Ads dedicada', included: false },
+      { text: 'Asesor personal de enplan', included: false },
     ],
   },
   {
     name: 'Pro',
-    originalPrice: '$999',
-    price: '$799',
+    originalPrice: '$649',
+    price: '$499',
     description: 'El más elegido',
     popular: true,
     features: [
-      { text: '2 promociones activas', included: true },
+      { text: 'Promociones y cambios ilimitados', included: true },
       { text: 'Perfil en directorio', included: true },
       { text: 'Dashboard básico', included: true },
-      { text: 'Analítica avanzada', included: true },
+      { text: 'Estadísticas de tendencias y crecimiento', included: true },
       { text: 'Posición destacada', included: true },
-      { text: 'Push notifications', included: false },
-      { text: 'Account manager', included: false },
+      { text: 'Pauta de Meta Ads dedicada', included: false },
+      { text: 'Asesor personal de enplan', included: false },
     ],
   },
   {
     name: 'Premium',
-    originalPrice: '$1,799',
-    price: '$1,499',
+    originalPrice: '$1,299',
+    price: '$999',
     description: 'Para dominar tu categoría',
     features: [
-      { text: 'Promos ilimitadas', included: true },
+      { text: 'Promociones ilimitadas con visibilidad máxima', included: true },
       { text: 'Perfil en directorio', included: true },
       { text: 'Dashboard básico', included: true },
-      { text: 'Analítica avanzada', included: true },
+      { text: 'Conoce a tu clientela: edades, género', included: true },
       { text: 'Posición #1 en categoría', included: true },
-      { text: 'Push notifications', included: true },
-      { text: 'Créditos de Meta Ads para tu negocio', included: true },
-      { text: 'Account manager dedicado', included: true },
+      { text: 'Pauta de Meta Ads dedicada', included: true },
+      { text: 'Asesor personal de enplan, siempre disponible', included: true },
     ],
   },
 ]
@@ -254,7 +253,7 @@ export default function BecomeAPartnerPage() {
           <div className="mt-10">
             <a
               href="#contacto"
-              className="bg-carbon text-white font-bold px-8 py-4 rounded-full text-lg hover:bg-carbon-700 transition-colors inline-flex items-center gap-2"
+              className="border-2 border-carbon text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
             >
               Solicitar mi lugar
               <IconArrowRight size={20} />
@@ -432,10 +431,10 @@ export default function BecomeAPartnerPage() {
                 </ul>
                 <a
                   href={`${registroUrl}/registro`}
-                  className={`mt-7 block w-full text-center font-semibold py-3 rounded-full text-sm transition-colors ${
+                  className={`mt-7 block w-full text-center font-semibold py-3 rounded-full text-sm transition-colors border-2 ${
                     plan.popular
-                      ? 'bg-lima text-carbon hover:bg-lima-400'
-                      : 'border-2 border-carbon/20 text-carbon hover:border-carbon/40'
+                      ? 'border-white text-white hover:bg-white/10'
+                      : 'border-carbon/20 text-carbon hover:border-carbon/40'
                   }`}
                 >
                   Comenzar gratis
@@ -551,7 +550,7 @@ export default function BecomeAPartnerPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-lima text-carbon font-bold py-3.5 rounded-full text-lg hover:bg-lima-400 transition-all hover:shadow-lg hover:shadow-lima/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full border-2 border-carbon text-carbon font-bold py-3.5 rounded-full text-lg hover:bg-carbon/5 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? 'Enviando...' : 'Enviar solicitud'}
                 {!submitting && <IconArrowRight size={20} />}
@@ -610,7 +609,7 @@ export default function BecomeAPartnerPage() {
           </p>
           <a
             href="#contacto"
-            className="bg-carbon text-white font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon-700 transition-colors inline-flex items-center gap-2 shadow-lg"
+            className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
           >
             Asegurar mi lugar
             <IconArrowRight size={20} />

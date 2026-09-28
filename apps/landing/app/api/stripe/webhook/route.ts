@@ -153,6 +153,8 @@ async function upsertSubscription(subscription: Stripe.Subscription, email: stri
     precio_mensual: item?.price?.unit_amount || 0,
     periodo_inicio: sub.current_period_start ? new Date((sub.current_period_start as number) * 1000).toISOString() : null,
     periodo_fin: sub.current_period_end ? new Date((sub.current_period_end as number) * 1000).toISOString() : null,
+    motivo_cancelacion: subscription.cancellation_details?.feedback || null,
+    comentario_cancelacion: subscription.cancellation_details?.comment || null,
     updated_at: new Date().toISOString(),
   }
 

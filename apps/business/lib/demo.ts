@@ -104,8 +104,8 @@ export interface Visita {
 }
 
 export const PLAN_LIMITS: Record<PlanNegocio, number> = {
-  basico: 1,
-  pro: 2,
+  basico: 2,
+  pro: Infinity,
   premium: Infinity,
 }
 
@@ -120,19 +120,19 @@ export const PLANES: {
   {
     id: 'basico',
     nombre: 'Básico',
-    precio: 399,
+    precio: 99,
     descripcion: 'Para probar el concepto',
-    features: ['1 promoción activa', 'Perfil en directorio', 'Panel de inicio'],
+    features: ['2 promociones activas (1 cambio al mes)', 'Perfil en directorio', 'Panel de inicio'],
   },
   {
     id: 'pro',
     nombre: 'Pro',
-    precio: 799,
+    precio: 499,
     descripcion: 'El más elegido',
     popular: true,
     features: [
-      '2 promociones activas',
-      'Métricas de crecimiento',
+      'Promociones y cambios ilimitados',
+      'Estadísticas de tendencias y crecimiento',
       'Posición destacada',
       'Perfil en directorio',
     ],
@@ -140,13 +140,13 @@ export const PLANES: {
   {
     id: 'premium',
     nombre: 'Premium',
-    precio: 1499,
+    precio: 999,
     descripcion: 'Para dominar tu categoría',
     features: [
-      'Promos ilimitadas',
-      'Métricas avanzadas: edad y sexo',
-      'Clientes nuevos vs recurrentes',
-      'Posición #1 + account manager',
+      'Promos ilimitadas con visibilidad máxima',
+      'Conoce a tu clientela: edades, género',
+      'Pauta de Meta Ads dedicada',
+      'Posición #1 + asesor personal',
     ],
   },
 ]

@@ -612,10 +612,10 @@ export default function PerfilPage() {
             </p>
           </div>
           <a
-            href="/cambiar-plan"
-            className="rounded-xl bg-carbon px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-carbon/80"
+            href="/cancelar-plan"
+            className="rounded-xl border-2 border-carbon px-5 py-2.5 text-sm font-semibold text-carbon transition-colors hover:bg-carbon/5"
           >
-            Cambiar plan
+            Cancelar plan
           </a>
         </div>
 

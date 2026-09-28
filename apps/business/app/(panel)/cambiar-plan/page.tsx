@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   IconCheck,
@@ -23,35 +24,33 @@ const PLANES = [
   {
     id: 'basico' as PlanNegocio,
     nombre: 'Básico',
-    precio: 399,
+    precio: 99,
     descripcion: 'El primer paso para que te descubran.',
     features: [
       { icon: IconBuildingStore, text: 'Tu negocio visible en la app' },
-      { icon: IconTicket, text: '2 promociones activas para atraer gente nueva' },
+      { icon: IconTicket, text: '2 promociones activas, solo se pueden cambiar 1 vez al mes' },
       { icon: IconChartBar, text: 'Tus primeros números: visitas y canjes' },
       { icon: IconHeadset, text: 'Soporte por correo' },
     ],
     noIncluye: [
       'Tendencias y crecimiento',
       'Posición destacada',
-      'Creación de video mensual',
     ],
   },
   {
     id: 'pro' as PlanNegocio,
     nombre: 'Pro',
-    precio: 799,
+    precio: 499,
     popular: true,
     descripcion: 'Haz que tu negocio destaque y atrae nuevos clientes.',
     features: [
-      { icon: IconTicket, text: 'Promociones ilimitadas' },
-      { icon: IconBuildingStore, text: 'Creación de video mensual para tu negocio' },
-      { icon: IconStarFilled, text: 'Apareces antes que la competencia' },
-      { icon: IconChartBar, text: 'Ve qué funciona: tendencias y crecimiento' },
+      { icon: IconTicket, text: 'Promociones ilimitadas y cambios ilimitados' },
+      { icon: IconStarFilled, text: 'Categoría de destacados: apareces antes que la competencia' },
+      { icon: IconChartBar, text: 'Estadísticas más personalizadas: tendencias y crecimiento' },
       { icon: IconHeadset, text: 'Soporte inmediato' },
     ],
     noIncluye: [
-      'Conoce a tu clientela: edades, género, quién repite',
+      'Conoce a tu clientela: edades, género',
       'Pauta de Meta Ads dedicada',
       'Asesor personal de enplan',
     ],
@@ -59,14 +58,13 @@ const PLANES = [
   {
     id: 'premium' as PlanNegocio,
     nombre: 'Premium',
-    precio: 1499,
+    precio: 999,
     descripcion: 'Todo el poder de enplan.',
     features: [
       { icon: IconTicket, text: 'Promociones ilimitadas con visibilidad máxima' },
       { icon: IconCrown, text: 'Pauta de Meta Ads dedicada a tu negocio' },
-      { icon: IconBuildingStore, text: 'Creación de video mensual para tu negocio' },
       { icon: IconStarFilled, text: 'Posición #1 en tu categoría' },
-      { icon: IconUsers, text: 'Conoce a tu clientela: edades, género, quién repite' },
+      { icon: IconUsers, text: 'Conoce a tu clientela: edades, género' },
       { icon: IconCrown, text: 'Tu propio asesor de enplan, siempre disponible' },
     ],
     noIncluye: [],
@@ -232,6 +230,17 @@ export default function CambiarPlanPage() {
           )
         })}
       </div>
+
+      {!selectedPlan && (
+        <div className="text-center">
+          <Link
+            href="/cancelar-plan"
+            className="text-sm text-carbon/40 underline-offset-2 hover:text-carbon/60 hover:underline"
+          >
+            Prefiero cancelar mi suscripción
+          </Link>
+        </div>
+      )}
 
       {selectedPlan && selectedPlan !== currentPlan && (
         <div className="rounded-2xl border border-arena-dark bg-white p-6 shadow-card">

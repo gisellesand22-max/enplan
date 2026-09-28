@@ -45,7 +45,7 @@ Para usar ciertas funciones debes crear una cuenta con información veraz y mant
 
 ## 5. Planes, pagos y facturación (negocios socios)
 
-- Los negocios pueden contratar los planes **Básico ($499), Pro ($999) o Premium ($1,799)** MXN al mes (precios sujetos a cambio con aviso previo).
+- Los negocios pueden contratar los planes **Básico ($99), Pro ($499) o Premium ($999)** MXN al mes (precios sujetos a cambio con aviso previo).
 - **Primer mes gratis:** se ofrece un periodo de prueba; si no se cancela antes de que termine, inicia el cobro recurrente mensual.
 - Los pagos se procesan mediante **Stripe**. Al contratar, autorizas el cargo recurrente a tu método de pago.
 - **Sin permanencia:** puedes cancelar en cualquier momento; la cancelación surte efecto al final del periodo ya pagado y no genera reembolsos por periodos en curso, salvo que la ley aplicable indique lo contrario.

@@ -1,6 +1,5 @@
 {
-  "buildCommand": "cd ../.. && npx turbo build --filter=@enplan/landing",
-  "outputDirectory": ".next",
+  "buildCommand": "npx next build",
   "framework": "nextjs",
   "installCommand": "cd ../.. && npm install"
 }

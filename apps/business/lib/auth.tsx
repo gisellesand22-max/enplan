@@ -11,6 +11,7 @@ interface Subscription {
   stripeCustomerId: string
   stripeSubscriptionId: string
   nombreNegocio: string
+  periodoFin: string | null
 }
 
 interface AuthCtx {
@@ -47,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           stripeCustomerId: data.subscription.stripe_customer_id,
           stripeSubscriptionId: data.subscription.stripe_subscription_id,
           nombreNegocio: data.subscription.nombre_negocio,
+          periodoFin: data.subscription.periodo_fin,
         })
       }
     } catch {

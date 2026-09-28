@@ -55,12 +55,9 @@ export function BusinessCard({ business }: { business: Business }) {
             {business.name}
           </h3>
           {best && (
-            <>
-              <span className="mt-2 inline-block rounded-full bg-[#FF6B35] px-2 py-0.5 text-[11px] font-bold text-white">
-                {best.type}
-              </span>
-              <p className="mt-1 line-clamp-1 text-xs text-[#2B2B23]/60">{best.title}</p>
-            </>
+            <span className="mt-2 block w-fit max-w-full truncate whitespace-nowrap rounded-full bg-[#FF6B35] px-2 py-0.5 text-[11px] font-bold text-white">
+              {best.type}
+            </span>
           )}
         </div>
       </Link>

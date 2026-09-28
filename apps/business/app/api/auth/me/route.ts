@@ -21,7 +21,7 @@ export async function GET(request: Request) {
 
   const { data: subscription } = await supabase
     .from('suscripciones')
-    .select('plan, estado, stripe_customer_id, stripe_subscription_id, nombre_negocio')
+    .select('plan, estado, stripe_customer_id, stripe_subscription_id, nombre_negocio, periodo_fin')
     .eq('email', user.email)
     .in('estado', ['activa', 'trial', 'active', 'trialing'])
     .order('created_at', { ascending: false })

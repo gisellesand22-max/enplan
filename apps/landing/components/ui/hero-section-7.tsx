@@ -77,6 +77,11 @@ export function FloatingFoodHero({
             key={index}
             src={image.src}
             alt={image.alt}
+            width={500}
+            height={500}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className={cn('absolute object-contain', image.className)}
             style={{ animationDelay: `${index * 300}ms` }}
           />
