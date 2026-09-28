@@ -35,7 +35,7 @@ type CatChip = {
 };
 
 const CHIPS: CatChip[] = [
-  { key: "Todos", label: "Top", icon: "/assets/icons/categories/todos.png" },
+  { key: "Todos", label: "Top", icon: "/assets/icons/categories/todos-v2.png" },
   { key: "Comida", label: "Comida", icon: "/assets/icons/categories/comida.png", match: (b) => b.category === "Comida" },
   { key: "Belleza", label: "Belleza", icon: "/assets/icons/categories/belleza.png", match: (b) => b.category === "Belleza" },
   { key: "Fitness", label: "Fitness", icon: "/assets/icons/categories/fitness.png", match: (b) => b.category === "Fitness" },
@@ -120,7 +120,7 @@ function HomePage() {
             style={{ fontSize: "18px" }}
           >
             <img
-              src="/assets/icons/misc/destacados.png"
+              src="/assets/icons/misc/destacados-v2.png"
               alt=""
               className="h-6 w-6 object-contain"
             />
