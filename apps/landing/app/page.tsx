@@ -88,14 +88,14 @@ export default function HomePage() {
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="https://consumer-web-seven.vercel.app"
-            className="bg-lima text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-lima-400 transition-colors inline-flex items-center justify-center gap-2"
+            className="bg-lima text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-lima-400 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Empieza gratis
             <IconArrowRight size={20} />
           </Link>
           <Link
             href="/become-a-partner"
-            className="border-2 border-carbon text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center justify-center"
+            className="border-2 border-carbon text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Soy un negocio
           </Link>
@@ -190,21 +190,18 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-arena pt-8 pb-24 md:pt-12 md:pb-32">
+      <section className="relative overflow-hidden bg-arena pt-2 pb-24 md:pt-4 md:pb-32">
 
         <div className="container-landing mx-auto relative text-center">
-          <span className="inline-block text-sm font-medium text-carbon/50 border border-carbon/10 bg-white/50 backdrop-blur-sm px-5 py-1.5 rounded-full mb-8">
-            Primer mes gratis
-          </span>
           <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
-            Empieza a ahorrar hoy
+            Primer mes gratis
           </h2>
           <p className="text-carbon/50 max-w-lg mx-auto mb-10 text-base md:text-lg">
             Accede gratis a beneficios exclusivos en negocios locales de Aguascalientes.
           </p>
           <Link
             href="https://consumer-web-seven.vercel.app"
-            className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
+            className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Empezar gratis
             <IconArrowRight size={20} />

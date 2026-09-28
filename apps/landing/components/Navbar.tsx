@@ -24,7 +24,12 @@ export function Navbar() {
           </Link>
         </div>
 
-        <button onClick={() => setOpen(!open)} className="md:hidden p-2" aria-label="Menu">
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden p-2"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={open}
+        >
           {open ? <IconX size={24} /> : <IconMenu2 size={24} />}
         </button>
       </div>
