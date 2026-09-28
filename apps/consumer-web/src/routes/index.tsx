@@ -35,7 +35,7 @@ type CatChip = {
 };
 
 const CHIPS: CatChip[] = [
-  { key: "Todos", label: "Todos", icon: "/assets/icons/categories/todos.png" },
+  { key: "Todos", label: "Top", icon: "/assets/icons/categories/todos.png" },
   { key: "Comida", label: "Comida", icon: "/assets/icons/categories/comida.png", match: (b) => b.category === "Comida" },
   { key: "Belleza", label: "Belleza", icon: "/assets/icons/categories/belleza.png", match: (b) => b.category === "Belleza" },
   { key: "Fitness", label: "Fitness", icon: "/assets/icons/categories/fitness.png", match: (b) => b.category === "Fitness" },
@@ -114,17 +114,19 @@ function HomePage() {
 
       {/* Business listing */}
       <section className="px-5 pt-2 pb-6">
-        <h2
-          className="mb-3 flex items-center gap-1.5 font-display font-bold text-[#2B2B23]"
-          style={{ fontSize: "18px" }}
-        >
-          <img
-            src="/assets/icons/misc/destacados.png"
-            alt=""
-            className="h-6 w-6 object-contain"
-          />
-          Destacados
-        </h2>
+        {active === "Todos" && (
+          <h2
+            className="mb-3 flex items-center gap-1.5 font-display font-bold text-[#2B2B23]"
+            style={{ fontSize: "18px" }}
+          >
+            <img
+              src="/assets/icons/misc/destacados.png"
+              alt=""
+              className="h-6 w-6 object-contain"
+            />
+            Top
+          </h2>
+        )}
         <div className="grid grid-cols-2 gap-3">
           {filtered.map((b) => (
             <BusinessCard key={b.id} business={b} />

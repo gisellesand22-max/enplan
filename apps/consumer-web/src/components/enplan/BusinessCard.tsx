@@ -23,7 +23,7 @@ export function BusinessCard({ business }: { business: Business }) {
       <Link
         to="/business/$businessId"
         params={{ businessId: business.id }}
-        className="group block overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md"
       >
         {business.fotoPrincipal === "logo" ? (
           <div className="relative flex h-[100px] items-center justify-center bg-[#FAF8F3]">
@@ -50,15 +50,17 @@ export function BusinessCard({ business }: { business: Business }) {
             </span>
           </div>
         )}
-        <div className="p-3">
-          <h3 className="line-clamp-2 font-display text-sm font-bold leading-tight text-[#2B2B23]">
+        <div className="flex flex-1 flex-col p-3">
+          <h3 className="line-clamp-2 min-h-[2.25rem] font-display text-sm font-bold leading-tight text-[#2B2B23]">
             {business.name}
           </h3>
-          {best && (
-            <span className="mt-2 block w-fit max-w-full truncate whitespace-nowrap rounded-full bg-[#FF6B35] px-2 py-0.5 text-[11px] font-bold text-white">
-              {best.type}
-            </span>
-          )}
+          <div className="mt-2 min-h-[20px]">
+            {best && (
+              <span className="block w-fit max-w-full truncate whitespace-nowrap rounded-full bg-[#FF6B35] px-2 py-0.5 text-[11px] font-bold text-white">
+                {best.type}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
       <button

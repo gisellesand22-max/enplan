@@ -146,6 +146,15 @@ export const enplanActions = {
     if (data.session?.user) await loadUserRow(data.session.user.id, data.session.user.email ?? "");
     return { error: null };
   },
+  async signInWithGoogle(next?: string) {
+    const redirectTo = `${window.location.origin}/login${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo },
+    });
+    if (error) return { error: error.message };
+    return { error: null };
+  },
   async logout() {
     await supabase.auth.signOut();
     state = { ...state, user: null, benefits: [] };
