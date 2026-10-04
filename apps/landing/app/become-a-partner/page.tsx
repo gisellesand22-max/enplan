@@ -191,7 +191,7 @@ export default function BecomeAPartnerPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-24 pb-16 px-6 md:px-8 relative overflow-hidden min-h-[80vh] flex items-center">
+      <section className="pt-24 pb-16 px-6 md:px-8 relative overflow-hidden flex items-center">
         {/* Floating person avatars */}
         {[
           { top: '10%', left: '8%', size: 40 },
@@ -269,9 +269,6 @@ export default function BecomeAPartnerPage() {
         <div className="container-landing mx-auto">
           <div className="text-center mb-14">
             <span className="text-sm font-semibold text-carbon/40 uppercase tracking-widest">Así funciona para ti</span>
-            <h2 className="font-montserrat font-bold text-3xl md:text-4xl mt-3 text-carbon">
-              Clientes reales, datos reales
-            </h2>
             <p className="text-carbon/50 max-w-2xl mx-auto mt-4 text-sm md:text-base">
               De la activación a los resultados en 6 pasos simples.
             </p>
@@ -550,7 +547,7 @@ export default function BecomeAPartnerPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full border-2 border-carbon text-carbon font-bold py-3.5 rounded-full text-lg hover:bg-carbon/5 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-lima text-carbon font-bold py-3.5 rounded-full text-lg hover:bg-lima-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? 'Enviando...' : 'Enviar solicitud'}
                 {!submitting && <IconArrowRight size={20} />}

@@ -1,4 +1,4 @@
-import { IconCheck, IconX } from '@tabler/icons-react'
+import { IconCheck } from '@tabler/icons-react'
 
 const enplanPoints = [
   'Visitas verificadas en tiempo real',
@@ -9,17 +9,6 @@ const enplanPoints = [
   'Soporte directo y personalizado',
   'Resultados medibles desde el día 1',
   'Precio fijo, sin comisiones por venta',
-]
-
-const othersPoints = [
-  'Sin forma de medir cuántos clientes llegaron',
-  'Reportes mensuales genéricos o nulos',
-  'Contratos de 6 a 12 meses',
-  'Cobros de activación y setup',
-  'Cambios requieren aprobación y tiempo',
-  'Soporte por ticket con días de espera',
-  'Resultados inciertos por meses',
-  'Comisiones ocultas por transacción',
 ]
 
 export function ComparisonChart() {
@@ -42,8 +31,7 @@ export function ComparisonChart() {
           Nos enfocamos en lo que otros ignoran. Esto es lo que significa para tu negocio cada día.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-          {/* enplan column */}
+        <div className="max-w-xl mx-auto">
           <div className="rounded-2xl border border-lima/20 bg-white p-6 md:p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-1">
               <span className="font-montserrat font-bold text-xl text-carbon">enplan.</span>
@@ -72,31 +60,6 @@ export function ComparisonChart() {
             >
               Comenzar gratis →
             </a>
-          </div>
-
-          {/* Others column */}
-          <div className="rounded-2xl border border-arena-dark/30 bg-arena p-6 md:p-8">
-            <div className="mb-1">
-              <span className="font-montserrat font-bold text-xl text-carbon/40">Los demás</span>
-            </div>
-            <p className="text-sm text-carbon/25 mb-7">
-              Problemas comunes con plataformas tradicionales de marketing.
-            </p>
-
-            <div className="space-y-4">
-              {othersPoints.map((point) => (
-                <div key={point} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded bg-carbon/5 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconX size={13} className="text-carbon/20" />
-                  </div>
-                  <span className="text-sm text-carbon/30">{point}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 block w-full text-center font-semibold py-3 rounded-full text-sm bg-arena-dark/30 text-carbon/30 border border-arena-dark/20 cursor-default">
-              Ve por qué cambian →
-            </div>
           </div>
         </div>
       </div>
