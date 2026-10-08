@@ -180,7 +180,7 @@ export default function HomePage() {
               <span
                 key={word}
                 className="font-montserrat font-bold text-base md:text-xl whitespace-nowrap"
-                style={{ color: i % 2 === 0 ? '#CDD917' : '#7eb6e8' }}
+                style={{ color: i % 2 === 0 ? '#CDD917' : '#e3bcee' }}
               >
                 {word}
               </span>
