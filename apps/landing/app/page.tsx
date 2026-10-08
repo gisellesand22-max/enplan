@@ -15,19 +15,28 @@ const steps = [
     icon: IconSearch,
     title: 'Explora',
     description: 'Abre enplan. y descubre promociones exclusivas en negocios cerca de ti.',
-    color: 'bg-lima/20 text-carbon',
+    card: 'border-lima bg-lima/15',
+    iconBg: 'bg-lima text-carbon',
+    text: 'text-carbon',
+    textMuted: 'text-carbon/50',
   },
   {
     icon: IconTicket,
     title: 'Activa tu beneficio',
     description: 'Selecciona la promo que quieras y actívala al instante.',
-    color: 'bg-carbon text-white',
+    card: 'border-carbon bg-carbon',
+    iconBg: 'bg-white/15 text-white',
+    text: 'text-white',
+    textMuted: 'text-white/60',
   },
   {
     icon: IconDeviceMobile,
     title: 'Disfruta',
     description: 'Muestra tu beneficio activo en el negocio y disfrútalo al instante.',
-    color: 'bg-lima text-carbon',
+    card: 'border-lima bg-lima',
+    iconBg: 'bg-carbon/10 text-carbon',
+    text: 'text-carbon',
+    textMuted: 'text-carbon/50',
   },
 ]
 
@@ -64,17 +73,17 @@ export default function HomePage() {
           {
             src: '/assets/icons/categories/fitness.png',
             alt: 'Fitness',
-            className: 'w-28 sm:w-32 md:w-32 top-20 sm:top-24 md:top-28 xl:top-1/3 xl:-translate-y-1/2 right-4 sm:right-6 md:right-2 xl:right-16 animate-float',
+            className: 'w-28 sm:w-40 md:w-48 lg:w-52 top-20 sm:top-24 md:top-28 xl:top-1/3 xl:-translate-y-1/2 right-4 sm:right-6 md:right-2 xl:right-16 animate-float',
           },
           {
             src: '/assets/icons/categories/ocio.png',
             alt: 'Ocio',
-            className: 'w-24 sm:w-32 md:w-36 lg:w-44 bottom-0 right-2 sm:right-6 md:bottom-0 md:right-8 lg:bottom-2 lg:right-20 animate-float',
+            className: 'w-28 sm:w-40 md:w-48 lg:w-52 bottom-0 right-2 sm:right-6 md:bottom-0 md:right-8 lg:bottom-2 lg:right-20 animate-float',
           },
           {
             src: '/assets/icons/categories/servicios.png',
             alt: 'Servicios',
-            className: 'w-14 sm:w-16 bottom-2 left-2 sm:bottom-4 sm:left-6 md:bottom-6 md:left-16 animate-float',
+            className: 'w-28 sm:w-40 md:w-48 lg:w-52 bottom-2 left-2 sm:bottom-4 sm:left-6 md:bottom-6 md:left-16 animate-float',
           },
         ]}
         className="pt-24"
@@ -111,7 +120,7 @@ export default function HomePage() {
           height={500}
           loading="lazy"
           decoding="async"
-          className="hidden lg:block absolute top-[30%] -translate-y-1/2 left-6 xl:left-20 w-16 xl:w-24 animate-float"
+          className="hidden lg:block absolute top-[30%] -translate-y-1/2 left-6 xl:left-20 w-28 sm:w-40 md:w-48 lg:w-52 animate-float"
         />
         <img
           src="/assets/icons/categories/tiendas.png"
@@ -120,21 +129,23 @@ export default function HomePage() {
           height={500}
           loading="lazy"
           decoding="async"
-          className="hidden lg:block absolute top-[65%] -translate-y-1/2 right-6 xl:right-20 w-14 xl:w-20 animate-float"
+          className="hidden lg:block absolute top-[65%] -translate-y-1/2 right-6 xl:right-20 w-28 sm:w-40 md:w-48 lg:w-52 animate-float"
         />
-        <div className="container-landing mx-auto max-w-2xl text-center relative">
-          <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
-            ¿Porqué en plan?
-          </h2>
-          <p className="text-base md:text-lg text-carbon/60 leading-relaxed mb-5">
-            Nos tomamos los lugares en serio porque ahí es donde se hacen los recuerdos. Donde vivimos de verdad.
-          </p>
-          <p className="text-base md:text-lg text-carbon/60 leading-relaxed mb-5">
-            Entonces, ¿por qué decidimos a dónde ir por cómo lo calificaron 1,000 personas que no conocemos?
-          </p>
-          <p className="text-base md:text-lg text-carbon/60 leading-relaxed">
-            Construimos la primera guía para la gente que de verdad le importa a dónde va y los beneficios.
-          </p>
+        <div className="container-landing mx-auto max-w-2xl relative">
+          <div className="rounded-3xl border-2 border-lima px-6 py-10 md:px-12 md:py-14 text-center">
+            <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
+              ¿Porqué en plan?
+            </h2>
+            <p className="text-base md:text-lg text-carbon/60 leading-relaxed mb-5">
+              Nos tomamos los lugares en serio porque ahí es donde se hacen los recuerdos. Donde vivimos de verdad.
+            </p>
+            <p className="text-base md:text-lg text-carbon/60 leading-relaxed mb-5">
+              Entonces, ¿por qué decidimos a dónde ir por cómo lo calificaron 1,000 personas que no conocemos?
+            </p>
+            <p className="text-base md:text-lg text-carbon/60 leading-relaxed">
+              Construimos la primera guía para la gente que de verdad le importa a dónde va y los beneficios.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -149,16 +160,19 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
             {steps.map((step, i) => (
-              <div key={step.title} className="flex flex-col items-center text-center gap-2 md:flex-row md:items-start md:text-left">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${step.color}`}>
+              <div
+                key={step.title}
+                className={`flex flex-col items-center text-center gap-3 rounded-2xl border-2 p-6 md:items-start md:text-left ${step.card}`}
+              >
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${step.iconBg}`}>
                   <step.icon size={18} />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider mb-0.5 text-lima-700">
+                  <div className={`text-xs font-bold uppercase tracking-wider mb-0.5 ${step.textMuted}`}>
                     Paso {i + 1}
                   </div>
-                  <h3 className="font-montserrat font-bold text-base mb-0.5">{step.title}</h3>
-                  <p className="text-sm text-carbon/50 leading-relaxed">{step.description}</p>
+                  <h3 className={`font-montserrat font-bold text-base mb-0.5 ${step.text}`}>{step.title}</h3>
+                  <p className={`text-sm leading-relaxed ${step.textMuted}`}>{step.description}</p>
                 </div>
               </div>
             ))}
