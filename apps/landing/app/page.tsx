@@ -24,10 +24,10 @@ const steps = [
     icon: IconTicket,
     title: 'Activa tu beneficio',
     description: 'Selecciona la promo que quieras y actívala al instante.',
-    card: 'border-carbon bg-carbon',
-    iconBg: 'bg-white/15 text-white',
-    text: 'text-white',
-    textMuted: 'text-white/60',
+    card: 'border-[#e3bcee] bg-[#e3bcee]/15',
+    iconBg: 'bg-[#e3bcee] text-carbon',
+    text: 'text-carbon',
+    textMuted: 'text-carbon/50',
   },
   {
     icon: IconDeviceMobile,
@@ -104,7 +104,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/become-a-partner"
-            className="border-2 border-carbon text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
+            className="border-2 border-[#e3bcee] text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-[#e3bcee]/10 transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Soy un negocio
           </Link>
@@ -134,7 +134,11 @@ export default function HomePage() {
         <div className="container-landing mx-auto max-w-2xl relative">
           <div className="rounded-3xl border-2 border-lima px-6 py-10 md:px-12 md:py-14 text-center">
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
-              ¿Porqué en plan?
+              ¿Porqué{' '}
+              <span className="underline decoration-lima decoration-4 underline-offset-4">
+                enplan
+              </span>
+              ?
             </h2>
             <p className="text-base md:text-lg text-carbon/60 leading-relaxed mb-5">
               Nos tomamos los lugares en serio porque ahí es donde se hacen los recuerdos. Donde vivimos de verdad.
@@ -180,6 +184,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-arena pt-2 pb-24 md:pt-4 md:pb-32">
+
+        <div className="container-landing mx-auto relative text-center">
+          <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
+            Primer mes gratis
+          </h2>
+          <p className="text-carbon/50 max-w-lg mx-auto mb-10 text-base md:text-lg">
+            Accede gratis a beneficios exclusivos en negocios locales de Aguascalientes.
+          </p>
+          <Link
+            href={`${process.env.NEXT_PUBLIC_BUSINESS_URL || 'https://negocios.enplan.app'}/registro`}
+            className="bg-gradient-to-r from-lima-400 via-lima to-lima-600 text-carbon font-bold px-10 py-4 rounded-full text-lg hover:brightness-95 transition-all inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
+          >
+            ¡Registra tu negocio!
+            <IconArrowRight size={20} />
+          </Link>
+        </div>
+      </section>
+
       {/* Categories */}
       <section className="pt-4 pb-8 px-6 md:px-8 lg:px-12 bg-arena">
         <div className="container-landing mx-auto">
@@ -200,26 +224,6 @@ export default function HomePage() {
               </span>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-arena pt-2 pb-24 md:pt-4 md:pb-32">
-
-        <div className="container-landing mx-auto relative text-center">
-          <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
-            Primer mes gratis
-          </h2>
-          <p className="text-carbon/50 max-w-lg mx-auto mb-10 text-base md:text-lg">
-            Accede gratis a beneficios exclusivos en negocios locales de Aguascalientes.
-          </p>
-          <Link
-            href="https://consumer-web-seven.vercel.app"
-            className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
-          >
-            Empezar gratis
-            <IconArrowRight size={20} />
-          </Link>
         </div>
       </section>
 
