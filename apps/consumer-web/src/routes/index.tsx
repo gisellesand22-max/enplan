@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu } from "lucide-react";
+import { z } from "zod";
 import type { Business } from "@/lib/enplan-data";
 import { fetchNegocios } from "@/lib/negocios";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
@@ -8,7 +9,12 @@ import { MapBackdrop } from "@/components/enplan/MapBackdrop";
 import { BusinessCard } from "@/components/enplan/BusinessCard";
 import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
 
+const search = z.object({
+  preview: z.string().optional(),
+});
+
 export const Route = createFileRoute("/")({
+  validateSearch: search,
   loader: () => fetchNegocios(),
   head: () => ({
     meta: [
@@ -47,6 +53,7 @@ const CHIPS: CatChip[] = [
 
 function HomePage() {
   const businesses = Route.useLoaderData();
+  const { preview } = Route.useSearch();
   const [active, setActive] = useState<string>("Todos");
   const { user, sessionLoading } = useEnplanStore();
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -61,7 +68,8 @@ function HomePage() {
     return r !== 0 ? r : a.name.localeCompare(b.name, "es");
   });
 
-  const locked = !sessionLoading && !user && active !== "Todos";
+  const locked =
+    active !== "Todos" && (preview === "locked" || (!sessionLoading && !user));
 
   const handleGoogle = async () => {
     setGoogleLoading(true);
@@ -154,8 +162,8 @@ function HomePage() {
       </section>
 
       {locked && (
-        <div className="fixed inset-x-0 top-0 bottom-0 z-40 mx-auto flex w-full max-w-[430px] items-center justify-center px-8">
-          <div className="w-full rounded-3xl bg-white p-6 text-center shadow-xl">
+        <div className="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-20 mx-auto flex w-full max-w-[430px] items-center justify-center px-8">
+          <div className="pointer-events-auto w-full rounded-3xl bg-white p-6 text-center shadow-xl">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CDD917]/20">
               <img
                 src="/assets/icons/categories/todos-v2.png"
@@ -164,10 +172,10 @@ function HomePage() {
               />
             </div>
             <h3 className="font-display text-lg font-bold text-[#2B2B23]">
-              Regístrate para ver los mejores descuentos de AGS
+              Regístrate para ver los mejores descuentos de Ags.
             </h3>
             <p className="mt-1.5 text-sm text-[#2B2B23]/50">
-              Crea tu cuenta gratis y descubre promociones exclusivas en Aguascalientes.
+              Crea tu cuenta y descubre nuevos planes!
             </p>
             <button
               type="button"
