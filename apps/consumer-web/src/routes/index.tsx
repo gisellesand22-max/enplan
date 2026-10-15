@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, Sparkles } from "lucide-react";
+import { Menu } from "lucide-react";
 import type { Business } from "@/lib/enplan-data";
 import { fetchNegocios } from "@/lib/negocios";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
@@ -157,7 +157,11 @@ function HomePage() {
         <div className="fixed inset-x-0 top-0 bottom-0 z-40 mx-auto flex w-full max-w-[430px] items-center justify-center px-8">
           <div className="w-full rounded-3xl bg-white p-6 text-center shadow-xl">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CDD917]/20">
-              <Sparkles size={22} className="text-[#2B2B23]" />
+              <img
+                src="/assets/icons/categories/todos-v2.png"
+                alt=""
+                className="h-8 w-8 object-contain"
+              />
             </div>
             <h3 className="font-display text-lg font-bold text-[#2B2B23]">
               Regístrate para ver los mejores descuentos de AGS
