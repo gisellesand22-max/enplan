@@ -154,7 +154,7 @@ function HomePage() {
             <BusinessCard key={b.id} business={b} />
           ))}
         </div>
-        {filtered.length === 0 && (
+        {!locked && filtered.length === 0 && (
           <div className="rounded-2xl bg-white p-6 text-center text-sm text-[#2B2B23]/60">
             Pronto agregaremos negocios en esta categoría.
           </div>
