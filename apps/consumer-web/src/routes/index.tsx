@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, Sparkles } from "lucide-react";
 import type { Business } from "@/lib/enplan-data";
 import { fetchNegocios } from "@/lib/negocios";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
 import { MapBackdrop } from "@/components/enplan/MapBackdrop";
 import { BusinessCard } from "@/components/enplan/BusinessCard";
+import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchNegocios(),
@@ -47,6 +48,8 @@ const CHIPS: CatChip[] = [
 function HomePage() {
   const businesses = Route.useLoaderData();
   const [active, setActive] = useState<string>("Todos");
+  const { user, sessionLoading } = useEnplanStore();
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const planRank: Record<string, number> = { Premium: 0, Pro: 1, "Básico": 2 };
   const base =
@@ -57,6 +60,14 @@ function HomePage() {
     const r = (planRank[a.plan] ?? 99) - (planRank[b.plan] ?? 99);
     return r !== 0 ? r : a.name.localeCompare(b.name, "es");
   });
+
+  const locked = !sessionLoading && !user && active !== "Todos";
+
+  const handleGoogle = async () => {
+    setGoogleLoading(true);
+    const result = await enplanActions.signInWithGoogle();
+    if (result.error) setGoogleLoading(false);
+  };
 
 
   return (
@@ -113,7 +124,7 @@ function HomePage() {
       </div>
 
       {/* Business listing */}
-      <section className="px-5 pt-2 pb-6">
+      <section className="relative px-5 pt-2 pb-6">
         {active === "Todos" && (
           <h2
             className="mb-3 flex items-center gap-1.5 font-display font-bold text-[#2B2B23]"
@@ -127,7 +138,10 @@ function HomePage() {
             Top
           </h2>
         )}
-        <div className="grid grid-cols-2 gap-3">
+        <div
+          className={`grid grid-cols-2 gap-3 ${locked ? "pointer-events-none blur-sm select-none" : ""}`}
+          aria-hidden={locked}
+        >
           {filtered.map((b) => (
             <BusinessCard key={b.id} business={b} />
           ))}
@@ -138,6 +152,42 @@ function HomePage() {
           </div>
         )}
       </section>
+
+      {locked && (
+        <div className="fixed inset-x-0 top-0 bottom-0 z-40 mx-auto flex w-full max-w-[430px] items-center justify-center px-8">
+          <div className="w-full rounded-3xl bg-white p-6 text-center shadow-xl">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CDD917]/20">
+              <Sparkles size={22} className="text-[#2B2B23]" />
+            </div>
+            <h3 className="font-display text-lg font-bold text-[#2B2B23]">
+              Regístrate para ver los mejores descuentos de AGS
+            </h3>
+            <p className="mt-1.5 text-sm text-[#2B2B23]/50">
+              Crea tu cuenta gratis y descubre promociones exclusivas en Aguascalientes.
+            </p>
+            <button
+              type="button"
+              onClick={handleGoogle}
+              disabled={googleLoading}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-[#D6D0C4]/60 bg-white py-3 text-sm font-semibold text-[#2B2B23] shadow-sm transition-opacity disabled:opacity-60"
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62Z" />
+                <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.96v2.33A9 9 0 0 0 9 18Z" />
+                <path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.03l2.99-2.33Z" />
+                <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.46 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.97l2.99 2.33C4.66 5.17 6.65 3.58 9 3.58Z" />
+              </svg>
+              {googleLoading ? "Redirigiendo…" : "Continuar con Google"}
+            </button>
+            <Link
+              to="/login"
+              className="mt-3 block text-xs text-[#2B2B23]/40 underline-offset-2 hover:underline"
+            >
+              O regístrate con correo y contraseña
+            </Link>
+          </div>
+        </div>
+      )}
       </div>
     </MobileShell>
   );
