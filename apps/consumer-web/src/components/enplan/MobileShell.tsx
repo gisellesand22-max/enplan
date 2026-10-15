@@ -4,15 +4,11 @@ import type { ReactNode } from "react";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display text-2xl font-extrabold tracking-tight ${className}`}>
-      <span style={{ color: "#CDD917" }}>en</span>
-      <span style={{ color: "#2B2B23" }}>plan</span>
-      <span
-        aria-hidden
-        className="ml-0.5 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full align-middle"
-        style={{ backgroundColor: "#2B2B23" }}
-      />
-    </span>
+    <img
+      src="/assets/logo.svg"
+      alt="enplan."
+      className={`h-7 w-auto ${className}`}
+    />
   );
 }
 
