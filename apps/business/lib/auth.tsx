@@ -72,7 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       (_event, s) => {
         setSession(s)
         if (s?.access_token) {
-          fetchSubscription(s.access_token)
+          setLoading(true)
+          fetchSubscription(s.access_token).finally(() => setLoading(false))
         } else {
           setSubscription(null)
         }

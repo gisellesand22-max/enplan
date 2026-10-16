@@ -82,7 +82,7 @@ export default function AdminNegociosPage() {
           </thead>
           <tbody>
             {filtered.map((n) => (
-              <tr key={n.id} className="border-b border-arena-dark/50 last:border-0">
+              <tr key={n.id} className={`border-b border-arena-dark/50 last:border-0 ${!n.activo ? 'bg-red-50' : ''}`}>
                 <td className="px-4 py-3">
                   <input
                     type="checkbox"
@@ -91,10 +91,12 @@ export default function AdminNegociosPage() {
                     disabled={n.email === '—'}
                   />
                 </td>
-                <td className="px-4 py-3">{n.nombre}</td>
+                <td className={`px-4 py-3 ${!n.activo ? 'font-semibold text-red-700' : ''}`}>{n.nombre}</td>
                 <td className="px-4 py-3">{n.email}</td>
                 <td className="px-4 py-3">{n.categoria}</td>
-                <td className="px-4 py-3">{n.activo ? 'Sí' : 'No'}</td>
+                <td className={`px-4 py-3 ${!n.activo ? 'font-semibold text-red-700' : ''}`}>
+                  {n.activo ? 'Sí' : 'No, inactivo'}
+                </td>
                 <td className="px-4 py-3">{n.plan}</td>
                 <td className={`px-4 py-3 ${n.subPlan !== n.plan && n.subPlan !== '—' ? 'font-semibold text-orange-600' : ''}`}>
                   {n.subPlan}
