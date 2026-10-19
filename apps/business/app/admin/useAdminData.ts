@@ -43,12 +43,25 @@ export type AdminPromocion = {
   created_at: string
 }
 
+export type AdminActivacion = {
+  id: string
+  user_id: string
+  negocio_id: string
+  promo_id: string
+  codigo_validacion: string
+  estado: string
+  ahorro_calculado: number | null
+  timestamp_activacion: string
+  timestamp_uso: string | null
+}
+
 export function useAdminData() {
   const { session } = useAuth()
   const [users, setUsers] = useState<AdminUser[]>([])
   const [negocios, setNegocios] = useState<AdminNegocio[]>([])
   const [suscripciones, setSuscripciones] = useState<AdminSuscripcion[]>([])
   const [promociones, setPromociones] = useState<AdminPromocion[]>([])
+  const [activaciones, setActivaciones] = useState<AdminActivacion[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -62,9 +75,10 @@ export function useAdminData() {
         setNegocios(data.negocios ?? [])
         setSuscripciones(data.suscripciones ?? [])
         setPromociones(data.promociones ?? [])
+        setActivaciones(data.activaciones ?? [])
       })
       .finally(() => setLoading(false))
   }, [session?.access_token])
 
-  return { users, negocios, suscripciones, promociones, loading }
+  return { users, negocios, suscripciones, promociones, activaciones, loading }
 }
