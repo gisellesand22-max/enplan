@@ -18,7 +18,7 @@ function formatMXN(cents: number) {
 }
 
 export default function AdminOverviewPage() {
-  const { users, negocios, suscripciones, loading } = useAdminData()
+  const { users, negocios, suscripciones, promociones, loading } = useAdminData()
   const { session } = useAuth()
   const [stripeStats, setStripeStats] = useState<{
     totalPaidCents: number
@@ -46,6 +46,7 @@ export default function AdminOverviewPage() {
   const activos = negocios.filter((n) => n.activo).length
   const inactivos = negocios.filter((n) => !n.activo).length
   const suscripcionesActivas = suscripciones.filter((s) => ['activa', 'trial', 'active', 'trialing'].includes(s.estado)).length
+  const promosActivas = promociones.filter((p) => p.activa).length
 
   const porPlan: Record<string, number> = {}
   suscripciones.forEach((s) => { porPlan[s.plan] = (porPlan[s.plan] ?? 0) + 1 })
@@ -61,6 +62,8 @@ export default function AdminOverviewPage() {
           <StatCard label="Negocios activos" value={activos} />
           <StatCard label="Negocios inactivos" value={inactivos} />
           <StatCard label="Suscripciones (incl. prueba)" value={suscripcionesActivas} />
+          <StatCard label="Promos totales" value={promociones.length} />
+          <StatCard label="Promos activas" value={promosActivas} />
           {Object.entries(porPlan).map(([plan, count]) => (
             <StatCard key={plan} label={`Plan ${plan}`} value={count} />
           ))}

@@ -21,15 +21,17 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 403 })
   }
 
-  const [{ data: users }, { data: negocios }, { data: suscripciones }] = await Promise.all([
+  const [{ data: users }, { data: negocios }, { data: suscripciones }, { data: promociones }] = await Promise.all([
     supabase.from('users').select('id, email, nombre, role, plan_consumidor, created_at').order('created_at', { ascending: false }),
     supabase.from('negocios').select('id, user_id, nombre, categoria, plan, activo, created_at'),
     supabase.from('suscripciones').select('email, plan, estado, precio_mensual, periodo_fin, created_at'),
+    supabase.from('promociones').select('id, negocio_id, tipo, titulo, valor, activa, fecha_inicio, fecha_fin, created_at').order('created_at', { ascending: false }),
   ])
 
   return NextResponse.json({
     users: users ?? [],
     negocios: negocios ?? [],
     suscripciones: suscripciones ?? [],
+    promociones: promociones ?? [],
   })
 }

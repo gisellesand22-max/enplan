@@ -31,11 +31,24 @@ export type AdminSuscripcion = {
   created_at: string
 }
 
+export type AdminPromocion = {
+  id: string
+  negocio_id: string
+  tipo: string
+  titulo: string
+  valor: string | null
+  activa: boolean
+  fecha_inicio: string | null
+  fecha_fin: string | null
+  created_at: string
+}
+
 export function useAdminData() {
   const { session } = useAuth()
   const [users, setUsers] = useState<AdminUser[]>([])
   const [negocios, setNegocios] = useState<AdminNegocio[]>([])
   const [suscripciones, setSuscripciones] = useState<AdminSuscripcion[]>([])
+  const [promociones, setPromociones] = useState<AdminPromocion[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -48,9 +61,10 @@ export function useAdminData() {
         setUsers(data.users ?? [])
         setNegocios(data.negocios ?? [])
         setSuscripciones(data.suscripciones ?? [])
+        setPromociones(data.promociones ?? [])
       })
       .finally(() => setLoading(false))
   }, [session?.access_token])
 
-  return { users, negocios, suscripciones, loading }
+  return { users, negocios, suscripciones, promociones, loading }
 }
