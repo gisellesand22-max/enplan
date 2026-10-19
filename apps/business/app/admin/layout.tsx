@@ -15,7 +15,7 @@ const NAV = [
 ]
 
 function AdminGuard({ children }: { children: React.ReactNode }) {
-  const { session, loading } = useAuth()
+  const { session, loading, signOut } = useAuth()
   const router = useRouter()
   const [checking, setChecking] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
@@ -46,8 +46,19 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
   if (!isAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-6 text-center">
-        <p className="text-sm text-carbon/50">No autorizado.</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
+        <p className="text-sm text-carbon/50">
+          No autorizado para <span className="font-medium text-carbon">{session.user.email}</span>.
+        </p>
+        <button
+          onClick={async () => {
+            await signOut()
+            router.replace('/login')
+          }}
+          className="text-sm font-semibold text-carbon underline-offset-2 hover:underline"
+        >
+          Cerrar sesión e iniciar con otra cuenta
+        </button>
       </div>
     )
   }
