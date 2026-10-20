@@ -69,6 +69,8 @@ type NegocioRow = {
   direccion: string | null;
   telefono: string | null;
   whatsapp: string | null;
+  instagram: string | null;
+  tiktok: string | null;
   horarios: Record<string, string | HorarioDia> | null;
   plan: string;
   logo_url: string | null;
@@ -95,6 +97,8 @@ function mapNegocio(row: NegocioRow, redemptions = 0): Business {
     address: row.direccion ?? "",
     phone: row.telefono ?? "",
     whatsapp: row.whatsapp ?? "",
+    instagram: row.instagram ?? "",
+    tiktok: row.tiktok ?? "",
     hours: formatHorarios(row.horarios),
     description: row.descripcion ?? "",
     promos: (row.promociones ?? []).map(mapPromo),

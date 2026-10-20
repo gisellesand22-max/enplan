@@ -87,6 +87,7 @@ export interface Negocio {
   telefono: string
   website: string
   instagram: string
+  tiktok: string
   plan: PlanNegocio
   logoUrl: string | null
   coverUrl: string | null
@@ -187,6 +188,7 @@ export const DEMO_NEGOCIO: Negocio = {
   telefono: '449 123 4567',
   website: '',
   instagram: '@cafelaestacion',
+  tiktok: '',
   plan: 'pro',
   logoUrl: null,
   coverUrl: null,

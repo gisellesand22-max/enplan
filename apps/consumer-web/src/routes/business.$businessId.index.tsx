@@ -1,5 +1,23 @@
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
 import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Heart } from "lucide-react";
+
+function InstagramIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function TiktokIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18V6a3 3 0 1 0 3 3V3a6 6 0 0 0 6 6" />
+    </svg>
+  );
+}
 import type { Business } from "@/lib/enplan-data";
 import { fetchNegocio } from "@/lib/negocios";
 import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
@@ -85,6 +103,12 @@ function BusinessPage() {
   // Cada negocio tiene SU WhatsApp (viene del dato del negocio, no hardcodeado)
   const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(WA_MESSAGE)}`;
   const telUrl = `tel:${business.phone.replace(/\s/g, "")}`;
+  const igUrl = business.instagram
+    ? `https://instagram.com/${business.instagram.replace(/^@/, "")}`
+    : null;
+  const ttUrl = business.tiktok
+    ? `https://tiktok.com/@${business.tiktok.replace(/^@/, "")}`
+    : null;
 
   return (
     <MobileShell showNav={false}>
@@ -168,23 +192,45 @@ function BusinessPage() {
         </div>
 
         {/* Action buttons */}
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-5 flex gap-1.5">
           <a
             href={telUrl}
-            className="flex items-center justify-center gap-2 rounded-full border border-[#2B2B23] py-2.5 text-sm font-semibold text-[#2B2B23]"
+            className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#2B2B23] py-2 text-xs font-semibold text-[#2B2B23]"
             style={bodyFont}
           >
-            <Phone size={16} /> Llamar
+            <Phone size={14} /> Llamar
           </a>
           <a
             href={waUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="flex items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-semibold"
+            className="flex flex-1 items-center justify-center gap-1 rounded-full border py-2 text-xs font-semibold"
             style={{ ...bodyFont, borderColor: "#25D366", color: "#25D366" }}
           >
-            <MessageCircle size={16} /> WhatsApp
+            <MessageCircle size={14} /> WhatsApp
           </a>
+          {igUrl && (
+            <a
+              href={igUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border py-2 text-xs font-semibold"
+              style={{ ...bodyFont, borderColor: "#E1306C", color: "#E1306C" }}
+            >
+              <InstagramIcon /> Instagram
+            </a>
+          )}
+          {ttUrl && (
+            <a
+              href={ttUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#2B2B23] py-2 text-xs font-semibold text-[#2B2B23]"
+              style={bodyFont}
+            >
+              <TiktokIcon /> TikTok
+            </a>
+          )}
         </div>
 
         {/* Photo gallery */}

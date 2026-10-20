@@ -159,6 +159,12 @@ export default function PerfilPage() {
     ) {
       errs.instagram = 'Formato inválido (ej. @tunegocio)'
     }
+    if (
+      negocio.tiktok &&
+      !/^@?[\w.]{1,30}$/.test(negocio.tiktok)
+    ) {
+      errs.tiktok = 'Formato inválido (ej. @tunegocio)'
+    }
     if (negocio.descripcion.length > DESC_MAX) {
       errs.descripcion = `Máximo ${DESC_MAX} caracteres`
     }
@@ -507,6 +513,15 @@ export default function PerfilPage() {
             error={errors.instagram}
           />
         </div>
+        <div>
+          <Input
+            label="TikTok"
+            placeholder="@tunegocio"
+            value={negocio.tiktok}
+            onChange={(e) => updateNegocio({ tiktok: e.target.value })}
+            error={errors.tiktok}
+          />
+        </div>
 
         <Button type="submit" fullWidth>
           {saved ? (
@@ -831,8 +846,10 @@ export default function PerfilPage() {
               </div>
             )}
 
-            {negocio.instagram && (
-              <p className="mt-2 text-xs text-carbon/35">{negocio.instagram}</p>
+            {(negocio.instagram || negocio.tiktok) && (
+              <p className="mt-2 text-xs text-carbon/35">
+                {[negocio.instagram, negocio.tiktok].filter(Boolean).join(' · ')}
+              </p>
             )}
           </div>
         </div>

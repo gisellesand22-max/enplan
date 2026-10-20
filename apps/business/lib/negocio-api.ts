@@ -78,6 +78,7 @@ export function mapNegocioFromDb(row: any): Negocio {
     telefono: row.telefono ?? '',
     website: row.website ?? '',
     instagram: row.instagram ?? '',
+    tiktok: row.tiktok ?? '',
     plan: row.plan ?? 'basico',
     logoUrl: row.logo_url,
     coverUrl: row.cover_url,
@@ -96,6 +97,7 @@ export function negocioPatchToDb(patch: Partial<Negocio>): Record<string, unknow
   if (patch.telefono !== undefined) db.telefono = patch.telefono
   if (patch.website !== undefined) db.website = patch.website
   if (patch.instagram !== undefined) db.instagram = patch.instagram
+  if (patch.tiktok !== undefined) db.tiktok = patch.tiktok
   if (patch.plan !== undefined) db.plan = patch.plan
   if (patch.logoUrl !== undefined) db.logo_url = patch.logoUrl
   if (patch.coverUrl !== undefined) db.cover_url = patch.coverUrl

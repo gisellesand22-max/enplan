@@ -17,6 +17,8 @@ export type Business = {
   address: string;
   phone: string;
   whatsapp: string; // número propio de CADA negocio, formato wa.me (521449...)
+  instagram: string;
+  tiktok: string;
   hours: string;
   description: string;
   promos: Promo[];
