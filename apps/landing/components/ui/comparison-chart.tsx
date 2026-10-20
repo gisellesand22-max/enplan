@@ -55,7 +55,7 @@ export function ComparisonChart() {
             </div>
 
             <a
-              href="#contacto"
+              href={`${process.env.NEXT_PUBLIC_BUSINESS_URL || 'https://negocios.enplan.app'}/registro`}
               className="mt-8 block w-full text-center font-semibold py-3 rounded-full text-sm bg-carbon text-white hover:bg-carbon-700 transition-colors"
             >
               Comenzar gratis →

@@ -134,14 +134,6 @@ const faqs = [
   },
 ]
 
-const categorias = [
-  { value: 'comida', label: 'Comida' },
-  { value: 'belleza', label: 'Belleza' },
-  { value: 'fitness', label: 'Fitness' },
-  { value: 'ocio', label: 'Ocio' },
-
-]
-
 const planIds: Record<string, string> = {
   'Básico': 'basico',
   'Pro': 'pro',
@@ -149,42 +141,8 @@ const planIds: Record<string, string> = {
 }
 
 export default function BecomeAPartnerPage() {
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const registroUrl = process.env.NEXT_PUBLIC_BUSINESS_URL || 'https://negocios.enplan.app'
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setSubmitting(true)
-    setError('')
-
-    const form = e.currentTarget
-    const data = {
-      negocio: (form.elements.namedItem('negocio') as HTMLInputElement).value,
-      contacto: (form.elements.namedItem('contacto') as HTMLInputElement).value,
-      email: (form.elements.namedItem('email') as HTMLInputElement).value,
-      telefono: (form.elements.namedItem('telefono') as HTMLInputElement).value,
-      categoria: (form.elements.namedItem('categoria') as HTMLSelectElement).value,
-      mensaje: (form.elements.namedItem('mensaje') as HTMLTextAreaElement).value,
-    }
-
-    try {
-      const res = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-
-      if (!res.ok) throw new Error()
-      setSubmitted(true)
-    } catch {
-      setError('Hubo un error. Intenta de nuevo o escríbenos a hola@enplan.app')
-    } finally {
-      setSubmitting(false)
-    }
-  }
 
   return (
     <>
@@ -252,10 +210,10 @@ export default function BecomeAPartnerPage() {
           </p>
           <div className="mt-10">
             <a
-              href="#contacto"
+              href={`${registroUrl}/registro`}
               className="border-2 border-carbon text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
             >
-              Solicitar mi lugar
+              Crear mi cuenta gratis
               <IconArrowRight size={20} />
             </a>
           </div>
@@ -442,121 +400,6 @@ export default function BecomeAPartnerPage() {
         </div>
       </section>
 
-      {/* Contact Form */}
-      <section id="contacto" className="section-padding bg-white">
-        <div className="container-landing mx-auto max-w-2xl">
-          <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-center mb-4">
-            ¿Listo para empezar?
-          </h2>
-          <p className="text-center text-carbon/50 mb-10">
-            Déjanos tus datos y te contactamos en menos de 24 horas.
-          </p>
-
-          {submitted ? (
-            <div className="text-center bg-lima/10 rounded-2xl p-10 border border-lima/20">
-              <div className="w-16 h-16 bg-lima rounded-full flex items-center justify-center mx-auto mb-4">
-                <IconCheck size={32} className="text-carbon" />
-              </div>
-              <h3 className="font-montserrat font-bold text-xl mb-2">¡Recibimos tu solicitud!</h3>
-              <p className="text-carbon/50 text-sm">
-                Nuestro equipo te contactará pronto para agendar una demo personalizada.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-4">
-                  {error}
-                </div>
-              )}
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-medium text-carbon/70 mb-1.5">
-                    Nombre del negocio
-                  </label>
-                  <input
-                    name="negocio"
-                    type="text"
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm transition-colors"
-                    placeholder="Café Central"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-carbon/70 mb-1.5">
-                    Nombre del contacto
-                  </label>
-                  <input
-                    name="contacto"
-                    type="text"
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm transition-colors"
-                    placeholder="Carlos Mendoza"
-                  />
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-medium text-carbon/70 mb-1.5">Email</label>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm transition-colors"
-                    placeholder="carlos@cafecentral.mx"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-carbon/70 mb-1.5">
-                    Teléfono
-                  </label>
-                  <input
-                    name="telefono"
-                    type="tel"
-                    className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm transition-colors"
-                    placeholder="449 123 4567"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-carbon/70 mb-1.5">Categoría</label>
-                <select
-                  name="categoria"
-                  required
-                  className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm transition-colors"
-                >
-                  <option value="">Selecciona una categoría</option>
-                  {categorias.map((c) => (
-                    <option key={c.value} value={c.value}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-carbon/70 mb-1.5">
-                  Mensaje (opcional)
-                </label>
-                <textarea
-                  name="mensaje"
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-xl bg-arena border border-arena-dark/30 focus:border-carbon focus:outline-none text-sm resize-none transition-colors"
-                  placeholder="Cuéntanos sobre tu negocio..."
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full bg-lima text-carbon font-bold py-3.5 rounded-full text-lg hover:bg-lima-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submitting ? 'Enviando...' : 'Enviar solicitud'}
-                {!submitting && <IconArrowRight size={20} />}
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="section-padding">
         <div className="container-landing mx-auto max-w-2xl">
@@ -605,10 +448,10 @@ export default function BecomeAPartnerPage() {
             Solo 50 negocios en el lanzamiento de Aguascalientes. Primer mes gratis, sin permanencia.
           </p>
           <a
-            href="#contacto"
+            href={`${registroUrl}/registro`}
             className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
           >
-            Asegurar mi lugar
+            Crear mi cuenta gratis
             <IconArrowRight size={20} />
           </a>
         </div>
