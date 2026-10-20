@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
-import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Users, Heart } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Heart } from "lucide-react";
 import type { Business } from "@/lib/enplan-data";
 import { fetchNegocio } from "@/lib/negocios";
 import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
@@ -222,17 +222,6 @@ function BusinessPage() {
               </button>
             </div>
           ))}
-        </div>
-
-        {/* Usage counter / social proof */}
-        <div className="mb-8 flex items-center gap-3 rounded-2xl bg-[#F3F1E9] p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF6B35]">
-            <Users size={16} className="text-white" />
-          </div>
-          <p className="text-[13px] leading-snug text-[#2B2B23]" style={bodyFont}>
-            <span className="font-display font-bold">{business.redemptions} usuarios</span> han
-            visitado este negocio gracias a enplan.
-          </p>
         </div>
       </div>
       </div>
