@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState, useCallback, useEffect } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   IconCamera,
@@ -611,12 +612,20 @@ export default function PerfilPage() {
               <span className="text-xs font-medium text-carbon/40"> /mes</span>
             </p>
           </div>
-          <a
-            href="/cancelar-plan"
-            className="rounded-xl border-2 border-carbon px-5 py-2.5 text-sm font-semibold text-carbon transition-colors hover:bg-carbon/5"
-          >
-            Cancelar plan
-          </a>
+          <div className="flex flex-col items-end gap-2">
+            <Link
+              href="/cambiar-plan"
+              className="rounded-xl bg-lima px-5 py-2.5 text-sm font-semibold text-carbon transition-colors hover:bg-lima-400"
+            >
+              Cambiar de plan
+            </Link>
+            <Link
+              href="/cancelar-plan"
+              className="text-xs font-medium text-carbon/40 underline-offset-2 hover:text-carbon/60 hover:underline"
+            >
+              Cancelar plan
+            </Link>
+          </div>
         </div>
 
         {/* Stripe portal */}
