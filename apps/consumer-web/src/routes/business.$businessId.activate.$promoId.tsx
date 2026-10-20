@@ -133,8 +133,6 @@ export function ActivatedView({ benefit }: { benefit: ActiveBenefit }) {
     return () => clearInterval(t);
   }, []);
 
-  const first = benefit.code.slice(0, 2);
-  const last = benefit.code.slice(2);
   const remaining = useMemo(() => formatCountdown(benefit.expiresAt), [benefit.expiresAt]);
 
   const share = async () => {
@@ -170,24 +168,14 @@ export function ActivatedView({ benefit }: { benefit: ActiveBenefit }) {
         <p className="mt-1 text-sm text-[#2B2B23]/60">{benefit.businessName}</p>
         <p className="mt-1 text-sm font-medium text-[#2B2B23]">{benefit.promoTitle}</p>
 
-        <div className="mt-8 w-full rounded-2xl bg-white p-6 shadow-sm">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#2B2B23]/40">
-            Tu código
-          </p>
-          <p className="mt-3 font-display text-6xl font-extrabold tracking-[0.2em]">
-            <span className="text-[#2B2B23]">{first}</span>
-            <span className="text-[#CDD917]">{last}</span>
-          </p>
-          <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-[#2B2B23]/50">
-            <Clock size={13} />
-            <span>Válido por {remaining}</span>
-          </div>
-        </div>
-
-        <div className="mt-4 w-full rounded-2xl bg-[#2B2B23] p-4 text-left text-white">
+        <div className="mt-8 w-full rounded-2xl bg-[#2B2B23] p-4 text-left text-white">
           <p className="text-[11px] uppercase tracking-wider text-white/60">Muestra al negocio</p>
           <p className="mt-1 font-display text-base font-bold">{benefit.businessName}</p>
           <p className="text-sm text-white/70">{benefit.promoTitle}</p>
+          <div className="mt-3 flex items-center gap-1.5 border-t border-white/10 pt-3 text-xs text-white/50">
+            <Clock size={13} />
+            <span>Válido por {remaining}</span>
+          </div>
         </div>
 
         <button

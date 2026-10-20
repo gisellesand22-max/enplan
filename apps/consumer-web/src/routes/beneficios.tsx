@@ -103,7 +103,7 @@ function MetricPill({ text }: { text: string }) {
 
 function ActivoCard({ benefit }: { benefit: ActiveBenefit }) {
   const share = async () => {
-    const text = `Mi código enplan. para ${benefit.businessName}: ${benefit.code}`;
+    const text = `Activé "${benefit.promoTitle}" en ${benefit.businessName} con enplan.`;
     if (typeof navigator !== "undefined" && (navigator as any).share) {
       try {
         await (navigator as any).share({ title: "enplan.", text });
