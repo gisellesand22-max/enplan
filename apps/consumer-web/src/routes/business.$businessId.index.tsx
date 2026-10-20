@@ -209,7 +209,7 @@ function BusinessPage() {
           >
             <MessageCircle size={14} /> WhatsApp
           </a>
-          {igUrl && (
+          {igUrl ? (
             <a
               href={igUrl}
               target="_blank"
@@ -219,8 +219,15 @@ function BusinessPage() {
             >
               <InstagramIcon /> Instagram
             </a>
+          ) : (
+            <span
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#D6D0C4] py-2 text-xs font-semibold text-[#2B2B23]/30"
+              style={bodyFont}
+            >
+              <InstagramIcon /> Instagram
+            </span>
           )}
-          {ttUrl && (
+          {ttUrl ? (
             <a
               href={ttUrl}
               target="_blank"
@@ -230,6 +237,13 @@ function BusinessPage() {
             >
               <TiktokIcon /> TikTok
             </a>
+          ) : (
+            <span
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#D6D0C4] py-2 text-xs font-semibold text-[#2B2B23]/30"
+              style={bodyFont}
+            >
+              <TiktokIcon /> TikTok
+            </span>
           )}
         </div>
 
