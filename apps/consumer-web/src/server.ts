@@ -37,8 +37,23 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+const CANONICAL_HOST = "app.enplan.app";
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Vercel keeps the auto-generated *.vercel.app alias live alongside the
+    // custom domain — anyone with an old bookmark/shared link to it (from
+    // before app.enplan.app was connected) stays on that host for every
+    // page, since client-side nav preserves the origin it loaded from.
+    // Bounce it to the canonical domain so that stops happening.
+    const url = new URL(request.url);
+    if (url.hostname.endsWith(".vercel.app")) {
+      url.protocol = "https:";
+      url.hostname = CANONICAL_HOST;
+      url.port = "";
+      return Response.redirect(url.toString(), 308);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -29,6 +29,17 @@ type State = {
 
 const isBrowser = typeof window !== "undefined";
 
+const OAUTH_NEXT_KEY = "enplan_oauth_next";
+
+// Reads and clears the post-OAuth redirect target stashed by
+// signInWithGoogle(). Call once, right when you're about to use it.
+export function consumeOauthNext(): string | null {
+  if (!isBrowser) return null;
+  const next = sessionStorage.getItem(OAUTH_NEXT_KEY);
+  if (next) sessionStorage.removeItem(OAUTH_NEXT_KEY);
+  return next;
+}
+
 const initial: State = {
   user: null,
   sessionLoading: true,
@@ -147,7 +158,15 @@ export const enplanActions = {
     return { error: null };
   },
   async signInWithGoogle(next?: string) {
-    const redirectTo = `${window.location.origin}/login${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+    // Supabase rewrites the URL (strips ?code=... and everything else in the
+    // query string with it) right after processing the OAuth callback, so a
+    // ?next=... param doesn't reliably survive the round-trip to Google and
+    // back. Stash it in sessionStorage instead — login.tsx reads it from
+    // there once the session lands.
+    if (isBrowser && next) {
+      sessionStorage.setItem(OAUTH_NEXT_KEY, next);
+    }
+    const redirectTo = `${window.location.origin}/login`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo },

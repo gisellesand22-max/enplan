@@ -1,8 +1,8 @@
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
 import { MapBackdrop } from "@/components/enplan/MapBackdrop";
-import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
+import { consumeOauthNext, enplanActions, useEnplanStore } from "@/lib/enplan-store";
 import { z } from "zod";
 
 const search = z.object({
@@ -33,8 +33,18 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
+  // Read sessionStorage exactly once per mount — this component re-renders
+  // more than once while !sessionLoading && user stays true (before the
+  // navigate below actually takes effect), and consumeOauthNext() deletes
+  // the key as it reads it, so a second read on a later render would see it
+  // already gone and silently fall back to "/".
+  const oauthNextRef = useRef<string | null | undefined>(undefined);
+  if (oauthNextRef.current === undefined) {
+    oauthNextRef.current = consumeOauthNext();
+  }
+
   if (!sessionLoading && user) {
-    navigate({ to: next ?? "/", replace: true });
+    navigate({ to: oauthNextRef.current ?? next ?? "/", replace: true });
     return null;
   }
 
