@@ -19,6 +19,7 @@ import { Route as BeneficiosRouteImport } from './routes/beneficios'
 import { Route as AjustesRouteImport } from './routes/ajustes'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BusinessBusinessIdRouteImport } from './routes/business.$businessId'
+import { Route as BusinessBusinessIdIndexRouteImport } from './routes/business.$businessId.index'
 import { Route as BusinessBusinessIdActivatePromoIdRouteImport } from './routes/business.$businessId.activate.$promoId'
 
 const TerminosRoute = TerminosRouteImport.update({
@@ -71,6 +72,11 @@ const BusinessBusinessIdRoute = BusinessBusinessIdRouteImport.update({
   path: '/business/$businessId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BusinessBusinessIdIndexRoute = BusinessBusinessIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BusinessBusinessIdRoute,
+} as any)
 const BusinessBusinessIdActivatePromoIdRoute =
   BusinessBusinessIdActivatePromoIdRouteImport.update({
     id: '/activate/$promoId',
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/business/$businessId': typeof BusinessBusinessIdRouteWithChildren
+  '/business/$businessId/': typeof BusinessBusinessIdIndexRoute
   '/business/$businessId/activate/$promoId': typeof BusinessBusinessIdActivatePromoIdRoute
 }
 export interface FileRoutesByTo {
@@ -101,7 +108,7 @@ export interface FileRoutesByTo {
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
-  '/business/$businessId': typeof BusinessBusinessIdRouteWithChildren
+  '/business/$businessId': typeof BusinessBusinessIdIndexRoute
   '/business/$businessId/activate/$promoId': typeof BusinessBusinessIdActivatePromoIdRoute
 }
 export interface FileRoutesById {
@@ -116,6 +123,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/business/$businessId': typeof BusinessBusinessIdRouteWithChildren
+  '/business/$businessId/': typeof BusinessBusinessIdIndexRoute
   '/business/$businessId/activate/$promoId': typeof BusinessBusinessIdActivatePromoIdRoute
 }
 export interface FileRouteTypes {
@@ -131,6 +139,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terminos'
     | '/business/$businessId'
+    | '/business/$businessId/'
     | '/business/$businessId/activate/$promoId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terminos'
     | '/business/$businessId'
+    | '/business/$businessId/'
     | '/business/$businessId/activate/$promoId'
   fileRoutesById: FileRoutesById
 }
@@ -245,6 +255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessBusinessIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/business/$businessId/': {
+      id: '/business/$businessId/'
+      path: '/'
+      fullPath: '/business/$businessId/'
+      preLoaderRoute: typeof BusinessBusinessIdIndexRouteImport
+      parentRoute: typeof BusinessBusinessIdRoute
+    }
     '/business/$businessId/activate/$promoId': {
       id: '/business/$businessId/activate/$promoId'
       path: '/activate/$promoId'
@@ -256,10 +273,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface BusinessBusinessIdRouteChildren {
+  BusinessBusinessIdIndexRoute: typeof BusinessBusinessIdIndexRoute
   BusinessBusinessIdActivatePromoIdRoute: typeof BusinessBusinessIdActivatePromoIdRoute
 }
 
 const BusinessBusinessIdRouteChildren: BusinessBusinessIdRouteChildren = {
+  BusinessBusinessIdIndexRoute: BusinessBusinessIdIndexRoute,
   BusinessBusinessIdActivatePromoIdRoute:
     BusinessBusinessIdActivatePromoIdRoute,
 }
