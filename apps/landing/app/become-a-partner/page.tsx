@@ -166,7 +166,7 @@ export default function BecomeAPartnerPage() {
           <div className="mt-10">
             <a
               href={`${registroUrl}/registro`}
-              className="border-2 border-carbon text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
+              className="bg-gradient-to-r from-lima-400 via-lima to-lima-600 text-carbon font-bold px-8 py-4 rounded-full text-lg hover:brightness-95 transition-all inline-flex items-center gap-2"
             >
               Crear mi cuenta gratis
               <IconArrowRight size={20} />
@@ -378,7 +378,7 @@ export default function BecomeAPartnerPage() {
           </p>
           <a
             href={`${registroUrl}/registro`}
-            className="border-2 border-carbon text-carbon font-bold px-10 py-4 rounded-full text-lg hover:bg-carbon/5 transition-colors inline-flex items-center gap-2"
+            className="bg-gradient-to-r from-lima-400 via-lima to-lima-600 text-carbon font-bold px-10 py-4 rounded-full text-lg hover:brightness-95 transition-all inline-flex items-center gap-2"
           >
             Crear mi cuenta gratis
             <IconArrowRight size={20} />
