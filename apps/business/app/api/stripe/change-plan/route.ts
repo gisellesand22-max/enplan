@@ -48,24 +48,40 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 })
     }
 
-    const subscription = await stripe.subscriptions.retrieve(subscriptionId)
-    const itemId = subscription.items.data[0]?.id
-
-    if (!itemId) {
-      return NextResponse.json(
-        { error: 'No se encontró el item de suscripción' },
-        { status: 400 },
-      )
+    // Cuentas de cortesía (negocios que diste de alta gratis) tienen un
+    // stripe_subscription_id que no existe de verdad en Stripe. En vez de
+    // fallar, para esos casos solo actualizamos el plan en nuestra base de
+    // datos — no hay nada que prorratear porque no hay cobro real.
+    let billedByStripe = true
+    try {
+      const subscription = await stripe.subscriptions.retrieve(subscriptionId)
+      const itemId = subscription.items.data[0]?.id
+      if (!itemId) {
+        return NextResponse.json(
+          { error: 'No se encontró el item de suscripción' },
+          { status: 400 },
+        )
+      }
+      await stripe.subscriptions.update(subscriptionId, {
+        items: [{ id: itemId, price: PLAN_PRICES[newPlan] }],
+        proration_behavior: 'create_prorations',
+        metadata: { plan: newPlan },
+      })
+    } catch (stripeErr) {
+      const isMissing =
+        stripeErr instanceof Stripe.errors.StripeError && stripeErr.code === 'resource_missing'
+      if (!isMissing) throw stripeErr
+      billedByStripe = false
     }
 
-    const updated = await stripe.subscriptions.update(subscriptionId, {
-      items: [{ id: itemId, price: PLAN_PRICES[newPlan] }],
-      proration_behavior: 'create_prorations',
-      metadata: { plan: newPlan },
-    })
+    await supabase.from('suscripciones').update({ plan: newPlan }).eq('stripe_subscription_id', subscriptionId)
+    const { data: negocioUser } = await supabase.from('users').select('id').eq('email', user.email).maybeSingle()
+    if (negocioUser) {
+      await supabase.from('negocios').update({ plan: newPlan }).eq('user_id', negocioUser.id)
+    }
 
     return NextResponse.json({
-      status: updated.status,
+      status: billedByStripe ? 'updated' : 'updated_local_only',
       plan: newPlan,
     })
   } catch (err) {
