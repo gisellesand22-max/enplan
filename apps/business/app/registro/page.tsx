@@ -134,6 +134,17 @@ function RegistroForm() {
             </p>
           )}
 
+          <p className="text-center text-xs text-carbon/45">
+            Al crear tu cuenta aceptas nuestros{' '}
+            <a href="https://app.enplan.app/terminos" className="font-medium text-carbon/70 hover:underline">
+              Términos
+            </a>{' '}
+            y nuestra{' '}
+            <a href="https://app.enplan.app/privacidad" className="font-medium text-carbon/70 hover:underline">
+              Política de privacidad
+            </a>.
+          </p>
+
           <Button type="submit" fullWidth loading={loading}>
             Crear cuenta
           </Button>

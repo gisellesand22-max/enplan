@@ -147,6 +147,16 @@ function LoginForm() {
             Regístrate
           </Link>
         </p>
+
+        <p className="mt-8 text-center text-xs text-carbon/40">
+          <a href="https://app.enplan.app/terminos" className="hover:text-carbon/70 hover:underline">
+            Términos
+          </a>
+          {' · '}
+          <a href="https://app.enplan.app/privacidad" className="hover:text-carbon/70 hover:underline">
+            Privacidad
+          </a>
+        </p>
       </div>
     </main>
   )

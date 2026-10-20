@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Montserrat, Work_Sans } from 'next/font/google'
 import './globals.css'
+import { WhatsAppButton } from '../components/WhatsAppButton'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${montserrat.variable} ${workSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   )
 }

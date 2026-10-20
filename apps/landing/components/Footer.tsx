@@ -24,8 +24,12 @@ export function Footer() {
 
             <div className="space-y-2">
               <p className="text-xs font-semibold text-carbon/40 uppercase tracking-wider">Legal</p>
-              <p className="text-sm text-carbon/50">Privacidad</p>
-              <p className="text-sm text-carbon/50">Términos</p>
+              <a href="https://app.enplan.app/privacidad" className="block text-sm text-carbon/50 hover:text-carbon transition-colors">
+                Privacidad
+              </a>
+              <a href="https://app.enplan.app/terminos" className="block text-sm text-carbon/50 hover:text-carbon transition-colors">
+                Términos
+              </a>
             </div>
           </div>
         </div>

@@ -16,13 +16,11 @@ export const Route = createFileRoute("/terminos")({
 const CONTENT = `
 # Términos y Condiciones — enplan.
 
-> ⚠️ **Plantilla base.** Reemplaza los campos entre [corchetes] y haz que un abogado la revise antes de publicarla, sobre todo las secciones de pagos, responsabilidad y facturación. No es asesoría legal.
-
-**Última actualización:** [fecha]
+**Última actualización:** 20 de octubre de 2026
 
 ## 1. Aceptación
 
-Estos Términos y Condiciones ("Términos") regulan el uso de la plataforma enplan. (sitio web, aplicación para consumidores y panel de negocios) operada por [Razón social/nombre], RFC [RFC], con domicilio en [domicilio], Aguascalientes, México. Al usar enplan. aceptas estos Términos.
+Estos Términos y Condiciones ("Términos") regulan el uso de la plataforma enplan. (sitio web, aplicación para consumidores y panel de negocios), con operaciones en Aguascalientes, México. Contacto: **hola@enplan.app** · 442 128 1914. Al usar enplan. aceptas estos Términos.
 
 ## 2. Definiciones
 
@@ -63,7 +61,7 @@ No está permitido: usar la plataforma con fines ilícitos, suplantar identidade
 
 ## 8. Propiedad intelectual
 
-La marca "enplan.", el logotipo, el diseño y el software son propiedad de [Razón social/nombre]. No se otorga ningún derecho sobre ellos salvo el uso permitido de la plataforma.
+La marca "enplan.", el logotipo, el diseño y el software son propiedad de enplan. No se otorga ningún derecho sobre ellos salvo el uso permitido de la plataforma.
 
 ## 9. Limitación de responsabilidad
 
@@ -75,7 +73,7 @@ Podemos suspender o terminar cuentas que incumplan estos Términos. Tú puedes d
 
 ## 11. Modificaciones
 
-Podemos modificar estos Términos. La versión vigente estará en **[enplan.app/terminos]** con su fecha de actualización. El uso continuado implica aceptación.
+Podemos modificar estos Términos. La versión vigente estará en **app.enplan.app/terminos** con su fecha de actualización. El uso continuado implica aceptación.
 
 ## 12. Ley aplicable y jurisdicción
 
@@ -83,7 +81,7 @@ Estos Términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cua
 
 ## 13. Contacto
 
-Dudas sobre estos Términos: **[correo, ej. hola@enplan.app]**.
+Dudas sobre estos Términos: **hola@enplan.app** · 442 128 1914.
 `;
 
 function TerminosPage() {

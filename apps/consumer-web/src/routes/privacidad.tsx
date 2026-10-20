@@ -16,15 +16,13 @@ export const Route = createFileRoute("/privacidad")({
 const CONTENT = `
 # Aviso de Privacidad — enplan.
 
-> ⚠️ **Plantilla base.** Complétala con tus datos reales (los campos entre [corchetes]) y pídele a un abogado o contador que la revise antes de publicarla. Este documento es un punto de partida conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), no asesoría legal.
-
-**Última actualización:** [fecha]
+**Última actualización:** 20 de octubre de 2026
 
 ## 1. Responsable del tratamiento de tus datos
 
-[Razón social o nombre completo del responsable] (en adelante, **"enplan."**), con domicilio en [calle, número, colonia, C.P., Aguascalientes, México] y RFC [RFC], es responsable del uso y protección de tus datos personales, en términos del presente Aviso de Privacidad.
+**enplan.**, con operaciones en Aguascalientes, México, es responsable del uso y protección de tus datos personales, en términos del presente Aviso de Privacidad.
 
-Contacto para temas de privacidad: **[correo, ej. privacidad@enplan.app]**.
+Contacto para temas de privacidad: **hola@enplan.app** · 442 128 1914.
 
 ## 2. Datos personales que recabamos
 
@@ -52,7 +50,7 @@ No recabamos datos personales sensibles.
 - Enviarte comunicaciones de marketing, novedades y nuevas promociones.
 - Elaborar estadísticas agregadas y mejorar el servicio.
 
-Si no deseas que tus datos se usen para las finalidades secundarias, envía un correo a [correo] indicándolo. Tu negativa no será motivo para negarte el servicio.
+Si no deseas que tus datos se usen para las finalidades secundarias, envía un correo a **hola@enplan.app** indicándolo. Tu negativa no será motivo para negarte el servicio.
 
 ## 4. Transferencias de datos
 
@@ -68,7 +66,7 @@ Estas transferencias son las necesarias para prestarte el servicio. No vendemos 
 
 Tienes derecho a **Acceder, Rectificar, Cancelar** tus datos personales u **Oponerte** a su tratamiento (derechos ARCO), así como a revocar tu consentimiento.
 
-Para ejercerlos, envía tu solicitud a **[correo]** indicando: (i) tu nombre y medio para contactarte, (ii) el derecho que deseas ejercer y (iii) la descripción clara de los datos. Responderemos en un plazo máximo de 20 días hábiles.
+Para ejercerlos, envía tu solicitud a **hola@enplan.app** indicando: (i) tu nombre y medio para contactarte, (ii) el derecho que deseas ejercer y (iii) la descripción clara de los datos. Responderemos en un plazo máximo de 20 días hábiles.
 
 ## 6. Cookies y tecnologías de rastreo
 
@@ -76,7 +74,7 @@ Utilizamos cookies y tecnologías similares para recordar tus preferencias, mant
 
 ## 7. Cambios al Aviso de Privacidad
 
-Podemos actualizar este Aviso. Publicaremos la versión vigente en **[enplan.app/privacidad]** e indicaremos la fecha de última actualización.
+Podemos actualizar este Aviso. Publicaremos la versión vigente en **app.enplan.app/privacidad** e indicaremos la fecha de última actualización.
 
 ## 8. Consentimiento
 

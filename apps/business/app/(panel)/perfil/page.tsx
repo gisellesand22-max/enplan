@@ -830,7 +830,7 @@ export default function PerfilPage() {
       </div>
 
       {/* Sign out */}
-      <div className="flex justify-center pb-4">
+      <div className="flex flex-col items-center gap-3 pb-4">
         <button
           type="button"
           onClick={async () => {
@@ -841,6 +841,15 @@ export default function PerfilPage() {
         >
           <IconLogout size={16} /> Cerrar sesión
         </button>
+        <p className="text-xs text-carbon/35">
+          <a href="https://app.enplan.app/terminos" className="hover:text-carbon/60 hover:underline">
+            Términos
+          </a>
+          {' · '}
+          <a href="https://app.enplan.app/privacidad" className="hover:text-carbon/60 hover:underline">
+            Privacidad
+          </a>
+        </p>
       </div>
     </div>
   )
