@@ -133,14 +133,7 @@ function ActivoCard({ benefit }: { benefit: ActiveBenefit }) {
       <p className="mt-3 text-sm text-[#2B2B23]" style={bodyFont}>
         {benefit.promoTitle}
       </p>
-      <div className="mt-4 flex justify-center">
-        <div className="rounded-lg border-2 border-[#CDD917] bg-white px-6 py-3">
-          <p className="font-display text-5xl font-bold tracking-widest text-[#2B2B23]">
-            {benefit.code}
-          </p>
-        </div>
-      </div>
-      <p className="mt-2 text-center text-xs text-[#D6D0C4]" style={bodyFont}>
+      <p className="mt-3 text-center text-xs text-[#D6D0C4]" style={bodyFont}>
         Expira en {formatCountdown(benefit.expiresAt)}
       </p>
       <button

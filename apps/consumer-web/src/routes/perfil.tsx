@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Share2, LogOut, Settings, Copy, Check, Heart, ChevronRight } from "lucide-react";
+import { Share2, LogOut, Settings, Copy, Check, Heart, ChevronRight, ChevronDown } from "lucide-react";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
 import { MapBackdrop } from "@/components/enplan/MapBackdrop";
 import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
@@ -25,6 +25,7 @@ function ProfilePage() {
   const { user, benefits, savedPlaces } = useEnplanStore();
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+  const [visitedOpen, setVisitedOpen] = useState(false);
 
   useEffect(() => {
     if (user) enplanActions.refreshBenefits();
@@ -67,10 +68,11 @@ function ProfilePage() {
 
   const stats = [
     { label: "Beneficios usados", value: String(used), accent: false },
-    { label: "Negocios visitados", value: String(visited), accent: false },
     { label: "Amigos referidos", value: String(REFERRAL_COUNT), accent: false },
     { label: "Ahorro estimado", value: `~$${ahorro.toLocaleString("es-MX")}`, accent: true },
   ];
+
+  const sortedBenefits = [...benefits].sort((a, b) => b.activatedAt - a.activatedAt);
 
 
   const copyLink = async () => {
@@ -119,13 +121,64 @@ function ProfilePage() {
 
       <section className="mt-7 px-5">
         <div className="grid grid-cols-2 gap-3">
-          {stats.map((s) => (
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="font-display text-2xl font-extrabold text-[#2B2B23]">{stats[0].value}</p>
+            <p className="mt-1 text-xs text-[#2B2B23]/55" style={bodyFont}>{stats[0].label}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setVisitedOpen((v) => !v)}
+            aria-expanded={visitedOpen}
+            className="rounded-2xl bg-white p-4 text-left shadow-sm transition-shadow hover:shadow-md"
+          >
+            <div className="flex items-center justify-between">
+              <p className="font-display text-2xl font-extrabold text-[#2B2B23]">{visited}</p>
+              <ChevronDown
+                size={16}
+                className={`text-[#2B2B23]/40 transition-transform ${visitedOpen ? "rotate-180" : ""}`}
+              />
+            </div>
+            <p className="mt-1 text-xs text-[#2B2B23]/55" style={bodyFont}>Negocios visitados</p>
+          </button>
+
+          {stats.slice(1).map((s) => (
             <div key={s.label} className="rounded-2xl bg-white p-4 shadow-sm">
               <p className={`font-display text-2xl font-extrabold ${s.accent ? "text-[#FF6B35]" : "text-[#2B2B23]"}`}>{s.value}</p>
               <p className="mt-1 text-xs text-[#2B2B23]/55" style={bodyFont}>{s.label}</p>
             </div>
           ))}
         </div>
+
+        {visitedOpen && (
+          <div className="mt-3 space-y-2">
+            {sortedBenefits.length === 0 ? (
+              <p className="rounded-2xl bg-white p-4 text-center text-sm text-[#2B2B23]/50 shadow-sm" style={bodyFont}>
+                Aún no has canjeado ningún cupón
+              </p>
+            ) : (
+              sortedBenefits.map((b) => (
+                <div key={b.id} className="flex items-center justify-between gap-3 rounded-xl bg-white p-3 shadow-sm">
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-[13px] font-bold text-[#2B2B23]">{b.businessName}</p>
+                    <p className="truncate text-[13px] text-[#2B2B23]/70" style={bodyFont}>{b.promoTitle}</p>
+                    <p className="text-xs text-[#2B2B23]/50" style={bodyFont}>
+                      {new Date(b.activatedAt).toLocaleDateString("es-MX", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-1 font-bold ${
+                      b.status === "used" ? "bg-[#D1FAE5] text-[#059669]" : "bg-[#CDD917]/20 text-[#2B2B23]"
+                    }`}
+                    style={{ ...bodyFont, fontSize: "12px" }}
+                  >
+                    {b.status === "used" ? "Usado" : "Activo"}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </section>
 
       {/* Lugares guardados */}
