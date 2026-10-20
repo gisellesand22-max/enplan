@@ -21,6 +21,11 @@ function layout(bodyHtml: string) {
       <div style="${WRAP}">
         <img src="${LOGO_URL}" alt="enplan." height="28" style="height:28px;width:auto;margin-bottom:28px;display:block;" />
         ${bodyHtml}
+        <p style="margin:20px 0 0;font-size:13px;color:${CARBON}66;">
+          <a href="https://www.instagram.com/enplan.ags/" style="color:${CARBON}99;text-decoration:none;">Instagram</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.tiktok.com/@enplan.app" style="color:${CARBON}99;text-decoration:none;">TikTok</a>
+        </p>
       </div>
     </div>
   `
