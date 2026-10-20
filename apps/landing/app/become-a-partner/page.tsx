@@ -5,58 +5,13 @@ import { Navbar } from '../../components/Navbar'
 import { Footer } from '../../components/Footer'
 import { Logo } from '../../components/Logo'
 import {
-  IconChartBar,
-  IconShieldCheck,
-  IconGift,
   IconCheck,
   IconArrowRight,
   IconChevronDown,
   IconChevronUp,
-  IconUsers,
-  IconDeviceMobile,
   IconClock,
-  IconTrendingUp,
 } from '@tabler/icons-react'
 import { ComparisonChart } from '../../components/ui/comparison-chart'
-
-const howItWorksSteps = [
-  {
-    icon: IconUsers,
-    step: '01',
-    title: 'El cliente activa',
-    description: 'Un usuario cercano ve tu promo en enplan. y la activa al instante.',
-  },
-  {
-    icon: IconDeviceMobile,
-    step: '02',
-    title: 'Tú validas',
-    description: 'La visita se registra automáticamente en tu panel. Ves quién activó, qué promo y a qué hora.',
-  },
-  {
-    icon: IconTrendingUp,
-    step: '03',
-    title: 'Tú creces',
-    description: 'Cada visita queda registrada. Ves tus métricas en tiempo real y tomas mejores decisiones.',
-  },
-  {
-    icon: IconChartBar,
-    step: '04',
-    title: 'Clientes verificados',
-    description: 'Cada visita se registra automáticamente. Sabrás exactamente cuántos clientes te llegaron por enplan.',
-  },
-  {
-    icon: IconShieldCheck,
-    step: '05',
-    title: 'Dashboard en tiempo real',
-    description: 'Ve activaciones, validaciones y métricas desde cualquier dispositivo. Sin app, solo un navegador.',
-  },
-  {
-    icon: IconGift,
-    step: '06',
-    title: 'Primer mes gratis',
-    description: 'Prueba sin riesgo. Si no te funciona, cancelas sin penalización ni cargos ocultos.',
-  },
-]
 
 const plans = [
   {
@@ -221,32 +176,6 @@ export default function BecomeAPartnerPage() {
       </section>
 
       <ComparisonChart />
-
-      {/* How it works — 6 steps */}
-      <section className="section-padding bg-lima/10">
-        <div className="container-landing mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-sm font-semibold text-carbon/40 uppercase tracking-widest">Así funciona para ti</span>
-            <p className="text-carbon/50 max-w-2xl mx-auto mt-4 text-sm md:text-base">
-              De la activación a los resultados en 6 pasos simples.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {howItWorksSteps.map((step) => (
-              <div key={step.step} className="bg-arena rounded-2xl p-6 md:p-7 border border-arena-dark/15">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl border border-arena-dark/20 flex items-center justify-center">
-                    <step.icon size={22} className="text-carbon" />
-                  </div>
-                  <span className="text-xs font-bold bg-carbon text-white px-3 py-1 rounded-full">{step.step}</span>
-                </div>
-                <h3 className="font-montserrat font-bold text-base md:text-lg text-carbon mb-2">{step.title}</h3>
-                <p className="text-sm text-carbon/45 leading-relaxed">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Dashboard mockup */}
       <section className="section-padding bg-lima/10 relative overflow-hidden">
