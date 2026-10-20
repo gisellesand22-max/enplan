@@ -96,7 +96,7 @@ export default function HomePage() {
       >
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            href="https://consumer-web-seven.vercel.app"
+            href="https://app.enplan.app"
             className="bg-lima text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-lima-400 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Empieza gratis
