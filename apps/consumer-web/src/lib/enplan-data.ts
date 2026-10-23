@@ -5,6 +5,8 @@ export type Promo = {
   type: string; // "2x1", "20% off", "Gratis", "Clase"
   title: string;
   description: string;
+  tipo: string; // raw db tipo — "tarjeta_sellos" drives the loyalty-card UI
+  sellosRequeridos: number | null;
 };
 
 export type Plan = "Premium" | "Pro" | "Básico";

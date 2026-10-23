@@ -27,7 +27,15 @@ export function PromoForm({ existing }: { existing?: Promo }) {
   const [precioRef, setPrecioRef] = useState<string>(
     existing?.precioRef ? String(existing.precioRef) : '',
   )
+  const [sellosRequeridos, setSellosRequeridos] = useState<string>(
+    existing?.sellosRequeridos ? String(existing.sellosRequeridos) : '',
+  )
+  const [valorPersonalizado, setValorPersonalizado] = useState<string>(
+    existing?.valorPersonalizado ?? '',
+  )
 
+  const isTarjetaSellos = tipo === 'tarjeta_sellos'
+  const isOtra = tipo === 'otra'
   const field = valorField(tipo)
   const ahorro = calcAhorro({ tipo, valor: Number(valor) || 0, precioRef: Number(precioRef) || 0 })
 
@@ -43,8 +51,10 @@ export function PromoForm({ existing }: { existing?: Promo }) {
       descripcion,
       condiciones,
       activa,
-      valor: Number(valor) || 0,
+      valor: isTarjetaSellos || isOtra ? 0 : Number(valor) || 0,
       precioRef: field.needsPrecioRef ? Number(precioRef) || 0 : undefined,
+      sellosRequeridos: isTarjetaSellos ? Number(sellosRequeridos) || 0 : undefined,
+      valorPersonalizado: isOtra ? valorPersonalizado : undefined,
     }
     if (isEdit && existing) {
       updatePromo(existing.id, payload)
@@ -84,50 +94,91 @@ export function PromoForm({ existing }: { existing?: Promo }) {
           </select>
         </div>
 
-        {/* Value (tipo-aware) → powers savings calculation */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        {isTarjetaSellos ? (
           <div className="w-full">
-            <label className="mb-1.5 block text-sm font-medium text-carbon">{field.label}</label>
+            <label className="mb-1.5 block text-sm font-medium text-carbon">
+              Después de cuántas visitas es gratis
+            </label>
             <input
               type="number"
-              min="0"
+              min="2"
               inputMode="numeric"
-              value={valor}
-              onChange={(e) => setValor(e.target.value)}
-              placeholder="0"
+              value={sellosRequeridos}
+              onChange={(e) => setSellosRequeridos(e.target.value)}
+              placeholder="Ej. 5"
               required
               className="w-full rounded-card border border-arena-dark bg-arena px-4 py-2.5 text-base text-carbon outline-none placeholder:text-carbon/40 focus:border-carbon focus:ring-1 focus:ring-carbon"
             />
-            <p className="mt-1 text-xs text-carbon/40">{field.help}</p>
+            <p className="mt-1 text-xs text-carbon/40">
+              El cliente pide sellar su visita y tú lo confirmas desde tu panel — sin códigos.
+            </p>
           </div>
-          {field.needsPrecioRef && (
-            <div className="w-full">
-              <label className="mb-1.5 block text-sm font-medium text-carbon">
-                Precio de referencia (MXN)
-              </label>
-              <input
-                type="number"
-                min="0"
-                inputMode="numeric"
-                value={precioRef}
-                onChange={(e) => setPrecioRef(e.target.value)}
-                placeholder="Ej. 250"
-                className="w-full rounded-card border border-arena-dark bg-arena px-4 py-2.5 text-base text-carbon outline-none placeholder:text-carbon/40 focus:border-carbon focus:ring-1 focus:ring-carbon"
-              />
-              <p className="mt-1 text-xs text-carbon/40">Precio normal, para calcular el ahorro</p>
+        ) : isOtra ? (
+          <div className="w-full">
+            <label className="mb-1.5 block text-sm font-medium text-carbon">
+              ¿Qué incluye exactamente tu promoción?
+            </label>
+            <input
+              type="text"
+              value={valorPersonalizado}
+              onChange={(e) => setValorPersonalizado(e.target.value)}
+              placeholder="Ej. Postre gratis con platillo fuerte"
+              required
+              maxLength={40}
+              className="w-full rounded-card border border-arena-dark bg-arena px-4 py-2.5 text-base text-carbon outline-none placeholder:text-carbon/40 focus:border-carbon focus:ring-1 focus:ring-carbon"
+            />
+            <p className="mt-1 text-xs text-carbon/40">
+              Esto se muestra como la etiqueta de tu promoción — sé breve y claro.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Value (tipo-aware) → powers savings calculation */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="w-full">
+                <label className="mb-1.5 block text-sm font-medium text-carbon">{field.label}</label>
+                <input
+                  type="number"
+                  min="0"
+                  inputMode="numeric"
+                  value={valor}
+                  onChange={(e) => setValor(e.target.value)}
+                  placeholder="0"
+                  required
+                  className="w-full rounded-card border border-arena-dark bg-arena px-4 py-2.5 text-base text-carbon outline-none placeholder:text-carbon/40 focus:border-carbon focus:ring-1 focus:ring-carbon"
+                />
+                <p className="mt-1 text-xs text-carbon/40">{field.help}</p>
+              </div>
+              {field.needsPrecioRef && (
+                <div className="w-full">
+                  <label className="mb-1.5 block text-sm font-medium text-carbon">
+                    Precio de referencia (MXN)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    inputMode="numeric"
+                    value={precioRef}
+                    onChange={(e) => setPrecioRef(e.target.value)}
+                    placeholder="Ej. 250"
+                    className="w-full rounded-card border border-arena-dark bg-arena px-4 py-2.5 text-base text-carbon outline-none placeholder:text-carbon/40 focus:border-carbon focus:ring-1 focus:ring-carbon"
+                  />
+                  <p className="mt-1 text-xs text-carbon/40">Precio normal, para calcular el ahorro</p>
+                </div>
+              )}
             </div>
-          )}
-        </div>
 
-        {/* Live savings preview */}
-        <div className="flex items-center justify-between rounded-card bg-lima/10 px-4 py-3">
-          <span className="text-sm font-medium text-carbon/70">
-            Tu cliente ahorra aprox.
-          </span>
-          <span className="font-montserrat text-xl font-extrabold text-carbon">
-            ${ahorro.toLocaleString('es-MX')}
-          </span>
-        </div>
+            {/* Live savings preview */}
+            <div className="flex items-center justify-between rounded-card bg-lima/10 px-4 py-3">
+              <span className="text-sm font-medium text-carbon/70">
+                Tu cliente ahorra aprox.
+              </span>
+              <span className="font-montserrat text-xl font-extrabold text-carbon">
+                ${ahorro.toLocaleString('es-MX')}
+              </span>
+            </div>
+          </>
+        )}
 
         <Input
           label="Título"

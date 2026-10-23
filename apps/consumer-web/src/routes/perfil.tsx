@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Share2, LogOut, Settings, Copy, Check, Heart, ChevronRight, ChevronDown } from "lucide-react";
 import { MobileShell, Logo } from "@/components/enplan/MobileShell";
 import { MapBackdrop } from "@/components/enplan/MapBackdrop";
-import { enplanActions, useEnplanStore } from "@/lib/enplan-store";
+import { enplanActions, useEnplanStore, type LoyaltyCard } from "@/lib/enplan-store";
 
 export const Route = createFileRoute("/perfil")({
   head: () => ({
@@ -22,13 +22,17 @@ const REFERRAL_LINK = `enplan.app/ref/${REFERRAL_HANDLE}`;
 const REFERRAL_COUNT = 0;
 
 function ProfilePage() {
-  const { user, benefits, savedPlaces } = useEnplanStore();
+  const { user, benefits, savedPlaces, loyaltyCards } = useEnplanStore();
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [visitedOpen, setVisitedOpen] = useState(false);
+  const [completadasOpen, setCompletadasOpen] = useState(false);
 
   useEffect(() => {
-    if (user) enplanActions.refreshBenefits();
+    if (user) {
+      enplanActions.refreshBenefits();
+      enplanActions.refreshLoyaltyCards();
+    }
   }, [user?.id]);
 
   if (!user) {
@@ -200,6 +204,49 @@ function ProfilePage() {
         </Link>
       </section>
 
+      {/* Tarjetas de lealtad */}
+      {loyaltyCards.length > 0 && (
+        <section className="mt-7 px-5">
+          <h2 className="mb-3 font-display text-base font-bold text-[#2B2B23]">
+            Mis tarjetas de lealtad
+          </h2>
+          <div className="flex flex-col gap-2">
+            {loyaltyCards
+              .filter((c) => c.ciclosCompletados === 0)
+              .map((c) => (
+                <LoyaltyCardRow key={c.promoId} card={c} />
+              ))}
+          </div>
+
+          {loyaltyCards.some((c) => c.ciclosCompletados > 0) && (
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setCompletadasOpen((v) => !v)}
+                className="flex w-full items-center justify-between rounded-2xl bg-white p-4 shadow-sm"
+              >
+                <span className="font-display text-sm font-bold text-[#2B2B23]">
+                  Tarjetas completadas
+                </span>
+                <ChevronDown
+                  size={18}
+                  className={`text-[#2B2B23]/40 transition-transform ${completadasOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+              {completadasOpen && (
+                <div className="mt-2 flex flex-col gap-2">
+                  {loyaltyCards
+                    .filter((c) => c.ciclosCompletados > 0)
+                    .map((c) => (
+                      <LoyaltyCardRow key={c.promoId} card={c} />
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Referidos */}
       <section className="mt-7 px-5">
         <h2 className="mb-3 font-display text-base font-bold text-[#2B2B23]">Referidos</h2>
@@ -255,5 +302,42 @@ function ProfilePage() {
       </div>
       </div>
     </MobileShell>
+  );
+}
+
+function LoyaltyCardRow({ card }: { card: LoyaltyCard }) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#D6D0C4] text-[9px] text-[#2B2B23]/60">
+        {card.businessLogoUrl ? (
+          <img src={card.businessLogoUrl} alt="" className="h-full w-full object-cover" />
+        ) : (
+          "Logo"
+        )}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-display text-sm font-bold text-[#2B2B23]">{card.businessName}</p>
+        <p className="truncate text-xs text-[#2B2B23]/50" style={bodyFont}>
+          {card.promoTitle}
+          {card.ciclosCompletados > 0 &&
+            ` · Completada ${card.ciclosCompletados} ${card.ciclosCompletados === 1 ? "vez" : "veces"}`}
+        </p>
+        {card.sellosRequeridos > 0 && (
+          <div className="mt-2 flex items-center gap-1">
+            {Array.from({ length: card.sellosRequeridos }).map((_, i) => (
+              <span
+                key={i}
+                className={`h-4 w-4 rounded-full border-2 border-[#CDD917] ${
+                  i < card.sellos ? "bg-[#CDD917]" : "bg-transparent"
+                }`}
+              />
+            ))}
+            <span className="ml-1 text-xs font-semibold text-[#2B2B23]/50">
+              {card.sellos}/{card.sellosRequeridos}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

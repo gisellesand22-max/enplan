@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Heart } from "lucide-react";
 
 function InstagramIcon({ size = 14 }: { size?: number }) {
@@ -82,9 +83,15 @@ const WA_MESSAGE = "Hola, vi tu negocio en enplan. y me gustaría más informaci
 
 function BusinessPage() {
   const { business } = Route.useLoaderData() as { business: Business };
-  const { user, savedPlaces } = useEnplanStore();
+  const { user, savedPlaces, loyaltyCards } = useEnplanStore();
   const saved = savedPlaces.includes(business.id);
   const navigate = useNavigate();
+  const [sellando, setSellando] = useState<string | null>(null);
+  const [selladoMsg, setSelladoMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (user) enplanActions.refreshLoyaltyCards();
+  }, [user?.id]);
 
   const handleActivate = (promoId: string) => {
     if (!user) {
@@ -98,6 +105,20 @@ function BusinessPage() {
       to: "/business/$businessId/activate/$promoId",
       params: { businessId: business.id, promoId },
     });
+  };
+
+  const handleSellar = async (promoId: string) => {
+    if (!user) {
+      navigate({ to: "/login", search: { next: `/business/${business.id}` } });
+      return;
+    }
+    setSellando(promoId);
+    const { error, yaExistia } = await enplanActions.solicitarSello(promoId);
+    setSellando(null);
+    setSelladoMsg(
+      error ? error : yaExistia ? "Ya tienes una visita esperando confirmación aquí." : "¡Listo! Avísale al negocio para que confirme tu visita.",
+    );
+    setTimeout(() => setSelladoMsg(null), 4000);
   };
 
   // Cada negocio tiene SU WhatsApp (viene del dato del negocio, no hardcodeado)
@@ -265,23 +286,68 @@ function BusinessPage() {
           Beneficios disponibles
         </h2>
         <div className="mt-3 space-y-3 pb-10">
-          {business.promos.map((promo) => (
-            <div key={promo.id} className="rounded-2xl bg-white p-4 shadow-sm">
-              <h3 className="font-display text-sm font-bold text-[#2B2B23]">
-                {promo.title}
-              </h3>
-              <p className="mt-1 text-[13px] text-[#2B2B23]/60" style={bodyFont}>
-                {promo.description}
-              </p>
-              <button
-                type="button"
-                onClick={() => handleActivate(promo.id)}
-                className="mt-4 w-full rounded-full bg-[#CDD917] py-3 font-display text-sm font-bold text-[#2B2B23] transition-transform active:scale-[0.98]"
-              >
-                Activar beneficio
-              </button>
-            </div>
-          ))}
+          {business.promos.map((promo) => {
+            if (promo.tipo === "tarjeta_sellos") {
+              const card = loyaltyCards.find((c) => c.promoId === promo.id);
+              const sellos = card?.sellos ?? 0;
+              const requeridos = promo.sellosRequeridos ?? card?.sellosRequeridos ?? 0;
+              return (
+                <div key={promo.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                  <h3 className="font-display text-sm font-bold text-[#2B2B23]">
+                    {promo.title}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[#2B2B23]/60" style={bodyFont}>
+                    {promo.description}
+                  </p>
+                  {user && requeridos > 0 && (
+                    <div className="mt-3 flex items-center gap-1.5">
+                      {Array.from({ length: requeridos }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`h-5 w-5 rounded-full border-2 border-[#CDD917] ${
+                            i < sellos ? "bg-[#CDD917]" : "bg-transparent"
+                          }`}
+                        />
+                      ))}
+                      <span className="ml-1 text-xs font-semibold text-[#2B2B23]/50">
+                        {sellos}/{requeridos}
+                      </span>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleSellar(promo.id)}
+                    disabled={sellando === promo.id}
+                    className="mt-4 w-full rounded-full bg-[#CDD917] py-3 font-display text-sm font-bold text-[#2B2B23] transition-transform active:scale-[0.98] disabled:opacity-60"
+                  >
+                    {sellando === promo.id ? "Enviando..." : "Sellar mi visita"}
+                  </button>
+                  {selladoMsg && (
+                    <p className="mt-2 text-center text-xs text-[#2B2B23]/60" style={bodyFont}>
+                      {selladoMsg}
+                    </p>
+                  )}
+                </div>
+              );
+            }
+            return (
+              <div key={promo.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                <h3 className="font-display text-sm font-bold text-[#2B2B23]">
+                  {promo.title}
+                </h3>
+                <p className="mt-1 text-[13px] text-[#2B2B23]/60" style={bodyFont}>
+                  {promo.description}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => handleActivate(promo.id)}
+                  className="mt-4 w-full rounded-full bg-[#CDD917] py-3 font-display text-sm font-bold text-[#2B2B23] transition-transform active:scale-[0.98]"
+                >
+                  Activar beneficio
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
       </div>

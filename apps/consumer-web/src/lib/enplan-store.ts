@@ -20,11 +20,23 @@ type User = {
   email: string;
 };
 
+export type LoyaltyCard = {
+  promoId: string;
+  businessId: string;
+  businessName: string;
+  businessLogoUrl: string | null;
+  promoTitle: string;
+  sellos: number;
+  sellosRequeridos: number;
+  ciclosCompletados: number;
+};
+
 type State = {
   user: User | null;
   sessionLoading: boolean;
   benefits: ActiveBenefit[];
   savedPlaces: string[];
+  loyaltyCards: LoyaltyCard[];
 };
 
 const isBrowser = typeof window !== "undefined";
@@ -45,6 +57,7 @@ const initial: State = {
   sessionLoading: true,
   benefits: [],
   savedPlaces: [],
+  loyaltyCards: [],
 };
 
 let state: State = initial;
@@ -176,7 +189,7 @@ export const enplanActions = {
   },
   async logout() {
     await supabase.auth.signOut();
-    state = { ...state, user: null, benefits: [] };
+    state = { ...state, user: null, benefits: [], loyaltyCards: [] };
     emit();
   },
   async updateUser(patch: { name?: string; email?: string }) {
@@ -220,6 +233,37 @@ export const enplanActions = {
       })),
     };
     emit();
+  },
+  async refreshLoyaltyCards() {
+    if (!state.user) return;
+    const { data } = await supabase
+      .from("tarjetas_sellos")
+      .select(
+        "promo_id, negocio_id, sellos, ciclos_completados, negocios(nombre, logo_url), promociones(titulo, sellos_requeridos)",
+      )
+      .eq("user_id", state.user.id)
+      .order("updated_at", { ascending: false });
+
+    state = {
+      ...state,
+      loyaltyCards: (data ?? []).map((row: any) => ({
+        promoId: row.promo_id,
+        businessId: row.negocio_id,
+        businessName: row.negocios?.nombre ?? "",
+        businessLogoUrl: row.negocios?.logo_url ?? null,
+        promoTitle: row.promociones?.titulo ?? "",
+        sellos: row.sellos,
+        sellosRequeridos: row.promociones?.sellos_requeridos ?? 0,
+        ciclosCompletados: row.ciclos_completados,
+      })),
+    };
+    emit();
+  },
+  async solicitarSello(promoId: string): Promise<{ error: string | null; yaExistia?: boolean }> {
+    const { data, error } = await supabase.rpc("solicitar_sello", { p_promo_id: promoId });
+    if (error) return { error: error.message };
+    if (!data?.success) return { error: data?.error ?? "No se pudo sellar la visita" };
+    return { error: null, yaExistia: data.ya_existia };
   },
   toggleSaved(businessId: string) {
     const isSaved = state.savedPlaces.includes(businessId);

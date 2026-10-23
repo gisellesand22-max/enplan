@@ -10,16 +10,20 @@ import {
   IconLock,
   IconSettings,
   IconHelp,
+  IconRubberStamp,
+  IconCreditCard,
 } from '@tabler/icons-react'
 import { useStore } from '../lib/store'
 
 const mainItems = [
   { href: '/dashboard', label: 'Dashboard', icon: IconLayoutDashboard },
   { href: '/promociones', label: 'Promociones', icon: IconTicket, badge: null as number | null },
+  { href: '/lealtad', label: 'Lealtad', icon: IconRubberStamp },
   { href: '/metricas', label: 'Analíticas', icon: IconChartBar },
 ]
 
 const accountItems = [
+  { href: '/plan', label: 'Tu plan', icon: IconCreditCard },
   { href: '/perfil', label: 'Configuración', icon: IconSettings },
   { href: '/ayuda', label: 'Ayuda & Soporte', icon: IconHelp },
 ]

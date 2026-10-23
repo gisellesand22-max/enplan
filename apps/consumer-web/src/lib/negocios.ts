@@ -59,6 +59,7 @@ type PromoRow = {
   titulo: string;
   descripcion: string | null;
   valor: string | null;
+  sellos_requeridos: number | null;
 };
 
 type NegocioRow = {
@@ -85,6 +86,8 @@ function mapPromo(row: PromoRow): Promo {
     type: row.valor ?? row.tipo,
     title: row.titulo,
     description: row.descripcion ?? "",
+    tipo: row.tipo,
+    sellosRequeridos: row.sellos_requeridos,
   };
 }
 

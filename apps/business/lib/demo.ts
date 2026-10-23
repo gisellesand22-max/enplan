@@ -22,7 +22,7 @@ export const DIAS: { key: string; label: string; short: string }[] = [
 
 export const MAX_FOTOS = 6
 
-export type TipoPromo = 'porcentaje' | '2x1' | 'beneficio_fijo' | 'clase' | 'servicio'
+export type TipoPromo = 'porcentaje' | '2x1' | 'beneficio_fijo' | 'clase' | 'servicio' | 'tarjeta_sellos' | 'otra'
 
 export type EstadoVisita = 'usada' | 'activa' | 'expirada'
 
@@ -37,6 +37,10 @@ export interface Promo {
   valor: number
   /** Reference price (MXN) — only used by 'porcentaje' to turn % into pesos. */
   precioRef?: number
+  /** Only used by 'tarjeta_sellos' — visits needed before the reward unlocks. */
+  sellosRequeridos?: number
+  /** Only used by 'otra' — the negocio's own short label, shown as the promo badge. */
+  valorPersonalizado?: string
 }
 
 /** Estimated pesos a customer saves per visit. Powers the app's "ahorras $X". */
@@ -76,6 +80,10 @@ export function valorField(tipo: TipoPromo): {
       return { label: 'Valor de la clase (MXN)', help: 'Cuánto cuesta normalmente la clase', suffix: '$', needsPrecioRef: false }
     case 'servicio':
       return { label: 'Precio con descuento (MXN)', help: 'Lo que pagará el cliente. Arriba pon el precio normal.', suffix: '$', needsPrecioRef: true }
+    case 'tarjeta_sellos':
+      return { label: '', help: '', suffix: '', needsPrecioRef: false }
+    case 'otra':
+      return { label: '', help: '', suffix: '', needsPrecioRef: false }
   }
 }
 
@@ -158,6 +166,8 @@ export const PROMO_TYPES: { value: TipoPromo; label: string }[] = [
   { value: 'beneficio_fijo', label: 'Beneficio fijo' },
   { value: 'clase', label: 'Clase gratis' },
   { value: 'servicio', label: 'Servicio gratis' },
+  { value: 'tarjeta_sellos', label: 'Tarjeta de lealtad (sellos)' },
+  { value: 'otra', label: 'Otra' },
 ]
 
 export const PROMO_TYPE_LABEL: Record<TipoPromo, string> = {
@@ -166,6 +176,8 @@ export const PROMO_TYPE_LABEL: Record<TipoPromo, string> = {
   beneficio_fijo: 'Beneficio',
   clase: 'Clase gratis',
   servicio: 'Servicio gratis',
+  tarjeta_sellos: 'Lealtad',
+  otra: 'Otra',
 }
 
 export const CATEGORIES = [

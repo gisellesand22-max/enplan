@@ -26,10 +26,41 @@ function displayValor(tipo: TipoPromo, valor: number): string {
       return 'Clase gratis'
     case 'servicio':
       return `$${valor}`
+    case 'tarjeta_sellos':
+      return ''
+    case 'otra':
+      return ''
   }
 }
 
-export function promoToDbInsert(negocioId: string, payload: Omit<Promo, 'id'>) {
+export function promoToDbInsert(negocioId: string, payload: Omit<Promo, 'id'>): Record<string, unknown> {
+  if (payload.tipo === 'tarjeta_sellos') {
+    return {
+      negocio_id: negocioId,
+      tipo: payload.tipo,
+      titulo: payload.titulo,
+      descripcion: payload.descripcion,
+      condiciones: payload.condiciones,
+      valor: `${payload.sellosRequeridos ?? 0} sellos`,
+      precio_referencia: 0,
+      sellos_requeridos: payload.sellosRequeridos ?? null,
+      activa: payload.activa,
+    }
+  }
+
+  if (payload.tipo === 'otra') {
+    return {
+      negocio_id: negocioId,
+      tipo: payload.tipo,
+      titulo: payload.titulo,
+      descripcion: payload.descripcion,
+      condiciones: payload.condiciones,
+      valor: payload.valorPersonalizado || '',
+      precio_referencia: 0,
+      activa: payload.activa,
+    }
+  }
+
   const precioReferencia =
     payload.tipo === 'porcentaje' || payload.tipo === 'servicio'
       ? payload.precioRef ?? 0
@@ -51,11 +82,13 @@ export function promoToDbInsert(negocioId: string, payload: Omit<Promo, 'id'>) {
 
 export function mapPromoFromDb(row: any): Promo {
   const valor =
-    row.tipo === 'porcentaje'
-      ? Number(row.porcentaje ?? 0)
-      : row.tipo === 'servicio'
-        ? Number(row.precio_con_descuento ?? 0)
-        : Number(row.precio_referencia ?? 0)
+    row.tipo === 'tarjeta_sellos' || row.tipo === 'otra'
+      ? 0
+      : row.tipo === 'porcentaje'
+        ? Number(row.porcentaje ?? 0)
+        : row.tipo === 'servicio'
+          ? Number(row.precio_con_descuento ?? 0)
+          : Number(row.precio_referencia ?? 0)
 
   return {
     id: row.id,
@@ -66,6 +99,8 @@ export function mapPromoFromDb(row: any): Promo {
     activa: row.activa,
     valor,
     precioRef: row.precio_referencia != null ? Number(row.precio_referencia) : undefined,
+    sellosRequeridos: row.sellos_requeridos != null ? Number(row.sellos_requeridos) : undefined,
+    valorPersonalizado: row.tipo === 'otra' ? (row.valor ?? '') : undefined,
   }
 }
 

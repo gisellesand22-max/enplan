@@ -40,7 +40,7 @@ function PlanCard({ plan, onSelect }: { plan: Plan; onSelect: () => void }) {
 
 function ElegirPlanContent() {
   const router = useRouter()
-  const { session, subscription, loading } = useAuth()
+  const { session, subscription, loading, signOut } = useAuth()
 
   useEffect(() => {
     if (!loading && !session) router.replace('/login')
@@ -82,6 +82,22 @@ function ElegirPlanContent() {
               onSelect={() => router.push(`/elegir-plan/pagar?plan=${plan.key}`)}
             />
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-1 text-center">
+          <p className="text-xs text-carbon/40">
+            Conectada como <span className="font-medium text-carbon/60">{session.user.email}</span>
+          </p>
+          <button
+            type="button"
+            onClick={async () => {
+              await signOut()
+              router.replace('/login')
+            }}
+            className="text-xs font-semibold text-carbon/50 underline-offset-2 hover:underline"
+          >
+            ¿No es tu cuenta? Cerrar sesión e iniciar con otra
+          </button>
         </div>
       </div>
     </main>
