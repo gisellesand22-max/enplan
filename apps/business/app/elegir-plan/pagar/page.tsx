@@ -18,6 +18,7 @@ function PagarContent() {
 
   const planKey = searchParams.get('plan')
   const plan = PLANS.find((p) => p.key === planKey)
+  const amigo = searchParams.get('amigo')
 
   useEffect(() => {
     if (!loading && !session) router.replace('/login')
@@ -39,11 +40,11 @@ function PagarContent() {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${session.access_token}`,
       },
-      body: JSON.stringify({ plan: plan.key }),
+      body: JSON.stringify({ plan: plan.key, friendSecret: amigo || undefined }),
     })
       .then((r) => r.json())
       .then((data) => data.clientSecret)
-  }, [plan, session?.access_token])
+  }, [plan, session?.access_token, amigo])
 
   if (loading || !session || !plan) {
     return (
@@ -70,7 +71,11 @@ function PagarContent() {
             Plan {plan.name} · {plan.price}{plan.period}
           </h1>
           <p className="mt-1 text-sm text-carbon/60">
-            Primer mes <span className="font-semibold text-carbon">gratis</span>. Completa tu pago para activarlo.
+            {amigo ? (
+              <>Cuenta de cortesía — <span className="font-semibold text-carbon">gratis</span>, no se te pedirá tarjeta.</>
+            ) : (
+              <>Primer mes <span className="font-semibold text-carbon">gratis</span>. Completa tu pago para activarlo.</>
+            )}
           </p>
         </div>
 

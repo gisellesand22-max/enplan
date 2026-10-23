@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Button, Input } from '@enplan/ui'
 import { Logo } from '../../components/Logo'
 import { AuthProvider, useAuth } from '../../lib/auth'
@@ -10,6 +10,8 @@ import { CATEGORIES } from '../../lib/demo'
 
 function RegistroForm() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const amigo = searchParams.get('amigo')
   const { session, loading: authLoading, signIn } = useAuth()
 
   const [email, setEmail] = useState('')
@@ -21,8 +23,10 @@ function RegistroForm() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!authLoading && session) router.replace('/elegir-plan')
-  }, [authLoading, session, router])
+    if (!authLoading && session) {
+      router.replace(amigo ? `/elegir-plan?amigo=${encodeURIComponent(amigo)}` : '/elegir-plan')
+    }
+  }, [authLoading, session, router, amigo])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -71,8 +75,11 @@ function RegistroForm() {
             Crea tu cuenta
           </h1>
           <p className="mt-2 text-sm text-carbon/60">
-            Primer mes <span className="font-semibold text-carbon">gratis</span>, sin
-            permanencia. Cancela cuando quieras.
+            {amigo ? (
+              <>Cuenta de cortesía — <span className="font-semibold text-carbon">gratis</span>, sin tarjeta.</>
+            ) : (
+              <>Primer mes <span className="font-semibold text-carbon">gratis</span>, sin permanencia. Cancela cuando quieras.</>
+            )}
           </p>
         </div>
 
@@ -164,7 +171,9 @@ function RegistroForm() {
 export default function RegistroPage() {
   return (
     <AuthProvider>
-      <RegistroForm />
+      <Suspense fallback={null}>
+        <RegistroForm />
+      </Suspense>
     </AuthProvider>
   )
 }

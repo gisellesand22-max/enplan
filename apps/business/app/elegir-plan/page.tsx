@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { Suspense, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { IconCheck } from '@tabler/icons-react'
 import { Logo } from '../../components/Logo'
 import { AuthProvider, useAuth } from '../../lib/auth'
@@ -40,6 +40,8 @@ function PlanCard({ plan, onSelect }: { plan: Plan; onSelect: () => void }) {
 
 function ElegirPlanContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const amigo = searchParams.get('amigo')
   const { session, subscription, loading, signOut } = useAuth()
 
   useEffect(() => {
@@ -69,8 +71,11 @@ function ElegirPlanContent() {
             Elige tu plan
           </h1>
           <p className="mt-2 text-sm text-carbon/60">
-            Primer mes <span className="font-semibold text-carbon">gratis</span>.
-            Sin compromiso, cancela cuando quieras.
+            {amigo ? (
+              <>Cuenta de cortesía — <span className="font-semibold text-carbon">gratis</span>, sin tarjeta.</>
+            ) : (
+              <>Primer mes <span className="font-semibold text-carbon">gratis</span>. Sin compromiso, cancela cuando quieras.</>
+            )}
           </p>
         </div>
 
@@ -79,7 +84,13 @@ function ElegirPlanContent() {
             <PlanCard
               key={plan.key}
               plan={plan}
-              onSelect={() => router.push(`/elegir-plan/pagar?plan=${plan.key}`)}
+              onSelect={() =>
+                router.push(
+                  amigo
+                    ? `/elegir-plan/pagar?plan=${plan.key}&amigo=${encodeURIComponent(amigo)}`
+                    : `/elegir-plan/pagar?plan=${plan.key}`,
+                )
+              }
             />
           ))}
         </div>
@@ -107,7 +118,9 @@ function ElegirPlanContent() {
 export default function ElegirPlanPage() {
   return (
     <AuthProvider>
-      <ElegirPlanContent />
+      <Suspense fallback={null}>
+        <ElegirPlanContent />
+      </Suspense>
     </AuthProvider>
   )
 }

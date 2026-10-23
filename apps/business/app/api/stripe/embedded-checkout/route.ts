@@ -29,11 +29,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
 
-    const { plan } = await request.json()
+    const { plan, friendSecret } = await request.json()
 
     if (!plan || !PLANS[plan]) {
       return NextResponse.json({ error: 'Plan inválido' }, { status: 400 })
     }
+
+    const isFriend =
+      Boolean(process.env.FRIEND_SIGNUP_SECRET) &&
+      friendSecret === process.env.FRIEND_SIGNUP_SECRET
 
     const origin =
       request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3002'
@@ -43,10 +47,17 @@ export async function POST(request: Request) {
       mode: 'subscription',
       customer_email: user.email!,
       line_items: [{ price: PLANS[plan].priceId, quantity: 1 }],
+      ...(isFriend && process.env.STRIPE_FRIEND_COUPON_ID
+        ? {
+            discounts: [{ coupon: process.env.STRIPE_FRIEND_COUPON_ID }],
+            payment_method_collection: 'if_required' as const,
+          }
+        : {}),
       metadata: {
         plan,
         user_id: user.id,
         negocio: user.user_metadata?.negocio || '',
+        amigo: isFriend ? '1' : '',
       },
       subscription_data: {
         trial_period_days: 30,
@@ -54,6 +65,7 @@ export async function POST(request: Request) {
           plan,
           user_id: user.id,
           negocio: user.user_metadata?.negocio || '',
+          amigo: isFriend ? '1' : '',
         },
       },
       return_url: `${origin}/elegir-plan/completado?session_id={CHECKOUT_SESSION_ID}`,
