@@ -1,7 +1,7 @@
 'use client'
 
-import { Suspense, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { IconCheck } from '@tabler/icons-react'
 import { Logo } from '../../components/Logo'
 import { AuthProvider, useAuth } from '../../lib/auth'
@@ -40,9 +40,12 @@ function PlanCard({ plan, onSelect }: { plan: Plan; onSelect: () => void }) {
 
 function ElegirPlanContent() {
   const router = useRouter()
-  const searchParams = useSearchParams()
-  const amigo = searchParams.get('amigo')
   const { session, subscription, loading, signOut } = useAuth()
+  // Set once at account creation (see /api/auth/register) and stored on the
+  // account itself — reading it from the session instead of a URL query
+  // param means it survives back navigation, closed tabs, and logging back
+  // in later, none of which a query param would.
+  const amigo = session?.user.user_metadata?.amigo === '1'
 
   useEffect(() => {
     if (!loading && !session) router.replace('/login')
@@ -84,13 +87,7 @@ function ElegirPlanContent() {
             <PlanCard
               key={plan.key}
               plan={plan}
-              onSelect={() =>
-                router.push(
-                  amigo
-                    ? `/elegir-plan/pagar?plan=${plan.key}&amigo=${encodeURIComponent(amigo)}`
-                    : `/elegir-plan/pagar?plan=${plan.key}`,
-                )
-              }
+              onSelect={() => router.push(`/elegir-plan/pagar?plan=${plan.key}`)}
             />
           ))}
         </div>
@@ -118,9 +115,7 @@ function ElegirPlanContent() {
 export default function ElegirPlanPage() {
   return (
     <AuthProvider>
-      <Suspense fallback={null}>
-        <ElegirPlanContent />
-      </Suspense>
+      <ElegirPlanContent />
     </AuthProvider>
   )
 }

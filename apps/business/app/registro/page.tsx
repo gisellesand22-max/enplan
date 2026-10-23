@@ -23,10 +23,8 @@ function RegistroForm() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!authLoading && session) {
-      router.replace(amigo ? `/elegir-plan?amigo=${encodeURIComponent(amigo)}` : '/elegir-plan')
-    }
-  }, [authLoading, session, router, amigo])
+    if (!authLoading && session) router.replace('/elegir-plan')
+  }, [authLoading, session, router])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -46,7 +44,7 @@ function RegistroForm() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, negocio: nombre, categoria }),
+        body: JSON.stringify({ email, password, negocio: nombre, categoria, amigo: amigo || undefined }),
       })
       const data = await res.json()
       if (!res.ok) {

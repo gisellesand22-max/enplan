@@ -29,15 +29,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
 
-    const { plan, friendSecret } = await request.json()
+    const { plan } = await request.json()
 
     if (!plan || !PLANS[plan]) {
       return NextResponse.json({ error: 'Plan inválido' }, { status: 400 })
     }
 
-    const isFriend =
-      Boolean(process.env.FRIEND_SIGNUP_SECRET) &&
-      friendSecret === process.env.FRIEND_SIGNUP_SECRET
+    // Set once at account creation (see /api/auth/register) when the signup
+    // carried the correct FRIEND_SIGNUP_SECRET — reading it back off the
+    // account here means this can't be re-derived or spoofed by anything
+    // the client sends on this request.
+    const isFriend = user.user_metadata?.amigo === '1'
 
     const origin =
       request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3002'

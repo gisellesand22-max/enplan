@@ -18,7 +18,9 @@ function PagarContent() {
 
   const planKey = searchParams.get('plan')
   const plan = PLANS.find((p) => p.key === planKey)
-  const amigo = searchParams.get('amigo')
+  // Set once at account creation (see /api/auth/register) and read from the
+  // session, not a URL param, so it survives back navigation and reloads.
+  const amigo = session?.user.user_metadata?.amigo === '1'
 
   useEffect(() => {
     if (!loading && !session) router.replace('/login')
@@ -40,11 +42,11 @@ function PagarContent() {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${session.access_token}`,
       },
-      body: JSON.stringify({ plan: plan.key, friendSecret: amigo || undefined }),
+      body: JSON.stringify({ plan: plan.key }),
     })
       .then((r) => r.json())
       .then((data) => data.clientSecret)
-  }, [plan, session?.access_token, amigo])
+  }, [plan, session?.access_token])
 
   if (loading || !session || !plan) {
     return (
