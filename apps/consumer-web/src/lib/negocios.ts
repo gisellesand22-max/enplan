@@ -77,6 +77,7 @@ type NegocioRow = {
   logo_url: string | null;
   cover_url: string | null;
   foto_principal: "logo" | "cover";
+  cortesia: boolean;
   promociones?: PromoRow[];
 };
 
@@ -109,6 +110,7 @@ function mapNegocio(row: NegocioRow, redemptions = 0): Business {
     fotoPrincipal: row.foto_principal,
     logoUrl: row.logo_url,
     coverUrl: row.cover_url,
+    cortesia: row.cortesia ?? false,
   };
 }
 

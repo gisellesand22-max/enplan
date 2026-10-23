@@ -64,6 +64,9 @@ function HomePage() {
       ? businesses
       : businesses.filter(CHIPS.find((c) => c.key === active)?.match ?? (() => false));
   const filtered = [...base].sort((a, b) => {
+    // Cortesía ("amigo" link) negocios get temporary top priority ahead of
+    // the usual plan-based ordering, regardless of which plan they're on.
+    if (a.cortesia !== b.cortesia) return a.cortesia ? -1 : 1;
     const r = (planRank[a.plan] ?? 99) - (planRank[b.plan] ?? 99);
     return r !== 0 ? r : a.name.localeCompare(b.name, "es");
   });

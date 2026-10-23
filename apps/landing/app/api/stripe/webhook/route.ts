@@ -141,6 +141,7 @@ async function upsertSubscription(subscription: Stripe.Subscription, email: stri
   const plan = subscription.metadata?.plan || 'basico'
   const negocio = subscription.metadata?.negocio || ''
   const userId = subscription.metadata?.user_id || ''
+  const isCortesia = subscription.metadata?.amigo === '1'
   const item = subscription.items.data[0]
   const sub = subscription as unknown as Record<string, unknown>
 
@@ -177,8 +178,11 @@ async function upsertSubscription(subscription: Stripe.Subscription, email: stri
   // negocios.plan is what the panel actually gates Analíticas/límites on —
   // keep it in lockstep with the subscription instead of relying on the
   // user happening to open "Tu plan" (which is the only other place this
-  // gets synced, client-side).
+  // gets synced, client-side). cortesia flags negocios from the "amigo"
+  // link so the consumer app can give them priority placement.
   if (userId) {
-    await supabase.from('negocios').update({ plan }).eq('user_id', userId)
+    const negocioUpdate: Record<string, unknown> = { plan }
+    if (isCortesia) negocioUpdate.cortesia = true
+    await supabase.from('negocios').update(negocioUpdate).eq('user_id', userId)
   }
 }
