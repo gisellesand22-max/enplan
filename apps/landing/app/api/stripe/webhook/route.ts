@@ -140,6 +140,7 @@ async function createBusinessAccount(email: string, negocioName: string) {
 async function upsertSubscription(subscription: Stripe.Subscription, email: string) {
   const plan = subscription.metadata?.plan || 'basico'
   const negocio = subscription.metadata?.negocio || ''
+  const userId = subscription.metadata?.user_id || ''
   const item = subscription.items.data[0]
   const sub = subscription as unknown as Record<string, unknown>
 
@@ -171,5 +172,13 @@ async function upsertSubscription(subscription: Stripe.Subscription, email: stri
       .eq('stripe_subscription_id', subscription.id)
   } else {
     await supabase.from('suscripciones').insert(data)
+  }
+
+  // negocios.plan is what the panel actually gates Analíticas/límites on —
+  // keep it in lockstep with the subscription instead of relying on the
+  // user happening to open "Tu plan" (which is the only other place this
+  // gets synced, client-side).
+  if (userId) {
+    await supabase.from('negocios').update({ plan }).eq('user_id', userId)
   }
 }
