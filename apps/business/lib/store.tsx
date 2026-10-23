@@ -20,6 +20,7 @@ type Store = {
   negocioId: string | null
   negocio: Negocio
   promos: Promo[]
+  refreshNegocio: () => Promise<void>
   updateNegocio: (patch: Partial<Negocio>) => void
   setPlan: (plan: PlanNegocio) => void
   addFoto: (dataUrl: string) => void
@@ -83,6 +84,24 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // The provider only reloads negocio/promos on sign-in — it doesn't know
+  // when a Stripe checkout completes in the background and changes
+  // negocios.plan server-side (via the webhook), so a page that just
+  // finished checkout needs to force a refetch instead of waiting for the
+  // next auth event that may never come in the same tab/session.
+  async function refreshNegocio() {
+    if (!supabase) return
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session?.user) return
+    const { id, negocio: loaded } = await fetchOrCreateNegocio(
+      session.user.id,
+      session.user.email?.split('@')[0] ?? 'Mi negocio',
+    )
+    setNegocioId(id)
+    setNegocio(loaded)
+    setPromos(await fetchPromos(id))
+  }
+
   function persistNegocioPatch(patch: Partial<Negocio>) {
     if (!supabase || !negocioId) return
     const db = negocioPatchToDb(patch)
@@ -95,6 +114,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     negocioId,
     negocio,
     promos,
+    refreshNegocio,
     updateNegocio: (patch) => {
       setNegocio((n) => ({ ...n, ...patch }))
       persistNegocioPatch(patch)

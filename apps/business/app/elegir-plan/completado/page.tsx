@@ -5,11 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { IconCircleCheck, IconLoader2 } from '@tabler/icons-react'
 import { Logo } from '../../../components/Logo'
 import { AuthProvider, useAuth } from '../../../lib/auth'
+import { useStore } from '../../../lib/store'
 
 function CompletadoContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { session, refreshSubscription } = useAuth()
+  const { refreshNegocio } = useStore()
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
 
   useEffect(() => {
@@ -21,17 +23,21 @@ function CompletadoContent() {
 
     fetch(`/api/stripe/session-status?session_id=${sessionId}`)
       .then((r) => r.json())
-      .then((data) => {
+      .then(async (data) => {
         if (data.status === 'complete') {
           setStatus('success')
-          refreshSubscription()
-          setTimeout(() => router.replace('/dashboard'), 3000)
+          // negocios.plan is written by the Stripe webhook in the
+          // background — give it a moment before refetching so we don't
+          // race it and reload the still-default plan.
+          await new Promise((resolve) => setTimeout(resolve, 2000))
+          await Promise.all([refreshSubscription(), refreshNegocio()])
+          setTimeout(() => router.replace('/dashboard'), 1500)
         } else {
           setStatus('error')
         }
       })
       .catch(() => setStatus('error'))
-  }, [searchParams, router, refreshSubscription])
+  }, [searchParams, router, refreshSubscription, refreshNegocio])
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
