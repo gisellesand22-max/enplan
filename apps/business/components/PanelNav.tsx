@@ -15,26 +15,26 @@ import {
 } from '@tabler/icons-react'
 import { useStore } from '../lib/store'
 
-const mainItems = [
+export const mainItems = [
   { href: '/dashboard', label: 'Dashboard', icon: IconLayoutDashboard },
   { href: '/promociones', label: 'Promociones', icon: IconTicket, badge: null as number | null },
   { href: '/lealtad', label: 'Lealtad', icon: IconRubberStamp },
   { href: '/metricas', label: 'Analíticas', icon: IconChartBar },
 ]
 
-const accountItems = [
+export const accountItems = [
   { href: '/plan', label: 'Tu plan', icon: IconCreditCard },
   { href: '/perfil', label: 'Configuración', icon: IconSettings },
   { href: '/ayuda', label: 'Ayuda & Soporte', icon: IconHelp },
 ]
 
-const planLabel: Record<string, string> = {
+export const planLabel: Record<string, string> = {
   basico: 'Plan Básico',
   pro: 'Plan Pro',
   premium: 'Plan Premium',
 }
 
-function LockDot() {
+export function LockDot() {
   return (
     <span className="absolute -right-1.5 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-carbon text-white">
       <IconLock size={9} />
