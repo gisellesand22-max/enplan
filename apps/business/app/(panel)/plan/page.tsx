@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { IconCreditCard, IconExternalLink, IconLoader2 } from '@tabler/icons-react'
+import { IconCreditCard, IconExternalLink, IconLoader2, IconLock } from '@tabler/icons-react'
+import { Button, Input } from '@enplan/ui'
 import { useStore } from '../../../lib/store'
 import { useAuth } from '../../../lib/auth'
+import { supabase } from '../../../lib/supabase'
 import { PLANES } from '../../../lib/demo'
 
 export default function PlanPage() {
@@ -13,6 +15,10 @@ export default function PlanPage() {
   const [portalLoading, setPortalLoading] = useState(false)
   const [cancelLoading, setCancelLoading] = useState(false)
   const [cancelConfirm, setCancelConfirm] = useState(false)
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [passwordLoading, setPasswordLoading] = useState(false)
+  const [passwordMsg, setPasswordMsg] = useState<{ type: 'ok' | 'error'; text: string } | null>(null)
   const [cancelMsg, setCancelMsg] = useState<string | null>(null)
 
   const stripeCustomerId = subscription?.stripeCustomerId ?? null
@@ -42,6 +48,33 @@ export default function PlanPage() {
     } catch {
       setPortalLoading(false)
     }
+  }
+
+  async function handlePasswordChange(e: React.FormEvent) {
+    e.preventDefault()
+    if (newPassword.length < 8) {
+      setPasswordMsg({ type: 'error', text: 'Mínimo 8 caracteres' })
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordMsg({ type: 'error', text: 'Las contraseñas no coinciden' })
+      return
+    }
+    if (!supabase) {
+      setPasswordMsg({ type: 'error', text: 'Auth no configurado' })
+      return
+    }
+    setPasswordLoading(true)
+    setPasswordMsg(null)
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) {
+      setPasswordMsg({ type: 'error', text: error.message })
+    } else {
+      setPasswordMsg({ type: 'ok', text: 'Contraseña actualizada' })
+      setNewPassword('')
+      setConfirmPassword('')
+    }
+    setPasswordLoading(false)
   }
 
   return (
@@ -171,6 +204,44 @@ export default function PlanPage() {
           </div>
         )}
       </div>
+
+      {/* Password change */}
+      {session && (
+        <div className="rounded-2xl bg-white p-6 shadow-card">
+          <div className="mb-4 flex items-center gap-2">
+            <IconLock size={18} className="text-carbon/40" />
+            <h2 className="text-xs font-medium uppercase tracking-wider text-carbon/35">
+              Cambiar contraseña
+            </h2>
+          </div>
+          <form onSubmit={handlePasswordChange} className="flex flex-col gap-3">
+            <Input
+              label="Nueva contraseña"
+              type="password"
+              placeholder="Mínimo 8 caracteres"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+            />
+            <Input
+              label="Confirmar contraseña"
+              type="password"
+              placeholder="Repite la contraseña"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+            {passwordMsg && (
+              <p className={`text-sm ${passwordMsg.type === 'ok' ? 'text-green-600' : 'text-red-500'}`}>
+                {passwordMsg.text}
+              </p>
+            )}
+            <Button type="submit" fullWidth loading={passwordLoading}>
+              Actualizar contraseña
+            </Button>
+          </form>
+        </div>
+      )}
     </div>
   )
 }

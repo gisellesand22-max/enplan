@@ -91,7 +91,7 @@ export default function AyudaPage() {
       {/* Contact cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <a
-          href="https://wa.me/524491234567"
+          href="https://wa.me/524421281914"
           target="_blank"
           rel="noopener noreferrer"
           className="group rounded-2xl border border-arena-dark/20 bg-white p-6 transition-all hover:border-lima/40 hover:shadow-md"
@@ -100,18 +100,18 @@ export default function AyudaPage() {
             <IconBrandWhatsapp size={22} className="text-green-600" />
           </div>
           <h3 className="mt-4 font-montserrat text-sm font-bold text-carbon">WhatsApp</h3>
-          <p className="mt-1 text-xs text-carbon/45">Respuesta en menos de 2 horas. Lunes a sábado.</p>
+          <p className="mt-1 text-xs text-carbon/45">442 128 1914 — respuesta en menos de 2 horas. Lunes a sábado.</p>
         </a>
 
         <a
-          href="mailto:soporte@enplan.app"
+          href="mailto:hola@enplan.app"
           className="group rounded-2xl border border-arena-dark/20 bg-white p-6 transition-all hover:border-lima/40 hover:shadow-md"
         >
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100">
             <IconMail size={22} className="text-blue-600" />
           </div>
           <h3 className="mt-4 font-montserrat text-sm font-bold text-carbon">Correo</h3>
-          <p className="mt-1 text-xs text-carbon/45">soporte@enplan.app — te respondemos en 24h.</p>
+          <p className="mt-1 text-xs text-carbon/45">hola@enplan.app — te respondemos en 24h.</p>
         </a>
 
         <div className="rounded-2xl border border-arena-dark/20 bg-white p-6">

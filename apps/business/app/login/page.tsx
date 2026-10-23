@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { IconEye, IconEyeOff } from '@tabler/icons-react'
 import { Button, Input } from '@enplan/ui'
 import { Logo } from '../../components/Logo'
 import { AuthProvider, useAuth } from '../../lib/auth'
@@ -12,6 +13,7 @@ function LoginForm() {
   const { session, loading: authLoading, signIn, resetPassword } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [mode, setMode] = useState<'login' | 'reset'>('login')
@@ -67,14 +69,26 @@ function LoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <Input
-              label="Contraseña"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="relative">
+              <Input
+                label="Contraseña"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="pr-11"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute bottom-0 right-0 flex h-[46px] w-11 items-center justify-center text-carbon/40 hover:text-carbon/70"
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                tabIndex={-1}
+              >
+                {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+              </button>
+            </div>
             <div className="flex justify-end">
               <button
                 type="button"
