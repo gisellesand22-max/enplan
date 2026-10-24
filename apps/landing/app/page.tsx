@@ -62,7 +62,7 @@ export default function HomePage() {
 
       {/* Hero */}
       <FloatingFoodHero
-        title="Beneficios reales en negocios locales"
+        title="Directorio y promociones en negocios de Aguascalientes"
         description="Descuentos, 2x1 y experiencias exclusivas en restaurantes, cafés, gimnasios y más de Aguascalientes. Activa, muestra tu código y ahorra."
         images={[
           {
@@ -134,7 +134,7 @@ export default function HomePage() {
         <div className="container-landing mx-auto max-w-2xl relative">
           <div className="rounded-3xl border-2 border-lima px-6 py-10 md:px-12 md:py-14 text-center">
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
-              ¿Porqué{' '}
+              ¿Por qué{' '}
               <span className="underline decoration-lima decoration-4 underline-offset-4">
                 enplan
               </span>
@@ -159,7 +159,7 @@ export default function HomePage() {
           <div className="text-center mb-8">
             <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Así de fácil</span>
             <h2 className="font-montserrat font-bold text-2xl md:text-3xl mt-2">
-              ¿Cómo funciona?
+              Cómo activar descuentos en negocios de Aguascalientes
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
@@ -189,7 +189,7 @@ export default function HomePage() {
 
         <div className="container-landing mx-auto relative text-center">
           <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
-            Primer mes gratis
+            Registra tu negocio: primer mes gratis
           </h2>
           <p className="text-carbon/50 max-w-lg mx-auto mb-10 text-base md:text-lg">
             Accede gratis a beneficios exclusivos en negocios locales de Aguascalientes.
@@ -210,7 +210,7 @@ export default function HomePage() {
           <div className="text-center mb-14">
             <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Categorías</span>
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl mt-3 text-carbon">
-              Encuentra lo que te gusta
+              Restaurantes, gimnasios y negocios con descuento en Aguascalientes
             </h2>
           </div>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4 max-w-4xl mx-auto">

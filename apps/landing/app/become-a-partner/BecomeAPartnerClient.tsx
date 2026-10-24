@@ -126,13 +126,14 @@ export default function BecomeAPartnerClient() {
             Solo 50 cupos de socio fundador
           </div>
           <h1 className="font-montserrat font-extrabold text-4xl md:text-6xl text-carbon leading-[1.1] text-balance max-w-4xl mx-auto">
-            Atrae clientes nuevos con{' '}
+            Registra tu negocio en{' '}
             <span className="relative inline-block">
-              enplan.
+              Aguascalientes
               <svg className="absolute -bottom-2 left-0 w-full -z-10" viewBox="0 0 200 12" fill="none">
                 <path d="M2 8C40 3 100 1 198 6" stroke="#CDD917" strokeWidth="5" strokeLinecap="round" />
               </svg>
-            </span>
+            </span>{' '}
+            y atrae clientes nuevos
           </h1>
           <p className="mt-8 text-lg md:text-xl text-carbon/60 max-w-2xl mx-auto leading-relaxed">
             Promociones verificables. Dashboard en tiempo real. Sin riesgo: tu primer mes es completamente gratis.
@@ -159,7 +160,7 @@ export default function BecomeAPartnerClient() {
             <div>
               <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Tu panel de negocio</span>
               <h2 className="font-montserrat font-bold text-3xl md:text-4xl mt-3 mb-4">
-                Todo lo que necesitas en un solo lugar
+                Panel de negocio: visitas, promociones y métricas en un solo lugar
               </h2>
               <p className="text-carbon/50 leading-relaxed mb-6">
                 Abre negocios.enplan.app desde cualquier dispositivo. Sin descargar apps, sin complicaciones.
@@ -232,7 +233,7 @@ export default function BecomeAPartnerClient() {
           <div className="text-center mb-4">
             <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Planes</span>
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl mt-3">
-              Planes y precios
+              Planes y precios para tu negocio
             </h2>
           </div>
           <div className="flex justify-center mb-2">
