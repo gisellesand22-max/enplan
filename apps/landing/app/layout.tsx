@@ -4,6 +4,7 @@ import './globals.css'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { StructuredData } from '../components/StructuredData'
 import { GoogleAnalytics } from '../components/GoogleAnalytics'
+import { MetaPixel } from '../components/MetaPixel'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${montserrat.variable} ${workSans.variable}`}>
       <body>
         <GoogleAnalytics />
+        <MetaPixel />
         <StructuredData />
         {children}
         <WhatsAppButton />
