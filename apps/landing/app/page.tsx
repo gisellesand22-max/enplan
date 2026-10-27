@@ -104,7 +104,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/become-a-partner"
-            className="border-2 border-[#e3bcee] text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-[#e3bcee]/10 transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
+            className="border-2 border-[#e3bcee] bg-[#e3bcee]/20 text-carbon font-semibold px-8 py-4 rounded-full text-lg hover:bg-[#e3bcee]/35 transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
             Soy un negocio
           </Link>

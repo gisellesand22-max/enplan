@@ -13,7 +13,7 @@ function LoginMenu() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-carbon border-2 border-carbon/15 rounded-full px-5 py-2 hover:border-carbon/40 transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-carbon border-2 border-[#e3bcee] bg-[#e3bcee]/20 rounded-full px-5 py-2 hover:bg-[#e3bcee]/35 transition-colors"
       >
         Iniciar sesión
         <IconChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
