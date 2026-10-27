@@ -3,6 +3,7 @@ import { Montserrat, Work_Sans } from 'next/font/google'
 import './globals.css'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { StructuredData } from '../components/StructuredData'
+import { GoogleAnalytics } from '../components/GoogleAnalytics'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`${montserrat.variable} ${workSans.variable}`}>
       <body>
+        <GoogleAnalytics />
         <StructuredData />
         {children}
         <WhatsAppButton />
