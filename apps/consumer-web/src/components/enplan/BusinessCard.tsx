@@ -54,6 +54,11 @@ export function BusinessCard({ business }: { business: Business }) {
           <h3 className="line-clamp-2 min-h-[2.25rem] font-display text-sm font-bold leading-tight text-[#2B2B23]">
             {business.name}
           </h3>
+          {business.description && (
+            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#2B2B23]/50">
+              {business.description}
+            </p>
+          )}
           <div className="mt-2 min-h-[20px]">
             {best && (
               <span className="block w-fit max-w-full truncate whitespace-nowrap rounded-full bg-[#FF6B35] px-2 py-0.5 text-[11px] font-bold text-white">
