@@ -26,11 +26,11 @@ export function BusinessCard({ business }: { business: Business }) {
         className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md"
       >
         {business.fotoPrincipal === "logo" ? (
-          <div className="relative flex h-[100px] items-center justify-center bg-[#FAF8F3]">
+          <div className="relative flex h-[84px] items-center justify-center bg-[#FAF8F3]">
             {business.logoUrl ? (
               <img src={business.logoUrl} alt="" className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#CDD917] font-display text-lg font-extrabold text-[#2B2B23]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#CDD917] font-display text-lg font-extrabold text-[#2B2B23]">
                 {initials(business.name)}
               </div>
             )}
@@ -39,7 +39,7 @@ export function BusinessCard({ business }: { business: Business }) {
             </span>
           </div>
         ) : (
-          <div className="relative flex h-[100px] items-center justify-center bg-[#D6D0C4]">
+          <div className="relative flex h-[84px] items-center justify-center bg-[#D6D0C4]">
             {business.coverUrl ? (
               <img src={business.coverUrl} alt="" className="h-full w-full object-cover" />
             ) : (
@@ -55,7 +55,7 @@ export function BusinessCard({ business }: { business: Business }) {
             {business.name}
           </h3>
           {business.description && (
-            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#2B2B23]/50">
+            <p className="mt-1 line-clamp-1 text-[11px] leading-snug text-[#2B2B23]/50">
               {business.description}
             </p>
           )}
