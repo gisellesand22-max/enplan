@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Montserrat, Work_Sans } from 'next/font/google'
 import './globals.css'
 import { DemoProvider } from '../lib/store'
+import { GoogleAnalytics } from '../components/GoogleAnalytics'
+import { MetaPixel } from '../components/MetaPixel'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`${montserrat.variable} ${workSans.variable}`}>
       <body>
+        <GoogleAnalytics />
+        <MetaPixel />
         <DemoProvider>{children}</DemoProvider>
       </body>
     </html>

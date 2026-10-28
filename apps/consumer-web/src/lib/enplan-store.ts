@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { supabase } from "./supabase";
+import { trackSignUpIfFresh } from "./analytics";
 
 export type ActiveBenefit = {
   id: string;
@@ -115,6 +116,7 @@ function ensureAuthInitialized() {
 
   supabase.auth.onAuthStateChange((_event, session) => {
     if (session?.user) {
+      trackSignUpIfFresh(session.user);
       loadUserRow(session.user.id, session.user.email ?? "");
     } else {
       state = { ...state, user: null, benefits: [], sessionLoading: false };

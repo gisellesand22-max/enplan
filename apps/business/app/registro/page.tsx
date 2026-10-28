@@ -53,6 +53,9 @@ function RegistroForm() {
         return
       }
 
+      window.gtag?.('event', 'sign_up', { method: 'email' })
+      window.fbq?.('track', 'CompleteRegistration')
+
       const { error: loginErr } = await signIn(email, password)
       if (loginErr) {
         setError(loginErr)
