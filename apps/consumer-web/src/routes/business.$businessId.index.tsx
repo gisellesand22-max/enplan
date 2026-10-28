@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Clock, ArrowLeft, Heart } from "lucide-react";
+import { MapPin, Clock, ArrowLeft, Heart, X, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   IconPhone,
   IconWorld,
@@ -77,6 +77,7 @@ function BusinessPage() {
   const navigate = useNavigate();
   const [sellando, setSellando] = useState<string | null>(null);
   const [selladoMsg, setSelladoMsg] = useState<string | null>(null);
+  const [openPhotoIndex, setOpenPhotoIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (user) enplanActions.refreshLoyaltyCards();
@@ -282,17 +283,79 @@ function BusinessPage() {
         {business.fotos.length > 0 && (
           <>
             <h2 className="mt-7 font-display text-base font-bold text-[#2B2B23]">El lugar...</h2>
-            <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
+            <div className="mt-3 grid grid-cols-3 gap-2">
               {business.fotos.map((foto, i) => (
-                <img
+                <button
                   key={foto}
-                  src={foto}
-                  alt={`${business.name} ${i + 1}`}
-                  className="h-[90px] w-[120px] shrink-0 rounded-lg object-cover"
-                />
+                  type="button"
+                  onClick={() => setOpenPhotoIndex(i)}
+                  aria-label={`Ver foto ${i + 1} de ${business.name}`}
+                  className="aspect-square overflow-hidden rounded-lg"
+                >
+                  <img
+                    src={foto}
+                    alt={`${business.name} ${i + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                </button>
               ))}
             </div>
           </>
+        )}
+
+        {openPhotoIndex !== null && (
+          <div
+            className="fixed inset-0 z-50 flex flex-col bg-black/95"
+            onClick={() => setOpenPhotoIndex(null)}
+          >
+            <div className="flex items-center justify-between p-4">
+              <span className="text-sm font-medium text-white/70">
+                {openPhotoIndex + 1} / {business.fotos.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpenPhotoIndex(null)}
+                aria-label="Cerrar"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="relative flex flex-1 items-center justify-center px-4">
+              <img
+                src={business.fotos[openPhotoIndex]}
+                alt={`${business.name} ${openPhotoIndex + 1}`}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-full max-w-full rounded-lg object-contain"
+              />
+              {business.fotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenPhotoIndex((i) => (i === null ? i : (i - 1 + business.fotos.length) % business.fotos.length));
+                    }}
+                    aria-label="Foto anterior"
+                    className="absolute left-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"
+                  >
+                    <ChevronLeft size={22} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenPhotoIndex((i) => (i === null ? i : (i + 1) % business.fotos.length));
+                    }}
+                    aria-label="Foto siguiente"
+                    className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"
+                  >
+                    <ChevronRight size={22} />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
         )}
 
         {/* Promos */}
