@@ -18,7 +18,7 @@ function formatMXN(cents: number) {
 }
 
 export default function AdminOverviewPage() {
-  const { users, negocios, suscripciones, promociones, activaciones, loading } = useAdminData()
+  const { users, negocios, suscripciones, promociones, activaciones, guardados, shareEvents, loading } = useAdminData()
   const { session } = useAuth()
   const [stripeStats, setStripeStats] = useState<{
     totalPaidCents: number
@@ -48,6 +48,8 @@ export default function AdminOverviewPage() {
   const suscripcionesActivas = suscripciones.filter((s) => ['activa', 'trial', 'active', 'trialing'].includes(s.estado)).length
   const promosActivas = promociones.filter((p) => p.activa).length
   const canjesUsados = activaciones.filter((a) => a.estado === 'usada').length
+  const comparticionesPromo = shareEvents.filter((s) => s.tipo === 'promo').length
+  const comparticionesReferido = shareEvents.filter((s) => s.tipo === 'referido').length
 
   const porPlan: Record<string, number> = {}
   suscripciones.forEach((s) => { porPlan[s.plan] = (porPlan[s.plan] ?? 0) + 1 })
@@ -67,6 +69,9 @@ export default function AdminOverviewPage() {
           <StatCard label="Promos activas" value={promosActivas} />
           <StatCard label="Canjes totales" value={activaciones.length} />
           <StatCard label="Canjes usados" value={canjesUsados} />
+          <StatCard label="Guardados" value={guardados.length} />
+          <StatCard label="Compartidos (promo)" value={comparticionesPromo} />
+          <StatCard label="Compartidos (referido)" value={comparticionesReferido} />
           {Object.entries(porPlan).map(([plan, count]) => (
             <StatCard key={plan} label={`Plan ${plan}`} value={count} />
           ))}

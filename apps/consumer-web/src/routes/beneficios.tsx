@@ -111,6 +111,7 @@ function ActivoCard({ benefit }: { benefit: ActiveBenefit }) {
     } else if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(text);
     }
+    enplanActions.logShareEvent("promo", benefit.businessId);
   };
   return (
     <div className="rounded-xl bg-white p-4 shadow-sm">

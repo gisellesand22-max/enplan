@@ -55,6 +55,20 @@ export type AdminActivacion = {
   timestamp_uso: string | null
 }
 
+export type AdminGuardado = {
+  user_id: string
+  negocio_id: string
+  created_at: string
+}
+
+export type AdminShareEvent = {
+  id: string
+  user_id: string | null
+  negocio_id: string | null
+  tipo: 'promo' | 'referido'
+  created_at: string
+}
+
 export function useAdminData() {
   const { session } = useAuth()
   const [users, setUsers] = useState<AdminUser[]>([])
@@ -62,6 +76,8 @@ export function useAdminData() {
   const [suscripciones, setSuscripciones] = useState<AdminSuscripcion[]>([])
   const [promociones, setPromociones] = useState<AdminPromocion[]>([])
   const [activaciones, setActivaciones] = useState<AdminActivacion[]>([])
+  const [guardados, setGuardados] = useState<AdminGuardado[]>([])
+  const [shareEvents, setShareEvents] = useState<AdminShareEvent[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -76,9 +92,11 @@ export function useAdminData() {
         setSuscripciones(data.suscripciones ?? [])
         setPromociones(data.promociones ?? [])
         setActivaciones(data.activaciones ?? [])
+        setGuardados(data.guardados ?? [])
+        setShareEvents(data.shareEvents ?? [])
       })
       .finally(() => setLoading(false))
   }, [session?.access_token])
 
-  return { users, negocios, suscripciones, promociones, activaciones, loading }
+  return { users, negocios, suscripciones, promociones, activaciones, guardados, shareEvents, loading }
 }

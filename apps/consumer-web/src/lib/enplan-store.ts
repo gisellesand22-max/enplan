@@ -83,6 +83,13 @@ function persistSaved() {
   } catch {}
 }
 
+async function loadSavedFromDb(authUserId: string) {
+  const { data } = await supabase.from("guardados").select("negocio_id").eq("user_id", authUserId);
+  if (!data) return;
+  state = { ...state, savedPlaces: data.map((row) => row.negocio_id) };
+  emit();
+}
+
 async function loadUserRow(authUserId: string, fallbackEmail: string) {
   const { data } = await supabase
     .from("users")
@@ -98,6 +105,7 @@ async function loadUserRow(authUserId: string, fallbackEmail: string) {
     sessionLoading: false,
   };
   emit();
+  loadSavedFromDb(authUserId);
 }
 
 let authInitialized = false;
@@ -120,6 +128,7 @@ function ensureAuthInitialized() {
       loadUserRow(session.user.id, session.user.email ?? "");
     } else {
       state = { ...state, user: null, benefits: [], sessionLoading: false };
+      loadSaved();
       emit();
     }
   });
@@ -267,7 +276,7 @@ export const enplanActions = {
     if (!data?.success) return { error: data?.error ?? "No se pudo sellar la visita" };
     return { error: null, yaExistia: data.ya_existia };
   },
-  toggleSaved(businessId: string) {
+  async toggleSaved(businessId: string) {
     const isSaved = state.savedPlaces.includes(businessId);
     state = {
       ...state,
@@ -275,8 +284,22 @@ export const enplanActions = {
         ? state.savedPlaces.filter((id) => id !== businessId)
         : [...state.savedPlaces, businessId],
     };
-    persistSaved();
     emit();
+
+    if (!state.user) {
+      persistSaved();
+      return;
+    }
+
+    if (isSaved) {
+      await supabase.from("guardados").delete().eq("user_id", state.user.id).eq("negocio_id", businessId);
+    } else {
+      await supabase.from("guardados").insert({ user_id: state.user.id, negocio_id: businessId });
+    }
+  },
+  async logShareEvent(tipo: "promo" | "referido", negocioId?: string) {
+    if (!state.user) return;
+    await supabase.from("share_events").insert({ user_id: state.user.id, negocio_id: negocioId ?? null, tipo });
   },
 };
 

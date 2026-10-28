@@ -98,6 +98,7 @@ function ProfilePage() {
     } else {
       await copyLink();
     }
+    enplanActions.logShareEvent("referido");
   };
 
   return (
