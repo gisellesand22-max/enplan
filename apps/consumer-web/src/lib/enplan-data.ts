@@ -29,6 +29,8 @@ export type Business = {
   logoUrl: string | null;
   coverUrl: string | null;
   cortesia: boolean; // negocio de un amigo registrado por el link de cortesía — prioridad temporal en el listado
+  website: string;
+  fotos: string[];
 };
 
 export const CATEGORIES: { key: "Todos" | Category; label: string }[] = [

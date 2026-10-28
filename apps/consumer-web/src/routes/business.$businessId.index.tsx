@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Heart } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle, ArrowLeft, Heart, Globe } from "lucide-react";
 
 function InstagramIcon({ size = 14 }: { size?: number }) {
   return (
@@ -130,6 +130,7 @@ function BusinessPage() {
   const ttUrl = business.tiktok
     ? `https://tiktok.com/@${business.tiktok.replace(/^@/, "")}`
     : null;
+  const websiteUrl = business.website || null;
 
   return (
     <MobileShell showNav={false}>
@@ -266,20 +267,42 @@ function BusinessPage() {
               <TiktokIcon /> TikTok
             </span>
           )}
+          {websiteUrl ? (
+            <a
+              href={websiteUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#2B2B23] py-2 text-xs font-semibold text-[#2B2B23]"
+              style={bodyFont}
+            >
+              <Globe size={14} /> Sitio web
+            </a>
+          ) : (
+            <span
+              className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#D6D0C4] py-2 text-xs font-semibold text-[#2B2B23]/30"
+              style={bodyFont}
+            >
+              <Globe size={14} /> Sitio web
+            </span>
+          )}
         </div>
 
         {/* Photo gallery */}
-        <h2 className="mt-7 font-display text-base font-bold text-[#2B2B23]">El lugar...</h2>
-        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="flex h-[90px] w-[120px] shrink-0 items-center justify-center rounded-lg bg-[#D6D0C4] text-[10px] text-[#2B2B23]/50"
-            >
-              Foto {i + 1}
+        {business.fotos.length > 0 && (
+          <>
+            <h2 className="mt-7 font-display text-base font-bold text-[#2B2B23]">El lugar...</h2>
+            <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
+              {business.fotos.map((foto, i) => (
+                <img
+                  key={foto}
+                  src={foto}
+                  alt={`${business.name} ${i + 1}`}
+                  className="h-[90px] w-[120px] shrink-0 rounded-lg object-cover"
+                />
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         {/* Promos */}
         <h2 className="mt-7 font-display text-base font-bold text-[#2B2B23]">
