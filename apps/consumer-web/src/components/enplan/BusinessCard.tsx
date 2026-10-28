@@ -51,7 +51,7 @@ export function BusinessCard({ business }: { business: Business }) {
           </div>
         )}
         <div className="flex flex-1 flex-col p-3">
-          <h3 className="line-clamp-2 min-h-[2.25rem] font-display text-sm font-bold leading-tight text-[#2B2B23]">
+          <h3 className="line-clamp-2 font-display text-sm font-bold leading-tight text-[#2B2B23]">
             {business.name}
           </h3>
           {business.description && (
