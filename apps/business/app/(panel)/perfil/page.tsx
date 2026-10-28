@@ -27,6 +27,7 @@ import {
 function compressImage(
   file: File,
   maxDim: number,
+  format: 'image/jpeg' | 'image/png' = 'image/jpeg',
   quality = 0.75,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -49,8 +50,14 @@ function compressImage(
       canvas.height = height
       const ctx = canvas.getContext('2d')
       if (!ctx) return reject(new Error('Canvas not supported'))
+      // JPEG has no alpha channel — painting it white first keeps a
+      // transparent-background logo from turning into a black square.
+      if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff'
+        ctx.fillRect(0, 0, width, height)
+      }
       ctx.drawImage(img, 0, 0, width, height)
-      resolve(canvas.toDataURL('image/jpeg', quality))
+      resolve(canvas.toDataURL(format, format === 'image/jpeg' ? quality : undefined))
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
@@ -72,7 +79,8 @@ function dataUrlToBlob(dataUrl: string): Blob {
 async function uploadToStorage(dataUrl: string, userId: string, prefix: string): Promise<string | null> {
   if (!supabase) return null
   const blob = dataUrlToBlob(dataUrl)
-  const path = `${userId}/${prefix}-${Date.now()}.jpg`
+  const ext = blob.type === 'image/png' ? 'png' : 'jpg'
+  const path = `${userId}/${prefix}-${Date.now()}.${ext}`
   const { error } = await supabase.storage
     .from('negocio-fotos')
     .upload(path, blob, { contentType: blob.type, upsert: true })
@@ -84,7 +92,7 @@ async function uploadToStorage(dataUrl: string, userId: string, prefix: string):
 const DESC_MAX = 280
 
 export default function PerfilPage() {
-  const { negocio, updateNegocio, addFoto, removeFoto } = useStore()
+  const { ready, negocio, updateNegocio, addFoto, removeFoto } = useStore()
   const [saved, setSaved] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const logoRef = useRef<HTMLInputElement>(null)
@@ -98,23 +106,38 @@ export default function PerfilPage() {
     file: File,
     key: 'logoUrl' | 'coverUrl',
     maxDim: number,
+    format: 'image/jpeg' | 'image/png' = 'image/jpeg',
   ) {
+    if (!ready) {
+      setErrors((e) => ({ ...e, [key]: 'Tu negocio todavía se está cargando. Espera un momento e intenta de nuevo.' }))
+      return
+    }
     try {
-      const compressed = await compressImage(file, maxDim)
+      const compressed = await compressImage(file, maxDim, format)
       const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, key) : null
       updateNegocio({ [key]: uploaded ?? compressed })
-    } catch {
-      // silently fail
+    } catch (err) {
+      console.error(`Failed to process ${key}`, err)
+      setErrors((e) => ({ ...e, [key]: 'No se pudo subir la imagen. Intenta con otra foto.' }))
     }
   }
 
   async function handleGalleryImage(file: File) {
+    if (!ready) {
+      setErrors((e) => ({ ...e, fotos: 'Tu negocio todavía se está cargando. Espera un momento e intenta de nuevo.' }))
+      return
+    }
+    if (negocio.fotos.length >= MAX_FOTOS) {
+      setErrors((e) => ({ ...e, fotos: `Máximo ${MAX_FOTOS} fotos. Borra alguna para agregar otra.` }))
+      return
+    }
     try {
       const compressed = await compressImage(file, 800)
       const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, 'foto') : null
       addFoto(uploaded ?? compressed)
-    } catch {
-      // silently fail
+    } catch (err) {
+      console.error('Failed to process gallery photo', err)
+      setErrors((e) => ({ ...e, fotos: 'No se pudo subir la foto. Intenta con otra.' }))
     }
   }
 
@@ -252,11 +275,14 @@ export default function PerfilPage() {
             hidden
             onChange={(e) => {
               if (e.target.files?.[0])
-                handleImage(e.target.files[0], 'logoUrl', 300)
+                handleImage(e.target.files[0], 'logoUrl', 300, 'image/png')
               e.target.value = ''
             }}
           />
         </div>
+        {(errors.coverUrl || errors.logoUrl) && (
+          <p className="mt-2 text-sm text-red-500">{errors.coverUrl || errors.logoUrl}</p>
+        )}
       </div>
 
       {/* Foto principal */}
@@ -348,6 +374,7 @@ export default function PerfilPage() {
             e.target.value = ''
           }}
         />
+        {errors.fotos && <p className="mt-2 text-sm text-red-500">{errors.fotos}</p>}
       </div>
 
       {/* Business data */}

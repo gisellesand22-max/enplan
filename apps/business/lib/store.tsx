@@ -106,7 +106,13 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     if (!supabase || !negocioId) return
     const db = negocioPatchToDb(patch)
     if (Object.keys(db).length === 0) return
-    supabase.from('negocios').update(db).eq('id', negocioId).then()
+    supabase
+      .from('negocios')
+      .update(db)
+      .eq('id', negocioId)
+      .then(({ error }) => {
+        if (error) console.error('Failed to save negocio patch', Object.keys(db), error)
+      })
   }
 
   const store: Store = {
