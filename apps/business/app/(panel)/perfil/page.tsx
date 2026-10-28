@@ -23,16 +23,9 @@ import {
   MAX_FOTOS,
   type Horario,
 } from '../../../lib/demo'
+import { ImageCropperModal } from './ImageCropperModal'
 
-function compressImage(
-  file: File,
-  maxDim: number,
-  format: 'image/jpeg' | 'image/png' = 'image/jpeg',
-  quality = 0.75,
-  // Square-pad instead of letting toDataURL's natural aspect ratio get
-  // cropped later by object-cover in a square avatar slot (logos).
-  pad = false,
-): Promise<string> {
+function compressImage(file: File, maxDim: number, quality = 0.75): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image()
     const url = URL.createObjectURL(file)
@@ -49,28 +42,27 @@ function compressImage(
           height = maxDim
         }
       }
-      const canvasW = pad ? maxDim : width
-      const canvasH = pad ? maxDim : height
-      canvas.width = canvasW
-      canvas.height = canvasH
+      canvas.width = width
+      canvas.height = height
       const ctx = canvas.getContext('2d')
       if (!ctx) return reject(new Error('Canvas not supported'))
-      // JPEG has no alpha channel — painting it white first keeps a
-      // transparent-background logo from turning into a black square.
-      if (format === 'image/jpeg') {
-        ctx.fillStyle = '#ffffff'
-        ctx.fillRect(0, 0, canvasW, canvasH)
-      }
-      const dx = pad ? Math.round((canvasW - width) / 2) : 0
-      const dy = pad ? Math.round((canvasH - height) / 2) : 0
-      ctx.drawImage(img, dx, dy, width, height)
-      resolve(canvas.toDataURL(format, format === 'image/jpeg' ? quality : undefined))
+      ctx.drawImage(img, 0, 0, width, height)
+      resolve(canvas.toDataURL('image/jpeg', quality))
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
       reject(new Error('Failed to load image'))
     }
     img.src = url
+  })
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = reject
+    reader.readAsDataURL(blob)
   })
 }
 
@@ -103,6 +95,7 @@ export default function PerfilPage() {
   const [saved, setSaved] = useState(false)
   const [showSavedPopup, setShowSavedPopup] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [cropTarget, setCropTarget] = useState<{ file: File; key: 'logoUrl' | 'coverUrl' } | null>(null)
   const logoRef = useRef<HTMLInputElement>(null)
   const coverRef = useRef<HTMLInputElement>(null)
   const fotosRef = useRef<HTMLInputElement>(null)
@@ -115,20 +108,20 @@ export default function PerfilPage() {
   const { session, signOut } = useAuth()
   const router = useRouter()
 
-  async function handleImage(
-    file: File,
-    key: 'logoUrl' | 'coverUrl',
-    maxDim: number,
-    format: 'image/jpeg' | 'image/png' = 'image/jpeg',
-  ) {
+  function startCrop(file: File, key: 'logoUrl' | 'coverUrl') {
     if (!ready) {
       setErrors((e) => ({ ...e, [key]: 'Tu negocio todavía se está cargando. Espera un momento e intenta de nuevo.' }))
       return
     }
+    setCropTarget({ file, key })
+  }
+
+  async function handleCroppedImage(blob: Blob, key: 'logoUrl' | 'coverUrl') {
+    setCropTarget(null)
     try {
-      const compressed = await compressImage(file, maxDim, format, 0.75, key === 'logoUrl')
-      const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, key) : null
-      updateNegocio({ [key]: uploaded ?? compressed })
+      const dataUrl = await blobToDataUrl(blob)
+      const uploaded = session?.user.id ? await uploadToStorage(dataUrl, session.user.id, key) : null
+      updateNegocio({ [key]: uploaded ?? dataUrl })
       setErrors((e) => { const next = { ...e }; delete next[key]; return next })
       triggerSavedPopup()
     } catch (err) {
@@ -224,6 +217,15 @@ export default function PerfilPage() {
 
   return (
     <div className="flex flex-col gap-8">
+      {cropTarget && (
+        <ImageCropperModal
+          file={cropTarget.file}
+          aspect={cropTarget.key === 'logoUrl' ? 1 : 16 / 9}
+          outputSize={cropTarget.key === 'logoUrl' ? 300 : 1200}
+          onCancel={() => setCropTarget(null)}
+          onConfirm={(blob) => handleCroppedImage(blob, cropTarget.key)}
+        />
+      )}
       {showSavedPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-carbon/30 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3 rounded-3xl bg-white px-12 py-10 shadow-2xl">
@@ -277,8 +279,7 @@ export default function PerfilPage() {
           accept="image/jpeg,image/png,image/webp"
           hidden
           onChange={(e) => {
-            if (e.target.files?.[0])
-              handleImage(e.target.files[0], 'coverUrl', 1200)
+            if (e.target.files?.[0]) startCrop(e.target.files[0], 'coverUrl')
             e.target.value = ''
           }}
         />
@@ -319,8 +320,7 @@ export default function PerfilPage() {
             accept="image/jpeg,image/png,image/webp"
             hidden
             onChange={(e) => {
-              if (e.target.files?.[0])
-                handleImage(e.target.files[0], 'logoUrl', 300, 'image/png')
+              if (e.target.files?.[0]) startCrop(e.target.files[0], 'logoUrl')
               e.target.value = ''
             }}
           />
