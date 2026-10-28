@@ -221,7 +221,8 @@ export default function PerfilPage() {
         <ImageCropperModal
           file={cropTarget.file}
           aspect={cropTarget.key === 'logoUrl' ? 1 : 16 / 9}
-          outputSize={cropTarget.key === 'logoUrl' ? 300 : 1200}
+          outputSize={cropTarget.key === 'logoUrl' ? 500 : 1200}
+          format={cropTarget.key === 'logoUrl' ? 'image/png' : 'image/jpeg'}
           onCancel={() => setCropTarget(null)}
           onConfirm={(blob) => handleCroppedImage(blob, cropTarget.key)}
         />

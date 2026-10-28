@@ -9,6 +9,9 @@ type Props = {
   aspect: number
   shape?: 'rect' | 'round'
   outputSize: number
+  // PNG is lossless — worth it for logos (flat colors, text) where JPEG
+  // compression artifacts are visible; photos stay JPEG for file size.
+  format?: 'image/jpeg' | 'image/png'
   onCancel: () => void
   onConfirm: (blob: Blob) => void
 }
@@ -22,7 +25,12 @@ function createImage(src: string): Promise<HTMLImageElement> {
   })
 }
 
-async function getCroppedImageBlob(imageSrc: string, cropPixels: Area, outputSize: number): Promise<Blob> {
+async function getCroppedImageBlob(
+  imageSrc: string,
+  cropPixels: Area,
+  outputSize: number,
+  format: 'image/jpeg' | 'image/png',
+): Promise<Blob> {
   const image = await createImage(imageSrc)
   const canvas = document.createElement('canvas')
   canvas.width = outputSize
@@ -41,11 +49,23 @@ async function getCroppedImageBlob(imageSrc: string, cropPixels: Area, outputSiz
     canvas.height,
   )
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.85)
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))),
+      format,
+      format === 'image/jpeg' ? 0.9 : undefined,
+    )
   })
 }
 
-export function ImageCropperModal({ file, aspect, shape = 'rect', outputSize, onCancel, onConfirm }: Props) {
+export function ImageCropperModal({
+  file,
+  aspect,
+  shape = 'rect',
+  outputSize,
+  format = 'image/jpeg',
+  onCancel,
+  onConfirm,
+}: Props) {
   const [imageSrc] = useState(() => URL.createObjectURL(file))
   const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
@@ -65,7 +85,7 @@ export function ImageCropperModal({ file, aspect, shape = 'rect', outputSize, on
     if (!croppedAreaPixels) return
     setSaving(true)
     try {
-      const blob = await getCroppedImageBlob(imageSrc, croppedAreaPixels, outputSize)
+      const blob = await getCroppedImageBlob(imageSrc, croppedAreaPixels, outputSize, format)
       onConfirm(blob)
     } finally {
       URL.revokeObjectURL(imageSrc)

@@ -17,7 +17,7 @@ const CATEGORIA_FROM_DB: Record<string, string> = Object.fromEntries(
 function displayValor(tipo: TipoPromo, valor: number): string {
   switch (tipo) {
     case 'porcentaje':
-      return `${valor}%`
+      return `${valor}% OFF`
     case '2x1':
       return '2x1'
     case 'beneficio_fijo':
