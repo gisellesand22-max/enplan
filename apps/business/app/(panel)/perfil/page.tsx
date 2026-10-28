@@ -94,10 +94,16 @@ const DESC_MAX = 280
 export default function PerfilPage() {
   const { ready, negocio, updateNegocio, addFoto, removeFoto } = useStore()
   const [saved, setSaved] = useState(false)
+  const [showSavedPopup, setShowSavedPopup] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const logoRef = useRef<HTMLInputElement>(null)
   const coverRef = useRef<HTMLInputElement>(null)
   const fotosRef = useRef<HTMLInputElement>(null)
+
+  function triggerSavedPopup() {
+    setShowSavedPopup(true)
+    setTimeout(() => setShowSavedPopup(false), 1800)
+  }
 
   const { session, signOut } = useAuth()
   const router = useRouter()
@@ -116,29 +122,49 @@ export default function PerfilPage() {
       const compressed = await compressImage(file, maxDim, format)
       const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, key) : null
       updateNegocio({ [key]: uploaded ?? compressed })
+      setErrors((e) => { const next = { ...e }; delete next[key]; return next })
+      triggerSavedPopup()
     } catch (err) {
       console.error(`Failed to process ${key}`, err)
       setErrors((e) => ({ ...e, [key]: 'No se pudo subir la imagen. Intenta con otra foto.' }))
     }
   }
 
-  async function handleGalleryImage(file: File) {
+  async function handleGalleryImages(fileList: FileList) {
     if (!ready) {
       setErrors((e) => ({ ...e, fotos: 'Tu negocio todavía se está cargando. Espera un momento e intenta de nuevo.' }))
       return
     }
-    if (negocio.fotos.length >= MAX_FOTOS) {
+    const files = Array.from(fileList)
+    const availableSlots = MAX_FOTOS - negocio.fotos.length
+    if (availableSlots <= 0) {
       setErrors((e) => ({ ...e, fotos: `Máximo ${MAX_FOTOS} fotos. Borra alguna para agregar otra.` }))
       return
     }
-    try {
-      const compressed = await compressImage(file, 800)
-      const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, 'foto') : null
-      addFoto(uploaded ?? compressed)
-    } catch (err) {
-      console.error('Failed to process gallery photo', err)
-      setErrors((e) => ({ ...e, fotos: 'No se pudo subir la foto. Intenta con otra.' }))
+    const toUpload = files.slice(0, availableSlots)
+    setErrors((e) => {
+      const next = { ...e }
+      if (files.length > toUpload.length) {
+        next.fotos = `Solo se agregaron ${toUpload.length} de ${files.length} — máximo ${MAX_FOTOS} fotos en total.`
+      } else {
+        delete next.fotos
+      }
+      return next
+    })
+
+    let uploadedCount = 0
+    for (const file of toUpload) {
+      try {
+        const compressed = await compressImage(file, 800)
+        const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, 'foto') : null
+        addFoto(uploaded ?? compressed)
+        uploadedCount += 1
+      } catch (err) {
+        console.error('Failed to process gallery photo', err)
+        setErrors((e) => ({ ...e, fotos: 'No se pudo subir una de las fotos. Intenta de nuevo.' }))
+      }
     }
+    if (uploadedCount > 0) triggerSavedPopup()
   }
 
   function validate(): boolean {
@@ -178,6 +204,7 @@ export default function PerfilPage() {
     if (!validate()) return
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)
+    triggerSavedPopup()
   }
 
   function updateHorario(dia: string, patch: Partial<Horario>) {
@@ -190,6 +217,17 @@ export default function PerfilPage() {
 
   return (
     <div className="flex flex-col gap-8">
+      {showSavedPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-carbon/30 backdrop-blur-sm">
+          <div className="flex flex-col items-center gap-3 rounded-3xl bg-white px-12 py-10 shadow-2xl">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-lima">
+              <IconCheck size={32} className="text-carbon" />
+            </div>
+            <p className="font-montserrat text-xl font-bold text-carbon">¡Guardado!</p>
+          </div>
+        </div>
+      )}
+
       <h1 className="font-montserrat text-2xl font-bold">Mi negocio</h1>
 
       {/* Cover + logo */}
@@ -368,9 +406,10 @@ export default function PerfilPage() {
           ref={fotosRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
+          multiple
           hidden
           onChange={(e) => {
-            if (e.target.files?.[0]) handleGalleryImage(e.target.files[0])
+            if (e.target.files?.length) handleGalleryImages(e.target.files)
             e.target.value = ''
           }}
         />
