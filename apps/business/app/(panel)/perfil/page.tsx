@@ -29,6 +29,9 @@ function compressImage(
   maxDim: number,
   format: 'image/jpeg' | 'image/png' = 'image/jpeg',
   quality = 0.75,
+  // Square-pad instead of letting toDataURL's natural aspect ratio get
+  // cropped later by object-cover in a square avatar slot (logos).
+  pad = false,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image()
@@ -46,17 +49,21 @@ function compressImage(
           height = maxDim
         }
       }
-      canvas.width = width
-      canvas.height = height
+      const canvasW = pad ? maxDim : width
+      const canvasH = pad ? maxDim : height
+      canvas.width = canvasW
+      canvas.height = canvasH
       const ctx = canvas.getContext('2d')
       if (!ctx) return reject(new Error('Canvas not supported'))
       // JPEG has no alpha channel — painting it white first keeps a
       // transparent-background logo from turning into a black square.
       if (format === 'image/jpeg') {
         ctx.fillStyle = '#ffffff'
-        ctx.fillRect(0, 0, width, height)
+        ctx.fillRect(0, 0, canvasW, canvasH)
       }
-      ctx.drawImage(img, 0, 0, width, height)
+      const dx = pad ? Math.round((canvasW - width) / 2) : 0
+      const dy = pad ? Math.round((canvasH - height) / 2) : 0
+      ctx.drawImage(img, dx, dy, width, height)
       resolve(canvas.toDataURL(format, format === 'image/jpeg' ? quality : undefined))
     }
     img.onerror = () => {
@@ -119,7 +126,7 @@ export default function PerfilPage() {
       return
     }
     try {
-      const compressed = await compressImage(file, maxDim, format)
+      const compressed = await compressImage(file, maxDim, format, 0.75, key === 'logoUrl')
       const uploaded = session?.user.id ? await uploadToStorage(compressed, session.user.id, key) : null
       updateNegocio({ [key]: uploaded ?? compressed })
       setErrors((e) => { const next = { ...e }; delete next[key]; return next })

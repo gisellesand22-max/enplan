@@ -275,14 +275,14 @@ function BusinessPage() {
               className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#2B2B23] py-2 text-xs font-semibold text-[#2B2B23]"
               style={bodyFont}
             >
-              <Globe size={14} /> Sitio web
+              <Globe size={14} /> Web
             </a>
           ) : (
             <span
               className="flex flex-1 items-center justify-center gap-1 rounded-full border border-[#D6D0C4] py-2 text-xs font-semibold text-[#2B2B23]/30"
               style={bodyFont}
             >
-              <Globe size={14} /> Sitio web
+              <Globe size={14} /> Web
             </span>
           )}
         </div>
