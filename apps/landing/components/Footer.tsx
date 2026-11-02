@@ -51,6 +51,12 @@ export function Footer() {
               <a href="https://app.enplan.app/terminos" className="block text-sm text-carbon/50 hover:text-carbon transition-colors">
                 Términos
               </a>
+              <a href="https://app.enplan.app/politica-de-cookies" className="block text-sm text-carbon/50 hover:text-carbon transition-colors">
+                Cookies
+              </a>
+              <a href="https://app.enplan.app/politica-de-reembolsos" className="block text-sm text-carbon/50 hover:text-carbon transition-colors">
+                Reembolsos
+              </a>
             </div>
           </div>
         </div>

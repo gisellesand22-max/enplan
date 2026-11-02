@@ -70,7 +70,7 @@ Para ejercerlos, envía tu solicitud a **hola@enplan.app** indicando: (i) tu nom
 
 ## 6. Cookies y tecnologías de rastreo
 
-Utilizamos cookies y tecnologías similares para recordar tus preferencias, mantener tu sesión y analizar el uso del sitio y la app. Puedes deshabilitarlas desde la configuración de tu navegador, aunque algunas funciones podrían dejar de operar correctamente.
+Utilizamos cookies y tecnologías similares para recordar tus preferencias, mantener tu sesión y analizar el uso del sitio y la app. Puedes deshabilitarlas desde la configuración de tu navegador, aunque algunas funciones podrían dejar de operar correctamente. Ver detalle completo en **app.enplan.app/politica-de-cookies**.
 
 ## 7. Cambios al Aviso de Privacidad
 

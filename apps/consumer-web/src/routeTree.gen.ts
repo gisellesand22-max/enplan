@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as PoliticaDeReembolsosRouteImport } from './routes/politica-de-reembolsos'
+import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as GuardadosRouteImport } from './routes/guardados'
@@ -35,6 +37,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const PrivacidadRoute = PrivacidadRouteImport.update({
   id: '/privacidad',
   path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDeReembolsosRoute = PoliticaDeReembolsosRouteImport.update({
+  id: '/politica-de-reembolsos',
+  path: '/politica-de-reembolsos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDeCookiesRoute = PoliticaDeCookiesRouteImport.update({
+  id: '/politica-de-cookies',
+  path: '/politica-de-cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerfilRoute = PerfilRouteImport.update({
@@ -91,6 +103,8 @@ export interface FileRoutesByFullPath {
   '/guardados': typeof GuardadosRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
@@ -105,6 +119,8 @@ export interface FileRoutesByTo {
   '/guardados': typeof GuardadosRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
@@ -119,6 +135,8 @@ export interface FileRoutesById {
   '/guardados': typeof GuardadosRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
@@ -135,6 +153,8 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/login'
     | '/perfil'
+    | '/politica-de-cookies'
+    | '/politica-de-reembolsos'
     | '/privacidad'
     | '/sitemap.xml'
     | '/terminos'
@@ -149,6 +169,8 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/login'
     | '/perfil'
+    | '/politica-de-cookies'
+    | '/politica-de-reembolsos'
     | '/privacidad'
     | '/sitemap.xml'
     | '/terminos'
@@ -162,6 +184,8 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/login'
     | '/perfil'
+    | '/politica-de-cookies'
+    | '/politica-de-reembolsos'
     | '/privacidad'
     | '/sitemap.xml'
     | '/terminos'
@@ -177,6 +201,8 @@ export interface RootRouteChildren {
   GuardadosRoute: typeof GuardadosRoute
   LoginRoute: typeof LoginRoute
   PerfilRoute: typeof PerfilRoute
+  PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
+  PoliticaDeReembolsosRoute: typeof PoliticaDeReembolsosRoute
   PrivacidadRoute: typeof PrivacidadRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TerminosRoute: typeof TerminosRoute
@@ -204,6 +230,20 @@ declare module '@tanstack/react-router' {
       path: '/privacidad'
       fullPath: '/privacidad'
       preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-reembolsos': {
+      id: '/politica-de-reembolsos'
+      path: '/politica-de-reembolsos'
+      fullPath: '/politica-de-reembolsos'
+      preLoaderRoute: typeof PoliticaDeReembolsosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-cookies': {
+      id: '/politica-de-cookies'
+      path: '/politica-de-cookies'
+      fullPath: '/politica-de-cookies'
+      preLoaderRoute: typeof PoliticaDeCookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perfil': {
@@ -293,6 +333,8 @@ const rootRouteChildren: RootRouteChildren = {
   GuardadosRoute: GuardadosRoute,
   LoginRoute: LoginRoute,
   PerfilRoute: PerfilRoute,
+  PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
+  PoliticaDeReembolsosRoute: PoliticaDeReembolsosRoute,
   PrivacidadRoute: PrivacidadRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TerminosRoute: TerminosRoute,
