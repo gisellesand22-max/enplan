@@ -42,15 +42,18 @@ type HorarioDia = { abre: string; cierra: string; cerrado: boolean };
 
 function formatHorarios(horarios: Record<string, string | HorarioDia> | null): string {
   if (!horarios || Object.keys(horarios).length === 0) return "Horario no disponible";
-  return Object.entries(horarios)
+  const parts = Object.entries(horarios)
     .map(([key, value]) => {
       const label = DIA_LABEL[key] ?? key;
       if (typeof value === "object") {
-        return value.cerrado ? `${label} cerrado` : `${label} ${value.abre}-${value.cierra}`;
+        if (value.cerrado) return `${label} cerrado`;
+        if (!value.abre || !value.cierra) return null;
+        return `${label} ${value.abre}-${value.cierra}`;
       }
       return value === "cerrado" ? `${label} cerrado` : `${label} ${value}`;
     })
-    .join(" · ");
+    .filter((part): part is string => part !== null);
+  return parts.length > 0 ? parts.join(" · ") : "Horario no disponible";
 }
 
 type PromoRow = {

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useAuth } from '../../lib/auth'
 
 export type AdminUser = {
   id: string
@@ -70,7 +69,6 @@ export type AdminShareEvent = {
 }
 
 export function useAdminData() {
-  const { session } = useAuth()
   const [users, setUsers] = useState<AdminUser[]>([])
   const [negocios, setNegocios] = useState<AdminNegocio[]>([])
   const [suscripciones, setSuscripciones] = useState<AdminSuscripcion[]>([])
@@ -81,10 +79,7 @@ export function useAdminData() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!session?.access_token) return
-    fetch('/api/admin/data', {
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    })
+    fetch('/api/admin/data')
       .then((r) => r.json())
       .then((data) => {
         setUsers(data.users ?? [])
@@ -96,7 +91,7 @@ export function useAdminData() {
         setShareEvents(data.shareEvents ?? [])
       })
       .finally(() => setLoading(false))
-  }, [session?.access_token])
+  }, [])
 
   return { users, negocios, suscripciones, promociones, activaciones, guardados, shareEvents, loading }
 }

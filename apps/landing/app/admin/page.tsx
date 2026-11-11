@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useAdminData } from './useAdminData'
-import { useAuth } from '../../lib/auth'
 
 function StatCard({ label, value, highlight = false }: { label: string; value: number | string; highlight?: boolean }) {
   return (
@@ -19,7 +18,6 @@ function formatMXN(cents: number) {
 
 export default function AdminOverviewPage() {
   const { users, negocios, suscripciones, promociones, activaciones, guardados, shareEvents, loading } = useAdminData()
-  const { session } = useAuth()
   const [stripeStats, setStripeStats] = useState<{
     totalPaidCents: number
     paidInvoicesCount: number
@@ -28,14 +26,11 @@ export default function AdminOverviewPage() {
   } | null>(null)
 
   useEffect(() => {
-    if (!session?.access_token) return
-    fetch('/api/admin/stripe-stats', {
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    })
+    fetch('/api/admin/stripe-stats')
       .then((r) => r.json())
       .then(setStripeStats)
       .catch(() => {})
-  }, [session?.access_token])
+  }, [])
 
   if (loading) {
     return <p className="text-sm text-carbon/50">Cargando...</p>

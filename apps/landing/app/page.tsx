@@ -66,7 +66,7 @@ export default function HomePage() {
         description="Descuentos, 2x1 y experiencias exclusivas en restaurantes, cafés, gimnasios y más de Aguascalientes. Activa, muestra tu código y ahorra."
         images={[
           {
-            src: '/assets/icons/categories/comida.png',
+            src: '/assets/icons/categories/comida-v2.png',
             alt: 'Comida',
             className: 'w-28 sm:w-40 md:w-48 lg:w-52 top-20 sm:top-24 md:top-28 xl:top-1/3 xl:-translate-y-1/2 left-4 sm:left-10 md:left-20 animate-float',
           },

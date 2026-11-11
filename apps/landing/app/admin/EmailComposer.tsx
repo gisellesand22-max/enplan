@@ -1,27 +1,21 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@enplan/ui'
-import { useAuth } from '../../lib/auth'
 
 export function EmailComposer({ to, onClose }: { to: string[]; onClose: () => void }) {
-  const { session } = useAuth()
   const [subject, setSubject] = useState('')
   const [body, setBody] = useState('')
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<string | null>(null)
 
   const send = async () => {
-    if (!session?.access_token || !subject || !body) return
+    if (!subject || !body) return
     setSending(true)
     setResult(null)
     try {
       const res = await fetch('/api/admin/send-email', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.access_token}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ to, subject, html: body.replace(/\n/g, '<br/>') }),
       })
       const data = await res.json()
@@ -61,9 +55,13 @@ export function EmailComposer({ to, onClose }: { to: string[]; onClose: () => vo
           <button onClick={onClose} className="px-4 py-2 text-sm text-carbon/50 hover:text-carbon">
             Cerrar
           </button>
-          <Button onClick={send} loading={sending} disabled={!subject || !body}>
-            Enviar
-          </Button>
+          <button
+            onClick={send}
+            disabled={!subject || !body || sending}
+            className="rounded-full bg-lima px-4 py-2 text-sm font-semibold text-carbon disabled:opacity-40"
+          >
+            {sending ? 'Enviando...' : 'Enviar'}
+          </button>
         </div>
       </div>
     </div>

@@ -96,9 +96,18 @@ export default function PerfilPage() {
   const [showSavedPopup, setShowSavedPopup] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [cropTarget, setCropTarget] = useState<{ file: File; key: 'logoUrl' | 'coverUrl' } | null>(null)
+  const [horarioModo, setHorarioModo] = useState<'simple' | 'avanzado'>('simple')
+  const horarioModoInit = useRef(false)
   const logoRef = useRef<HTMLInputElement>(null)
   const coverRef = useRef<HTMLInputElement>(null)
   const fotosRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (ready && !horarioModoInit.current) {
+      horarioModoInit.current = true
+      setHorarioModo(esHorarioUniforme() ? 'simple' : 'avanzado')
+    }
+  }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function triggerSavedPopup() {
     setShowSavedPopup(true)
@@ -208,11 +217,52 @@ export default function PerfilPage() {
   }
 
   function updateHorario(dia: string, patch: Partial<Horario>) {
+    const current = negocio.horarios[dia] ?? { abre: '09:00', cierra: '18:00', cerrado: false }
     const updated = {
       ...negocio.horarios,
-      [dia]: { ...negocio.horarios[dia], ...patch },
+      [dia]: { ...current, ...patch },
     }
     updateNegocio({ horarios: updated as Record<string, Horario> })
+  }
+
+  function horarioAbierto(dia: string): boolean {
+    const h = negocio.horarios[dia]
+    return h ? !h.cerrado : true
+  }
+
+  function horarioCompartido(): { abre: string; cierra: string } {
+    const abierto = DIAS.map((d) => negocio.horarios[d.key]).find((h) => h && !h.cerrado)
+    return { abre: abierto?.abre ?? '09:00', cierra: abierto?.cierra ?? '18:00' }
+  }
+
+  function esHorarioUniforme(): boolean {
+    const abiertos = DIAS.map((d) => negocio.horarios[d.key]).filter(
+      (h): h is Horario => !!h && !h.cerrado
+    )
+    if (abiertos.length <= 1) return true
+    const first = abiertos[0]!
+    return abiertos.every((h) => h.abre === first.abre && h.cierra === first.cierra)
+  }
+
+  function updateHorarioSimple(patch: { abre?: string; cierra?: string }) {
+    const { abre, cierra } = horarioCompartido()
+    const nuevaAbre = patch.abre ?? abre
+    const nuevaCierra = patch.cierra ?? cierra
+    const updated: Record<string, Horario> = {}
+    for (const dia of DIAS) {
+      updated[dia.key] = { abre: nuevaAbre, cierra: nuevaCierra, cerrado: !horarioAbierto(dia.key) }
+    }
+    updateNegocio({ horarios: updated })
+  }
+
+  function toggleDiaAbierto(diaKey: string) {
+    const { abre, cierra } = horarioCompartido()
+    const updated: Record<string, Horario> = {}
+    for (const dia of DIAS) {
+      const abierto = dia.key === diaKey ? !horarioAbierto(diaKey) : horarioAbierto(dia.key)
+      updated[dia.key] = { abre, cierra, cerrado: !abierto }
+    }
+    updateNegocio({ horarios: updated })
   }
 
   return (
@@ -541,69 +591,126 @@ export default function PerfilPage() {
 
       {/* Hours of operation */}
       <div className="rounded-2xl bg-white p-6 shadow-card">
-        <div className="mb-4 flex items-center gap-2">
-          <IconClock size={18} className="text-carbon/40" />
-          <h2 className="text-xs font-medium uppercase tracking-wider text-carbon/35">
-            Horario de atención
-          </h2>
-        </div>
-        <div className="flex flex-col gap-2">
-          {DIAS.map((dia) => {
-            const h = negocio.horarios?.[dia.key] ?? {
-              abre: '09:00',
-              cierra: '18:00',
-              cerrado: false,
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <IconClock size={18} className="text-carbon/40" />
+            <h2 className="text-xs font-medium uppercase tracking-wider text-carbon/35">
+              Horario de atención
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setHorarioModo((m) => (m === 'simple' ? 'avanzado' : 'simple'))
             }
-            return (
-              <div
-                key={dia.key}
-                className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-arena/50"
-              >
-                <span className="w-12 text-sm font-medium text-carbon/60">
-                  {dia.short}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateHorario(dia.key, { cerrado: !h.cerrado })
-                  }
-                  className={`flex h-6 w-10 shrink-0 items-center rounded-full px-0.5 transition-colors ${
-                    h.cerrado ? 'bg-arena-dark' : 'bg-lima'
-                  }`}
-                >
-                  <span
-                    className={`h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                      h.cerrado ? '' : 'translate-x-4'
-                    }`}
-                  />
-                </button>
-                {h.cerrado ? (
-                  <span className="text-sm text-carbon/30">Cerrado</span>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="time"
-                      value={h.abre}
-                      onChange={(e) =>
-                        updateHorario(dia.key, { abre: e.target.value })
-                      }
-                      className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
-                    />
-                    <span className="text-xs text-carbon/30">a</span>
-                    <input
-                      type="time"
-                      value={h.cierra}
-                      onChange={(e) =>
-                        updateHorario(dia.key, { cierra: e.target.value })
-                      }
-                      className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
-                    />
-                  </div>
-                )}
-              </div>
-            )
-          })}
+            className="text-xs font-medium text-carbon/40 underline hover:text-carbon/70"
+          >
+            {horarioModo === 'simple'
+              ? 'Personalizar cada día'
+              : 'Usar mismo horario todos los días'}
+          </button>
         </div>
+
+        {horarioModo === 'simple' ? (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <input
+                type="time"
+                value={horarioCompartido().abre}
+                onChange={(e) => updateHorarioSimple({ abre: e.target.value })}
+                className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
+              />
+              <span className="text-xs text-carbon/30">a</span>
+              <input
+                type="time"
+                value={horarioCompartido().cierra}
+                onChange={(e) => updateHorarioSimple({ cierra: e.target.value })}
+                className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
+              />
+              <span className="text-xs text-carbon/40">en los días seleccionados</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {DIAS.map((dia) => {
+                const abierto = horarioAbierto(dia.key)
+                return (
+                  <button
+                    key={dia.key}
+                    type="button"
+                    onClick={() => toggleDiaAbierto(dia.key)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                      abierto
+                        ? 'bg-lima text-carbon'
+                        : 'bg-arena text-carbon/35 line-through'
+                    }`}
+                  >
+                    {dia.short}
+                  </button>
+                )
+              })}
+            </div>
+            <p className="text-xs text-carbon/35">
+              Toca un día para marcarlo como cerrado (ej. domingo).
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {DIAS.map((dia) => {
+              const h = negocio.horarios[dia.key] ?? {
+                abre: '09:00',
+                cierra: '18:00',
+                cerrado: false,
+              }
+              return (
+                <div
+                  key={dia.key}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-arena/50"
+                >
+                  <span className="w-12 text-sm font-medium text-carbon/60">
+                    {dia.short}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateHorario(dia.key, { cerrado: !h.cerrado })
+                    }
+                    className={`flex h-6 w-10 shrink-0 items-center rounded-full px-0.5 transition-colors ${
+                      h.cerrado ? 'bg-arena-dark' : 'bg-lima'
+                    }`}
+                  >
+                    <span
+                      className={`h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                        h.cerrado ? '' : 'translate-x-4'
+                      }`}
+                    />
+                  </button>
+                  {h.cerrado ? (
+                    <span className="text-sm text-carbon/30">Cerrado</span>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="time"
+                        value={h.abre}
+                        onChange={(e) =>
+                          updateHorario(dia.key, { abre: e.target.value })
+                        }
+                        className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
+                      />
+                      <span className="text-xs text-carbon/30">a</span>
+                      <input
+                        type="time"
+                        value={h.cierra}
+                        onChange={(e) =>
+                          updateHorario(dia.key, { cierra: e.target.value })
+                        }
+                        className="rounded-md border border-arena-dark bg-arena px-2 py-1 text-sm text-carbon outline-none focus:border-carbon"
+                      />
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {/* Profile preview */}
@@ -673,6 +780,7 @@ export default function PerfilPage() {
                 {DIAS.map((dia) => {
                   const h = negocio.horarios[dia.key]
                   if (!h) return null
+                  if (!h.cerrado && (!h.abre || !h.cierra)) return null
                   return (
                     <span key={dia.key} className="text-xs text-carbon/35">
                       <span className="font-medium text-carbon/50">

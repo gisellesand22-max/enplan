@@ -1,26 +1,17 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { cookies } from 'next/headers'
 import { Resend } from 'resend'
-import { isAdminEmail } from '../../../../lib/admin-auth'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-)
+import { ADMIN_COOKIE_NAME, isValidAdminSessionToken } from '../../../../lib/admin-session'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-async function verifyAdmin(request: Request) {
-  const authHeader = request.headers.get('Authorization')
-  if (!authHeader?.startsWith('Bearer ')) return null
-  const { data: { user } } = await supabase.auth.getUser(authHeader.slice(7))
-  if (!isAdminEmail(user?.email)) return null
-  return user
+async function isAdmin() {
+  const cookieStore = await cookies()
+  return isValidAdminSessionToken(cookieStore.get(ADMIN_COOKIE_NAME)?.value)
 }
 
 export async function POST(request: Request) {
-  const admin = await verifyAdmin(request)
-  if (!admin) {
+  if (!(await isAdmin())) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 403 })
   }
 

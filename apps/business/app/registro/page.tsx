@@ -8,6 +8,8 @@ import { Logo } from '../../components/Logo'
 import { AuthProvider, useAuth } from '../../lib/auth'
 import { CATEGORIES } from '../../lib/demo'
 
+const DRAFT_KEY = 'enplan_registro_draft'
+
 function RegistroForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -21,10 +23,37 @@ function RegistroForm() {
   const [categoria, setCategoria] = useState(CATEGORIES[0])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [draftRestored, setDraftRestored] = useState(false)
 
   useEffect(() => {
     if (!authLoading && session) router.replace('/elegir-plan')
   }, [authLoading, session, router])
+
+  // Restaura lo que ya había escrito si cerró/recargó la página sin terminar
+  // el registro. La contraseña nunca se guarda en localStorage por seguridad.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY)
+      if (raw) {
+        const draft = JSON.parse(raw)
+        if (draft.nombre) setNombre(draft.nombre)
+        if (draft.categoria) setCategoria(draft.categoria)
+        if (draft.email) setEmail(draft.email)
+      }
+    } catch {
+      // localStorage no disponible (ej. modo privado) — seguimos sin draft
+    }
+    setDraftRestored(true)
+  }, [])
+
+  useEffect(() => {
+    if (!draftRestored) return
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ nombre, categoria, email }))
+    } catch {
+      // localStorage no disponible — no hay nada que guardar
+    }
+  }, [draftRestored, nombre, categoria, email])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -51,6 +80,12 @@ function RegistroForm() {
         setError(data.error || 'Error creando cuenta')
         setLoading(false)
         return
+      }
+
+      try {
+        localStorage.removeItem(DRAFT_KEY)
+      } catch {
+        // localStorage no disponible — no hay nada que limpiar
       }
 
       window.gtag?.('event', 'sign_up', { method: 'email' })

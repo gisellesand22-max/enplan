@@ -1,11 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Button } from '@enplan/ui'
-import { useAuth } from '../../../lib/auth'
 
 export default function AdminIntegracionesPage() {
-  const { session } = useAuth()
   const [url, setUrl] = useState('')
   const [updatedAt, setUpdatedAt] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -15,29 +12,22 @@ export default function AdminIntegracionesPage() {
   const [syncResult, setSyncResult] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!session?.access_token) return
-    fetch('/api/admin/settings', {
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    })
+    fetch('/api/admin/settings')
       .then((r) => r.json())
       .then((data) => {
         setUrl(data.crmWebhookUrl ?? '')
         setUpdatedAt(data.updatedAt ?? null)
       })
       .finally(() => setLoading(false))
-  }, [session?.access_token])
+  }, [])
 
   const save = async () => {
-    if (!session?.access_token) return
     setSaving(true)
     setSaved(false)
     try {
       await fetch('/api/admin/settings', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.access_token}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ crmWebhookUrl: url }),
       })
       setSaved(true)
@@ -47,14 +37,10 @@ export default function AdminIntegracionesPage() {
   }
 
   const syncNow = async () => {
-    if (!session?.access_token) return
     setSyncing(true)
     setSyncResult(null)
     try {
-      const res = await fetch('/api/admin/sync-now', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${session.access_token}` },
-      })
+      const res = await fetch('/api/admin/sync-now', { method: 'POST' })
       const data = await res.json()
       setSyncResult(
         res.ok
@@ -108,16 +94,24 @@ export default function AdminIntegracionesPage() {
       )}
 
       <div className="flex items-center gap-3">
-        <Button onClick={save} loading={saving}>
-          Guardar
-        </Button>
+        <button
+          onClick={save}
+          disabled={saving}
+          className="rounded-full bg-lima px-4 py-2 text-sm font-semibold text-carbon disabled:opacity-40"
+        >
+          {saving ? 'Guardando...' : 'Guardar'}
+        </button>
         {saved && <span className="text-sm text-lima-700">Guardado.</span>}
       </div>
 
       <div className="mt-4 border-t border-arena-dark pt-4">
-        <Button onClick={syncNow} loading={syncing} disabled={!url}>
-          Sincronizar todo ahora
-        </Button>
+        <button
+          onClick={syncNow}
+          disabled={syncing || !url}
+          className="rounded-full bg-carbon px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+        >
+          {syncing ? 'Sincronizando...' : 'Sincronizar todo ahora'}
+        </button>
         {syncResult && <p className="mt-2 text-sm text-carbon/60">{syncResult}</p>}
       </div>
     </div>

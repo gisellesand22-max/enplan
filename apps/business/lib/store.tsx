@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { DEMO_NEGOCIO, DEMO_PROMOS, MAX_FOTOS, type Negocio, type PlanNegocio, type Promo } from './demo'
 import { supabase } from './supabase'
 import {
@@ -39,6 +39,12 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [promos, setPromos] = useState<Promo[]>(DEMO_PROMOS)
   const [negocioId, setNegocioId] = useState<string | null>(null)
 
+  const pendingPatchRef = useRef<Partial<Negocio>>({})
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const negocioIdRef = useRef<string | null>(null)
+  const accessTokenRef = useRef<string | null>(null)
+  negocioIdRef.current = negocioId
+
   useEffect(() => {
     if (!supabase) {
       // Sin Supabase configurado: mantiene el comportamiento demo anterior.
@@ -63,11 +69,13 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     }
 
     supabase.auth.getSession().then(({ data: { session } }) => {
+      accessTokenRef.current = session?.access_token ?? null
       if (session?.user) loadForUser(session.user.id, session.user.email ?? '')
       else setReady(true)
     })
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      accessTokenRef.current = session?.access_token ?? null
       if (session?.user) {
         loadForUser(session.user.id, session.user.email ?? '')
       } else {
@@ -102,18 +110,79 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     setPromos(await fetchPromos(id))
   }
 
-  function persistNegocioPatch(patch: Partial<Negocio>) {
-    if (!supabase || !negocioId) return
+  function flushNegocioPatch() {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current)
+      debounceRef.current = null
+    }
+    const patch = pendingPatchRef.current
+    pendingPatchRef.current = {}
+    if (!supabase || !negocioIdRef.current || Object.keys(patch).length === 0) return
     const db = negocioPatchToDb(patch)
     if (Object.keys(db).length === 0) return
     supabase
       .from('negocios')
       .update(db)
-      .eq('id', negocioId)
+      .eq('id', negocioIdRef.current)
       .then(({ error }) => {
         if (error) console.error('Failed to save negocio patch', Object.keys(db), error)
       })
   }
+
+  // Autoguardado: cada cambio se agrupa y se escribe ~600ms después de dejar
+  // de teclear (evita una escritura por tecla y que respuestas fuera de orden
+  // sobrescriban texto más reciente). Si el usuario cierra/cambia de pestaña
+  // antes de que pase ese medio segundo, se fuerza el guardado de inmediato
+  // para no perder lo ya escrito.
+  function persistNegocioPatch(patch: Partial<Negocio>) {
+    pendingPatchRef.current = { ...pendingPatchRef.current, ...patch }
+    if (debounceRef.current) clearTimeout(debounceRef.current)
+    debounceRef.current = setTimeout(flushNegocioPatch, 600)
+  }
+
+  // Red de seguridad para cuando la pestaña se cierra de verdad: un fetch()
+  // normal (lo que usa supabase-js por debajo) se cancela a media petición
+  // cuando el navegador destruye la página. keepalive:true es la única forma
+  // de que esa última escritura tenga oportunidad real de llegar al servidor.
+  function flushNegocioPatchOnUnload() {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current)
+      debounceRef.current = null
+    }
+    const patch = pendingPatchRef.current
+    pendingPatchRef.current = {}
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    const token = accessTokenRef.current
+    if (!url || !anonKey || !token || !negocioIdRef.current || Object.keys(patch).length === 0) return
+    const db = negocioPatchToDb(patch)
+    if (Object.keys(db).length === 0) return
+    fetch(`${url}/rest/v1/negocios?id=eq.${negocioIdRef.current}`, {
+      method: 'PATCH',
+      keepalive: true,
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify(db),
+    }).catch(() => {})
+  }
+
+  useEffect(() => {
+    function handleVisibility() {
+      if (document.visibilityState === 'hidden') flushNegocioPatchOnUnload()
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    window.addEventListener('pagehide', flushNegocioPatchOnUnload)
+    window.addEventListener('beforeunload', flushNegocioPatchOnUnload)
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility)
+      window.removeEventListener('pagehide', flushNegocioPatchOnUnload)
+      window.removeEventListener('beforeunload', flushNegocioPatchOnUnload)
+    }
+  }, [])
 
   const store: Store = {
     ready,
