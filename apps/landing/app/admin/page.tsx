@@ -82,7 +82,7 @@ export default function AdminOverviewPage() {
           {stripeStats ? (
             <>
               <StatCard label="Total cobrado" value={formatMXN(stripeStats.totalPaidCents)} highlight />
-              <StatCard label="Pagos recibidos" value={stripeStats.paidInvoicesCount} />
+              <StatCard label="Pagos reales recibidos" value={stripeStats.paidInvoicesCount} />
               <StatCard label="Negocios pagando (activos)" value={stripeStats.realActiveSubscriptions} />
               <StatCard label="Negocios en prueba real" value={stripeStats.realTrialingSubscriptions} />
             </>

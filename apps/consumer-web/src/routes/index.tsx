@@ -164,6 +164,27 @@ function HomePage() {
         )}
       </section>
 
+      {/* Business owner CTA */}
+      <section className="px-5 pb-6">
+        <div className="rounded-2xl bg-white p-5 text-center shadow-sm">
+          <p className="font-display text-base font-bold text-[#2B2B23]">
+            ¿Tienes un negocio?
+          </p>
+          <p
+            className="mt-1 text-sm text-[#2B2B23]/60"
+            style={{ fontFamily: '"Inter", system-ui, sans-serif' }}
+          >
+            Regístralo y obtén más visitas con enplan.
+          </p>
+          <a
+            href="https://negocios.enplan.app/registro"
+            className="mt-4 inline-block rounded-full bg-[#CDD917] px-6 py-2.5 font-display text-sm font-bold text-[#2B2B23]"
+          >
+            Regístralo
+          </a>
+        </div>
+      </section>
+
       {locked && (
         <div className="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-20 mx-auto flex w-full max-w-[430px] items-center justify-center px-8">
           <div className="pointer-events-auto w-full rounded-3xl bg-white p-6 text-center shadow-xl">

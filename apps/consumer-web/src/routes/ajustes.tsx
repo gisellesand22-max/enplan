@@ -167,6 +167,23 @@ function AjustesPage() {
         </Link>
       </Section>
 
+      <Section title="Para negocios">
+        <a
+          href="https://negocios.enplan.app/registro"
+          className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors hover:bg-[#FAF8F3]"
+        >
+          <span className="min-w-0">
+            <span className="block text-sm text-[#2B2B23]" style={bodyFont}>
+              ¿Tienes un negocio? Regístralo
+            </span>
+            <span className="block text-xs text-[#2B2B23]/45" style={bodyFont}>
+              Obtén más visitas con enplan.
+            </span>
+          </span>
+          <span className="shrink-0 text-[#2B2B23]/30">›</span>
+        </a>
+      </Section>
+
       <div className="px-5 pt-2 pb-10">
         {user ? (
           <button

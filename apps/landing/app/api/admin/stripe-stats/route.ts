@@ -21,11 +21,15 @@ export async function GET() {
     stripe.subscriptions.list({ status: 'trialing', limit: 100 }),
   ])
 
-  const totalPaidCents = invoices.data.reduce((sum, inv) => sum + inv.amount_paid, 0)
+  // Stripe marca como "paid" incluso la factura de $0 que arranca el mes de
+  // prueba gratis — eso no es dinero cobrado. Solo cuenta facturas con monto
+  // real para que "Pagos recibidos" no mienta sobre ingresos reales.
+  const realPayments = invoices.data.filter((inv) => inv.amount_paid > 0)
+  const totalPaidCents = realPayments.reduce((sum, inv) => sum + inv.amount_paid, 0)
 
   return NextResponse.json({
     totalPaidCents,
-    paidInvoicesCount: invoices.data.length,
+    paidInvoicesCount: realPayments.length,
     realActiveSubscriptions: subsActive.data.length,
     realTrialingSubscriptions: subsTrialing.data.length,
   })
