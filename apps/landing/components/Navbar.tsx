@@ -2,47 +2,17 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { IconMenu2, IconX, IconChevronDown } from '@tabler/icons-react'
+import { IconMenu2, IconX } from '@tabler/icons-react'
 import { Logo } from './Logo'
 
 function LoginMenu() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <div className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-carbon border-2 border-[#e3bcee] bg-[#e3bcee]/20 rounded-full px-5 py-2 hover:bg-[#e3bcee]/35 transition-colors"
-      >
-        Iniciar sesión
-        <IconChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-
-      {open && (
-        <>
-          <button
-            aria-label="Cerrar menú de inicio de sesión"
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-10 cursor-default"
-          />
-          <div className="absolute right-0 top-full mt-2 z-20 w-52 rounded-2xl border border-arena-dark/20 bg-white py-2 shadow-xl">
-            <a
-              href="https://app.enplan.app/login"
-              className="block px-4 py-2.5 text-sm font-medium text-carbon hover:bg-arena"
-            >
-              Soy cliente
-            </a>
-            <a
-              href="https://negocios.enplan.app/login"
-              className="block px-4 py-2.5 text-sm font-medium text-carbon hover:bg-arena"
-            >
-              Soy negocio
-            </a>
-          </div>
-        </>
-      )}
-    </div>
+    <a
+      href="https://negocios.enplan.app/login"
+      className="inline-flex items-center text-sm font-bold text-carbon bg-lima rounded-full px-5 py-2 hover:bg-lima-400 transition-colors"
+    >
+      Ya tengo cuenta
+    </a>
   )
 }
 
@@ -84,15 +54,12 @@ export function Navbar() {
           <Link href="/become-a-partner" onClick={() => setOpen(false)} className="block text-sm font-medium text-carbon/70">
             Publica tu negocio
           </Link>
-          <div className="pt-2 border-t border-arena-dark/30 space-y-3">
-            <span className="block text-xs font-bold uppercase tracking-wider text-carbon/40">
-              Iniciar sesión
-            </span>
-            <a href="https://app.enplan.app/login" className="block text-sm font-semibold text-carbon">
-              Soy cliente
-            </a>
-            <a href="https://negocios.enplan.app/login" className="block text-sm font-semibold text-carbon">
-              Soy negocio
+          <div className="pt-2 border-t border-arena-dark/30">
+            <a
+              href="https://negocios.enplan.app/login"
+              className="inline-flex items-center text-sm font-bold text-carbon bg-lima rounded-full px-5 py-2"
+            >
+              Ya tengo cuenta
             </a>
           </div>
         </div>
