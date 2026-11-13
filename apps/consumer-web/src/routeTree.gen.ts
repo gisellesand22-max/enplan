@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as PoliticaDeReembolsosRouteImport } from './routes/politica-de-reembolsos'
 import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
@@ -32,6 +33,11 @@ const TerminosRoute = TerminosRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadRoute = PrivacidadRouteImport.update({
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/business/$businessId': typeof BusinessBusinessIdRouteWithChildren
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/business/$businessId': typeof BusinessBusinessIdIndexRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-reembolsos': typeof PoliticaDeReembolsosRoute
   '/privacidad': typeof PrivacidadRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/business/$businessId': typeof BusinessBusinessIdRouteWithChildren
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/politica-de-cookies'
     | '/politica-de-reembolsos'
     | '/privacidad'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/terminos'
     | '/business/$businessId'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/politica-de-cookies'
     | '/politica-de-reembolsos'
     | '/privacidad'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/terminos'
     | '/business/$businessId'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/politica-de-cookies'
     | '/politica-de-reembolsos'
     | '/privacidad'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/terminos'
     | '/business/$businessId'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
   PoliticaDeReembolsosRoute: typeof PoliticaDeReembolsosRoute
   PrivacidadRoute: typeof PrivacidadRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TerminosRoute: typeof TerminosRoute
   BusinessBusinessIdRoute: typeof BusinessBusinessIdRouteWithChildren
@@ -223,6 +236,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidad': {
@@ -336,6 +356,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
   PoliticaDeReembolsosRoute: PoliticaDeReembolsosRoute,
   PrivacidadRoute: PrivacidadRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TerminosRoute: TerminosRoute,
   BusinessBusinessIdRoute: BusinessBusinessIdRouteWithChildren,

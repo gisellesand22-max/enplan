@@ -181,6 +181,12 @@ export const enplanActions = {
     if (data.session?.user) await loadUserRow(data.session.user.id, data.session.user.email ?? "");
     return { error: null };
   },
+  async resetPassword(email: string) {
+    const redirectTo = `${window.location.origin}/reset-password`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) return { error: error.message };
+    return { error: null };
+  },
   async signInWithGoogle(next?: string) {
     // Supabase rewrites the URL (strips ?code=... and everything else in the
     // query string with it) right after processing the OAuth callback, so a
