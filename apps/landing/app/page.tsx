@@ -10,6 +10,36 @@ import {
 } from '@tabler/icons-react'
 import { FloatingFoodHero } from '../components/ui/hero-section-7'
 
+function MobilePhotoStrip({
+  photos,
+  className,
+}: {
+  photos: { src: string; alt: string; label: string }[]
+  className?: string
+}) {
+  return (
+    <div className={`lg:hidden flex gap-3 overflow-x-auto pb-1 ${className || ''}`}>
+      {photos.map((photo) => (
+        <div
+          key={photo.src}
+          className="relative shrink-0 w-32 aspect-[4/5] rounded-2xl overflow-hidden shadow-md ring-2 ring-white"
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+          <span className="absolute bottom-2 left-2 rounded-full bg-[#e3bcee] px-2.5 py-1 text-[11px] font-bold text-carbon whitespace-nowrap shadow-sm">
+            {photo.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const steps = [
   {
     icon: IconSearch,
@@ -162,6 +192,15 @@ export default function HomePage() {
               Uñas
             </span>
           </div>
+          <MobilePhotoStrip
+            className="mb-6"
+            photos={[
+              { src: '/assets/photos/restaurant.jpg', alt: 'Restaurante', label: 'Restaurantes' },
+              { src: '/assets/photos/salon.jpg', alt: 'Salón de belleza', label: 'Belleza' },
+              { src: '/assets/photos/drinks.jpg', alt: 'Bar de bebidas', label: 'Bares' },
+              { src: '/assets/photos/beauty.jpg', alt: 'Estética', label: 'Uñas' },
+            ]}
+          />
           <div className="rounded-3xl border-2 border-lima px-6 py-10 md:px-12 md:py-14 text-center">
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
               ¿Por qué{' '}
@@ -216,6 +255,13 @@ export default function HomePage() {
               Cómo activar descuentos en negocios de Aguascalientes
             </h2>
           </div>
+          <MobilePhotoStrip
+            className="mb-8 justify-center"
+            photos={[
+              { src: '/assets/photos/barber.jpg', alt: 'Barbería', label: 'Barberías' },
+              { src: '/assets/photos/fitness-studios.jpg', alt: 'Estudio de fitness', label: 'Pilates' },
+            ]}
+          />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
             {steps.map((step, i) => (
               <div
@@ -266,6 +312,13 @@ export default function HomePage() {
         </div>
 
         <div className="container-landing mx-auto relative text-center">
+          <MobilePhotoStrip
+            className="mb-6 justify-center"
+            photos={[
+              { src: '/assets/photos/cleaning-service.jpg', alt: 'Servicio de limpieza', label: 'Lavado de autos' },
+              { src: '/assets/photos/mecanico.jpg', alt: 'Taller mecánico', label: 'Talleres mecánicos' },
+            ]}
+          />
           <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
             Registra tu negocio: primer mes gratis
           </h2>
@@ -315,6 +368,14 @@ export default function HomePage() {
               Restaurantes, gimnasios y negocios con descuento en Aguascalientes
             </h2>
           </div>
+          <MobilePhotoStrip
+            className="mb-8 justify-center"
+            photos={[
+              { src: '/assets/photos/clothes.jpg', alt: 'Ropa', label: 'Ropa' },
+              { src: '/assets/photos/fitness.jpg', alt: 'Fitness', label: 'Gimnasios' },
+              { src: '/assets/photos/photography.jpg', alt: 'Fotografía', label: 'Fotografía' },
+            ]}
+          />
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4 max-w-4xl mx-auto">
             {categoryWords.map((word, i) => (
               <span
