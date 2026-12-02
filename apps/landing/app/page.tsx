@@ -99,7 +99,7 @@ export default function HomePage() {
             href="https://app.enplan.app"
             className="bg-lima text-carbon font-bold px-8 py-4 rounded-full text-lg hover:bg-lima-400 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-arena"
           >
-            Empieza gratis
+            Ver promociones
             <IconArrowRight size={20} />
           </Link>
           <Link
@@ -113,25 +113,55 @@ export default function HomePage() {
 
       {/* Why enplan */}
       <section className="relative overflow-hidden bg-arena pt-20 pb-12 px-6 md:px-8 lg:px-12">
-        <img
-          src="/assets/icons/categories/belleza.png"
-          alt="Belleza"
-          width={500}
-          height={500}
-          loading="lazy"
-          decoding="async"
-          className="hidden lg:block absolute top-[30%] -translate-y-1/2 left-6 xl:left-20 w-28 sm:w-40 md:w-48 lg:w-52 animate-float"
-        />
-        <img
-          src="/assets/icons/categories/tiendas.png"
-          alt="Tiendas"
-          width={500}
-          height={500}
-          loading="lazy"
-          decoding="async"
-          className="hidden lg:block absolute top-[65%] -translate-y-1/2 right-6 xl:right-20 w-28 sm:w-40 md:w-48 lg:w-52 animate-float"
-        />
         <div className="container-landing mx-auto max-w-2xl relative">
+          <div className="hidden lg:block absolute top-0 -left-36 xl:-left-48 w-40 xl:w-52 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white -rotate-6 animate-float">
+            <img
+              src="/assets/photos/restaurant.jpg"
+              alt="Restaurante"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+              Restaurantes
+            </span>
+          </div>
+          <div className="hidden lg:block absolute -bottom-8 -left-24 xl:-left-28 w-28 xl:w-32 aspect-square rounded-2xl overflow-hidden shadow-xl ring-4 ring-white rotate-6 animate-float">
+            <img
+              src="/assets/photos/drinks.jpg"
+              alt="Bar de bebidas"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <span className="absolute z-10 bottom-3 left-3 rounded-full bg-[#e3bcee] px-2.5 py-1 text-[11px] font-bold text-carbon whitespace-nowrap shadow-sm">
+              Bares
+            </span>
+          </div>
+          <div className="hidden lg:block absolute top-0 -right-36 xl:-right-48 w-40 xl:w-52 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white rotate-6 animate-float">
+            <img
+              src="/assets/photos/salon.jpg"
+              alt="Salón de belleza"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+              Belleza
+            </span>
+          </div>
+          <div className="hidden lg:block absolute -bottom-8 -right-24 xl:-right-28 w-28 xl:w-32 aspect-square rounded-2xl overflow-hidden shadow-xl ring-4 ring-white -rotate-6 animate-float">
+            <img
+              src="/assets/photos/beauty.jpg"
+              alt="Estética"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <span className="absolute z-10 bottom-3 left-3 rounded-full bg-[#e3bcee] px-2.5 py-1 text-[11px] font-bold text-carbon whitespace-nowrap shadow-sm">
+              Uñas
+            </span>
+          </div>
           <div className="rounded-3xl border-2 border-lima px-6 py-10 md:px-12 md:py-14 text-center">
             <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-carbon mb-6">
               ¿Por qué{' '}
@@ -154,7 +184,31 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section id="como-funciona" className="bg-arena pt-4 pb-8 px-6 md:px-8 lg:px-12">
+      <section id="como-funciona" className="relative overflow-hidden bg-arena pt-4 pb-8 px-6 md:px-8 lg:px-12">
+        <div className="hidden lg:block absolute -top-4 left-2 xl:left-6 w-36 xl:w-44 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl ring-4 ring-white -rotate-6 animate-float">
+          <img
+            src="/assets/photos/barber.jpg"
+            alt="Barbería"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Barberías
+          </span>
+        </div>
+        <div className="hidden lg:block absolute -top-4 right-2 xl:right-6 w-36 xl:w-44 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl ring-4 ring-white rotate-6 animate-float">
+          <img
+            src="/assets/photos/fitness-studios.jpg"
+            alt="Estudio de fitness"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Pilates
+          </span>
+        </div>
         <div className="container-landing mx-auto">
           <div className="text-center mb-8">
             <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Así de fácil</span>
@@ -186,6 +240,30 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-arena pt-2 pb-24 md:pt-4 md:pb-32">
+        <div className="hidden lg:block absolute top-[100px] xl:top-[90px] left-2 xl:left-10 w-40 lg:w-48 xl:w-52 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white -rotate-6 animate-float">
+          <img
+            src="/assets/photos/cleaning-service.jpg"
+            alt="Servicio de limpieza"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Lavado de autos
+          </span>
+        </div>
+        <div className="hidden lg:block absolute top-[100px] xl:top-[90px] right-2 xl:right-10 w-40 lg:w-48 xl:w-52 aspect-[4/5] rounded-3xl overflow-hidden shadow-xl ring-4 ring-white rotate-6 animate-float">
+          <img
+            src="/assets/photos/mecanico.jpg"
+            alt="Taller mecánico"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Talleres mecánicos
+          </span>
+        </div>
 
         <div className="container-landing mx-auto relative text-center">
           <h2 className="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-carbon mb-5 leading-tight">
@@ -205,7 +283,31 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="pt-4 pb-8 px-6 md:px-8 lg:px-12 bg-arena">
+      <section className="relative overflow-hidden pt-4 pb-8 px-6 md:px-8 lg:px-12 bg-arena">
+        <div className="hidden lg:block absolute top-40 left-4 w-36 lg:w-44 xl:w-48 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl ring-4 ring-white -rotate-6 animate-float">
+          <img
+            src="/assets/photos/clothes.jpg"
+            alt="Ropa"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Ropa
+          </span>
+        </div>
+        <div className="hidden lg:block absolute top-40 right-4 w-36 lg:w-44 xl:w-48 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl ring-4 ring-white rotate-6 animate-float">
+          <img
+            src="/assets/photos/fitness.jpg"
+            alt="Fitness"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <span className="absolute z-10 bottom-4 left-4 rounded-full bg-[#e3bcee] px-3 py-1 text-xs font-bold text-carbon whitespace-nowrap shadow-sm">
+            Gimnasios
+          </span>
+        </div>
         <div className="container-landing mx-auto">
           <div className="text-center mb-14">
             <span className="text-sm font-semibold text-lima-700 uppercase tracking-wider">Categorías</span>
